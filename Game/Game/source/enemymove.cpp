@@ -2,8 +2,9 @@
 // * \file   enemymove.cpp
 // * \brief  エネミームーブクラス
 // *
-// * \author 市村義春
+// * \author 市村義春、鈴木裕稀
 /*********************************************************************/
+
 #include "enemymove.h"
 #include "enemysensor.h"
 #include "enemysoundmanager.h"

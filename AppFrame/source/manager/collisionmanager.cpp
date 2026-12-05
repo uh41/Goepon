@@ -1,8 +1,8 @@
-/*********************************************************************/
+ï»¿/*********************************************************************/
 // * \file   collisionmanager.cpp
-// * \brief  “–‚½‚è”»’è—pŠÇ—ƒNƒ‰ƒX
+// * \brief  å½“ãŸã‚Šåˆ¤å®šç”¨ç®¡ç†ã‚¯ãƒ©ã‚¹
 // *
-// * \author —é–Ø—T‹H
+// * \author éˆ´æœ¨è£•ç¨€
 /*********************************************************************/
 
 #include "collisionmanager.h"
@@ -11,13 +11,13 @@
 
 CollisionManager* CollisionManager::GetInstance()
 {
-    static CollisionManager instance;
-    return &instance;
+	static CollisionManager instance;
+	return &instance;
 }
 
 CollisionManager::CollisionManager()
 {
-    _debugDraw = false;
+	_debugDraw = false;
 }
 
 CollisionManager::~CollisionManager()
@@ -27,84 +27,84 @@ CollisionManager::~CollisionManager()
 
 bool CollisionManager::Initialize()
 {
-    _debugDraw = false;
-    _debugInfo.hasData = false;
+	_debugDraw = false;
+	_debugInfo.hasData = false;
 
-    return true;
+	return true;
 }
 
 bool CollisionManager::Terminate()
 {
-    return true;
+	return true;
 }
 
 bool CollisionManager::CheckSectorToPosition(
-    const vec::Vec3& secpos,
-    const vec::Vec3& secdir,
-    float secrad,
-    float sechalfangle,
-    const vec::Vec3& targetpos
+	const vec::Vec3& secpos,
+	const vec::Vec3& secdir,
+	float secrad,
+	float sechalfangle,
+	const vec::Vec3& targetpos
 )
 {
-    // ƒfƒoƒbƒNî•ñ‚ğ‹L˜^
-    _debugInfo.sector.pos = secpos;
-    _debugInfo.sector.dir = secdir;
-    _debugInfo.sector.rad = secrad;
-    _debugInfo.sector.halfAngle = sechalfangle;
-    _debugInfo.pos = targetpos;
-    _debugInfo.hasData = true;
+	// ãƒ‡ãƒãƒƒã‚¯æƒ…å ±ã‚’è¨˜éŒ²
+	_debugInfo.sector.pos = secpos;
+	_debugInfo.sector.dir = secdir;
+	_debugInfo.sector.rad = secrad;
+	_debugInfo.sector.halfAngle = sechalfangle;
+	_debugInfo.pos = targetpos;
+	_debugInfo.hasData = true;
 
-    // îŒ`‚Ì’†S‚©‚ç‘ÎÛˆÊ’u‚ÌƒxƒNƒgƒ‹
-    vec::Vec3 target = vec3::VSub(targetpos, secpos);
-    target.y = 0.0f; // Y²‚ğ–³‹
+	// æ‰‡å½¢ã®ä¸­å¿ƒã‹ã‚‰å¯¾è±¡ä½ç½®ã®ãƒ™ã‚¯ãƒˆãƒ«
+	vec::Vec3 target = vec3::VSub(targetpos, secpos);
+	target.y = 0.0f; // Yè»¸ã‚’ç„¡è¦–
 
-    // ‹——£‚ğƒ`ƒFƒbƒN
-    float distSq = target.LengthSquare();
-    // ”¼Œa‚æ‚è‰“‚¢ê‡‚Í“–‚½‚ç‚È‚¢
-    if(distSq > (secrad * secrad))
-    {
-        _debugInfo.isResult = false;
-        return false;
-    }
+	// è·é›¢ã‚’ãƒã‚§ãƒƒã‚¯
+	float distSq = target.LengthSquare();
+	// åŠå¾„ã‚ˆã‚Šé ã„å ´åˆã¯å½“ãŸã‚‰ãªã„
+	if(distSq > (secrad * secrad))
+	{
+		_debugInfo.isResult = false;
+		return false;
+	}
 
-    // îŒ`‚ÌŒü‚«‚ğ³‹K‰»
-    vec::Vec3 sectorDir = secdir;
-    sectorDir.y = 0.0f; // Y²‚ğ–³‹
-    // ³‹K‰»
-    if(vec3::VSize(sectorDir) < 0.01f)
-    {
-        _debugInfo.isResult = false;
-        return false;
-    }
-    sectorDir = vec3::VNorm(sectorDir);
+	// æ‰‡å½¢ã®å‘ãã‚’æ­£è¦åŒ–
+	vec::Vec3 sectorDir = secdir;
+	sectorDir.y = 0.0f; // Yè»¸ã‚’ç„¡è¦–
+	// æ­£è¦åŒ–
+	if(vec3::VSize(sectorDir) < 0.01f)
+	{
+		_debugInfo.isResult = false;
+		return false;
+	}
+	sectorDir = vec3::VNorm(sectorDir);
 
-    // ‘ÎÛ‚Ì•ûŒü‚ğ³‹K‰»
-    vec::Vec3 targetDir = vec3::VNorm(target);
+	// å¯¾è±¡ã®æ–¹å‘ã‚’æ­£è¦åŒ–
+	vec::Vec3 targetDir = vec3::VNorm(target);
 
-    // “àÏ‚ğŒvZ
-    //float halfangleclamp = std::clamp(sechalfangle, 0.0f, PI);
-    float halfangleclamp = mymath::Clamp(0.0f, PI, sechalfangle);
-    float cosTheta = cosf(sechalfangle);// îŒ`‚Ì”¼Šp‚Ìcos’l
-    float dot = vec::Vec3::Dot(sectorDir, targetDir);// “àÏ
-	dot = mymath::Clamp(-1.0f, 1.0f, dot);// “àÏ‚ğ-1`1‚ÉƒNƒ‰ƒ“ƒv
+	// å†…ç©ã‚’è¨ˆç®—
+	//float halfangleclamp = std::clamp(sechalfangle, 0.0f, PI);
+	float halfangleclamp = mymath::Clamp(0.0f, PI, sechalfangle);
+	float cosTheta = cosf(sechalfangle);// æ‰‡å½¢ã®åŠè§’ã®coså€¤
+	float dot = vec::Vec3::Dot(sectorDir, targetDir);// å†…ç©
+	dot = mymath::Clamp(-1.0f, 1.0f, dot);// å†…ç©ã‚’-1ï½1ã«ã‚¯ãƒ©ãƒ³ãƒ—
 
-    bool hit = (dot >= cosTheta);// “àÏ‚ªcos’lˆÈã‚È‚ç“–‚½‚è
-    _debugInfo.isResult = hit;// “–‚½‚è”»’èŒ‹‰Ê‚ğƒfƒoƒbƒNî•ñ‚É‹L˜^
+	bool hit = (dot >= cosTheta);// å†…ç©ãŒcoså€¤ä»¥ä¸Šãªã‚‰å½“ãŸã‚Š
+	_debugInfo.isResult = hit;// å½“ãŸã‚Šåˆ¤å®šçµæœã‚’ãƒ‡ãƒãƒƒã‚¯æƒ…å ±ã«è¨˜éŒ²
 
-    return hit;
+	return hit;
 }
 
-// ‰~‚ÆˆÊ’u‚Ì“–‚½‚è”»’è
+// å††ã¨ä½ç½®ã®å½“ãŸã‚Šåˆ¤å®š
 bool CollisionManager::CheckCircleToPosition(
-    const vec::Vec3& cirpos,
-    float cirrad,
-    const vec::Vec3& targetpos
+	const vec::Vec3& cirpos,
+	float cirrad,
+	const vec::Vec3& targetpos
 )
 {
-	vec::Vec3 target = vec3::VSub(targetpos, cirpos);// ‰~‚Ì’†S‚©‚ç‘ÎÛˆÊ’u‚Ö‚ÌƒxƒNƒgƒ‹
-	target.y = 0.0f; // Y²‚ğ–³‹
+	vec::Vec3 target = vec3::VSub(targetpos, cirpos);// å††ã®ä¸­å¿ƒã‹ã‚‰å¯¾è±¡ä½ç½®ã¸ã®ãƒ™ã‚¯ãƒˆãƒ«
+	target.y = 0.0f; // Yè»¸ã‚’ç„¡è¦–
 	float distSq = target.LengthSquare();
-	bool hit = (distSq <= (cirrad * cirrad));       // ”¼ŒaˆÈ“à‚È‚ç“–‚½‚è
+	bool hit = (distSq <= (cirrad * cirrad));       // åŠå¾„ä»¥å†…ãªã‚‰å½“ãŸã‚Š
 
 	_debugInfo.circle1.pos = cirpos;
 	_debugInfo.circle1.rad = cirrad;
@@ -116,17 +116,17 @@ bool CollisionManager::CheckCircleToPosition(
 }
 
 bool CollisionManager::CheckCircleToCircle(
-    const vec::Vec3& cir1pos,
-    float cir1rad,
-    const vec::Vec3& cir2pos,
-    float cir2rad
+	const vec::Vec3& cir1pos,
+	float cir1rad,
+	const vec::Vec3& cir2pos,
+	float cir2rad
 )
 {
-	vec::Vec3 cirtocirpos = vec3::VSub(cir2pos, cir1pos);// ‰~1‚Ì’†S‚©‚ç‰~2‚Ì’†S‚Ö‚ÌƒxƒNƒgƒ‹
-	cirtocirpos.y = 0.0f; // Y²‚ğ–³‹
+	vec::Vec3 cirtocirpos = vec3::VSub(cir2pos, cir1pos);// å††1ã®ä¸­å¿ƒã‹ã‚‰å††2ã®ä¸­å¿ƒã¸ã®ãƒ™ã‚¯ãƒˆãƒ«
+	cirtocirpos.y = 0.0f; // Yè»¸ã‚’ç„¡è¦–
 	float distSq = cirtocirpos.LengthSquare();
-	float radd = cir1rad + cir2rad;     // ”¼Œa‚Ì˜a
-	bool hit = (distSq <= (radd * radd)); // ”¼Œa‚Ì˜aˆÈ“à‚È‚ç“–‚½‚è
+	float radd = cir1rad + cir2rad;     // åŠå¾„ã®å’Œ
+	bool hit = (distSq <= (radd * radd)); // åŠå¾„ã®å’Œä»¥å†…ãªã‚‰å½“ãŸã‚Š
 
 	_debugInfo.circle1.pos = cir1pos;
 	_debugInfo.circle1.rad = cir1rad;
@@ -139,238 +139,238 @@ bool CollisionManager::CheckCircleToCircle(
 }
 
 bool CollisionManager::CheckSectorToCapsule(
-    const vec::Vec3& secpos,
-    const vec::Vec3& secdir,
-    float secrad,
-    float sechalfangle,
-    const vec::Vec3& captop,
-    const vec::Vec3& capbottom,
-    float caprad
+	const vec::Vec3& secpos,
+	const vec::Vec3& secdir,
+	float secrad,
+	float sechalfangle,
+	const vec::Vec3& captop,
+	const vec::Vec3& capbottom,
+	float caprad
 )
 {
-    vec::Vec3 sec = secpos;
+	vec::Vec3 sec = secpos;
 	vec::Vec3 top = captop;
 	vec::Vec3 bottom = capbottom;
-	sec.y = 0.0f;    // Y²‚ğ–³‹
-	top.y = 0.0f;    // Y²‚ğ–³‹
-	bottom.y = 0.0f; // Y²‚ğ–³‹
+	sec.y = 0.0f;    // Yè»¸ã‚’ç„¡è¦–
+	top.y = 0.0f;    // Yè»¸ã‚’ç„¡è¦–
+	bottom.y = 0.0f; // Yè»¸ã‚’ç„¡è¦–
 
 	vec::Vec3 toptobottom = vec3::VSub(bottom, top);
 	float tbcLenSq = toptobottom.LengthSquare();
 
-    vec::Vec3 capcenter = top;
-	// ƒJƒvƒZƒ‹‚Ì’†SˆÊ’u‚ğŒvZ
-	float numerator = vec::Vec3::Dot(vec3::VSub(sec, top), toptobottom);// •ªq
-    float t;
-	// tbcLenSq‚ª0‚Ìê‡AƒJƒvƒZƒ‹‚Ìã’[‚Æ‰º’[‚ª“¯‚¶ˆÊ’u‚É‚ ‚é‚Ì‚Åt‚ğ0‚É‚·‚é
-    if(tbcLenSq > 0.0f)
-    {
+	vec::Vec3 capcenter = top;
+	// ã‚«ãƒ—ã‚»ãƒ«ã®ä¸­å¿ƒä½ç½®ã‚’è¨ˆç®—
+	float numerator = vec::Vec3::Dot(vec3::VSub(sec, top), toptobottom);// åˆ†å­
+	float t;
+	// tbcLenSqãŒ0ã®å ´åˆã€ã‚«ãƒ—ã‚»ãƒ«ã®ä¸Šç«¯ã¨ä¸‹ç«¯ãŒåŒã˜ä½ç½®ã«ã‚ã‚‹ã®ã§tã‚’0ã«ã™ã‚‹
+	if(tbcLenSq > 0.0f)
+	{
 		t = numerator / tbcLenSq;
-    }
-    else
-    {
-        t = 0.0f;
+	}
+	else
+	{
+		t = 0.0f;
 	}
 
-	t = mymath::Clamp(0.0f, 1.0f, t);// 0`1‚ÉƒNƒ‰ƒ“ƒv
+	t = mymath::Clamp(0.0f, 1.0f, t);// 0ï½1ã«ã‚¯ãƒ©ãƒ³ãƒ—
 
-	vec::Vec3 closest = top + toptobottom * t;// ƒJƒvƒZƒ‹‚Ì’†S‚ÉÅ‚à‹ß‚¢“_
+	vec::Vec3 closest = top + toptobottom * t;// ã‚«ãƒ—ã‚»ãƒ«ã®ä¸­å¿ƒã«æœ€ã‚‚è¿‘ã„ç‚¹
 
-	// îŒ`‚ÆƒJƒvƒZƒ‹’†S‚Ì“–‚½‚è”»’è‚ğs‚¤
-    bool hit = CheckSectorToPosition(
-        sec,
-        secdir,
-        secrad + caprad, // ƒJƒvƒZƒ‹‚Ì”¼Œa•ª‚ğ‰ÁZ
-        sechalfangle,
-        closest
+	// æ‰‡å½¢ã¨ã‚«ãƒ—ã‚»ãƒ«ä¸­å¿ƒã®å½“ãŸã‚Šåˆ¤å®šã‚’è¡Œã†
+	bool hit = CheckSectorToPosition(
+		sec,
+		secdir,
+		secrad + caprad, // ã‚«ãƒ—ã‚»ãƒ«ã®åŠå¾„åˆ†ã‚’åŠ ç®—
+		sechalfangle,
+		closest
 	);
-    // ƒfƒoƒbƒNî•ñ‚ğ‹L˜^
-    _debugInfo.sector.pos = secpos;
-    _debugInfo.sector.dir = secdir;
-    _debugInfo.sector.rad = secrad;
-    _debugInfo.sector.halfAngle = sechalfangle;
-    _debugInfo.circle1.pos = closest;
-    _debugInfo.circle1.rad = caprad;
-    _debugInfo.isResult = hit;
-    _debugInfo.hasData = true;
+	// ãƒ‡ãƒãƒƒã‚¯æƒ…å ±ã‚’è¨˜éŒ²
+	_debugInfo.sector.pos = secpos;
+	_debugInfo.sector.dir = secdir;
+	_debugInfo.sector.rad = secrad;
+	_debugInfo.sector.halfAngle = sechalfangle;
+	_debugInfo.circle1.pos = closest;
+	_debugInfo.circle1.rad = caprad;
+	_debugInfo.isResult = hit;
+	_debugInfo.hasData = true;
 	return hit;
 }
 
 bool CollisionManager::CheckPositionToMV1Collision(
-    const vec::Vec3& pos,
-    int handle,
-    int frameindex,
-    float colsuby,
-    vec::Vec3& hitpos
+	const vec::Vec3& pos,
+	int handle,
+	int frameindex,
+	float colsuby,
+	vec::Vec3& hitpos
 )
 {
-	// ŠJnˆÊ’u‚ğİ’è
+	// é–‹å§‹ä½ç½®ã‚’è¨­å®š
 	vec::Vec3 start = vec3::VAdd(pos, vec3::VGet(0.0f, colsuby, 0.0f));
 
-    vec::Vec3 end = vec3::VAdd(pos, vec3::VGet(0.0f, -9999.0f, 0.0f));
+	vec::Vec3 end = vec3::VAdd(pos, vec3::VGet(0.0f, -9999.0f, 0.0f));
 
-    MV1_COLL_RESULT_POLY hitpoly = DxlibConverter::MV1CollCheckLine(
-        handle,
-        frameindex,
-        start,
-        end
+	MV1_COLL_RESULT_POLY hitpoly = DxlibConverter::MV1CollCheckLine(
+		handle,
+		frameindex,
+		start,
+		end
 	);
 
-    if(hitpoly.HitFlag)
-    {
+	if(hitpoly.HitFlag)
+	{
 		hitpos = vec3::VGet(pos.x, hitpoly.HitPosition.y, pos.z);
 
 		_debugInfo.pos = hitpos;
-        _debugInfo.hasData = true;
+		_debugInfo.hasData = true;
 		_debugInfo.isResult = true;
-        return true;
-    }
+		return true;
+	}
 
 	_debugInfo.hasData = true;
-    _debugInfo.isResult = false;
+	_debugInfo.isResult = false;
 	return false;
 }
 
 void CollisionManager::RenderDebug(unsigned int r, unsigned int g, unsigned int b)
 {
-    // ƒfƒoƒbƒN•`‰æ‚ª–³ŒøA‚Ü‚½‚ÍƒfƒoƒbƒNî•ñ‚ª–³‚¢ê‡‚Í‰½‚à‚µ‚È‚¢
-    if(!_debugDraw || !_debugInfo.hasData)
-    {
-        return;
-    }
+	// ãƒ‡ãƒãƒƒã‚¯æç”»ãŒç„¡åŠ¹ã€ã¾ãŸã¯ãƒ‡ãƒãƒƒã‚¯æƒ…å ±ãŒç„¡ã„å ´åˆã¯ä½•ã‚‚ã—ãªã„
+	if(!_debugDraw || !_debugInfo.hasData)
+	{
+		return;
+	}
 
-    SectorCollison& sector = _debugInfo.sector;
-    CircleCollison& circle = _debugInfo.circle1;
-    bool hit = _debugInfo.isResult;
+	SectorCollison& sector = _debugInfo.sector;
+	CircleCollison& circle = _debugInfo.circle1;
+	bool hit = _debugInfo.isResult;
 
-    circle.pos = _debugInfo.pos;
+	circle.pos = _debugInfo.pos;
 
-    // îŒ`‚ÌƒfƒoƒbƒN•`‰æ
-    unsigned int secColor = GetColor(r, g, b);
-    unsigned int cirColor = GetColor(r, g, b);
+	// æ‰‡å½¢ã®ãƒ‡ãƒãƒƒã‚¯æç”»
+	unsigned int secColor = GetColor(r, g, b);
+	unsigned int cirColor = GetColor(r, g, b);
 
-    // îŒ`‚Ì•`‰æ
-    int segment = 32;
-    vec::Vec3 sectorDir = sector.dir;
-    sectorDir.y = 0.0f;
+	// æ‰‡å½¢ã®æç”»
+	int segment = 32;
+	vec::Vec3 sectorDir = sector.dir;
+	sectorDir.y = 0.0f;
 
-    float centerAngle = atan2f(sectorDir.z, sectorDir.x);
-    float a1 = centerAngle - sector.halfAngle;
-    float a2 = centerAngle + sector.halfAngle;
+	float centerAngle = atan2f(sectorDir.z, sectorDir.x);
+	float a1 = centerAngle - sector.halfAngle;
+	float a2 = centerAngle + sector.halfAngle;
 
-    // îŒ`‚Ì•Ó‚Ì“_‚ğŒvZ
-    vec::Vec3 pos = vec3::VGet(
-        sector.pos.x + cosf(a1) * sector.rad,
-        sector.pos.y,
-        sector.pos.z + sinf(a1) * sector.rad
-    );
+	// æ‰‡å½¢ã®è¾ºã®ç‚¹ã‚’è¨ˆç®—
+	vec::Vec3 pos = vec3::VGet(
+		sector.pos.x + cosf(a1) * sector.rad,
+		sector.pos.y,
+		sector.pos.z + sinf(a1) * sector.rad
+	);
 
-    // îŒ`‚Ì‰~ŒÊ‚ğ•`‰æ
-    for(int i = 0; i <= segment; ++i)
-    {
-        float angle = a1 + (a2 - a1) * (StCas<float>(i) / StCas<float>(segment));
-        // ‰~ŒÊã‚ÌŒ»İ‚Ì“_
-        vec::Vec3 curPos = vec3::VGet(
-            sector.pos.x + cosf(angle) * sector.rad,
-            sector.pos.y,
-            sector.pos.z + sinf(angle) * sector.rad
-        );
-        DxlibConverter::DrawLine3D(pos, curPos, secColor);
-        pos = curPos;
-    }
+	// æ‰‡å½¢ã®å††å¼§ã‚’æç”»
+	for(int i = 0; i <= segment; ++i)
+	{
+		float angle = a1 + (a2 - a1) * (StCas<float>(i) / StCas<float>(segment));
+		// å††å¼§ä¸Šã®ç¾åœ¨ã®ç‚¹
+		vec::Vec3 curPos = vec3::VGet(
+			sector.pos.x + cosf(angle) * sector.rad,
+			sector.pos.y,
+			sector.pos.z + sinf(angle) * sector.rad
+		);
+		DxlibConverter::DrawLine3D(pos, curPos, secColor);
+		pos = curPos;
+	}
 
-    // îŒ`‚Ì—¼’[‚Ìü‚ğ•`‰æ
-    vec::Vec3 leftEdge = vec3::VGet(
-        sector.pos.x + cosf(a1) * sector.rad,
-        sector.pos.y,
-        sector.pos.z + sinf(a1) * sector.rad
-    );
-    vec::Vec3 rightEdge = vec3::VGet(
-        sector.pos.x + cosf(a2) * sector.rad,
-        sector.pos.y,
-        sector.pos.z + sinf(a2) * sector.rad
-    );
+	// æ‰‡å½¢ã®ä¸¡ç«¯ã®ç·šã‚’æç”»
+	vec::Vec3 leftEdge = vec3::VGet(
+		sector.pos.x + cosf(a1) * sector.rad,
+		sector.pos.y,
+		sector.pos.z + sinf(a1) * sector.rad
+	);
+	vec::Vec3 rightEdge = vec3::VGet(
+		sector.pos.x + cosf(a2) * sector.rad,
+		sector.pos.y,
+		sector.pos.z + sinf(a2) * sector.rad
+	);
 
-    DxlibConverter::DrawLine3D(sector.pos, leftEdge, secColor);
-    DxlibConverter::DrawLine3D(sector.pos, rightEdge, secColor);
+	DxlibConverter::DrawLine3D(sector.pos, leftEdge, secColor);
+	DxlibConverter::DrawLine3D(sector.pos, rightEdge, secColor);
 
-    // ‘ÎÛˆÊ’u‚©‚çîŒ`’†S‚Ö‚Ìü‚ğ•`‰æ
-    DxlibConverter::DrawLine3D(sector.pos, circle.pos, cirColor);
+	// å¯¾è±¡ä½ç½®ã‹ã‚‰æ‰‡å½¢ä¸­å¿ƒã¸ã®ç·šã‚’æç”»
+	DxlibConverter::DrawLine3D(sector.pos, circle.pos, cirColor);
 
-    // ‰~ŒÊ‚Ì—ÖŠs‚ğŒ©‚â‚·‚­‚·‚é‚½‚ß‚É­‚µã‚É•`‰æ
-    float upY = 10.0f;
-    vec::Vec3 posUp = vec3::VGet(
-        sector.pos.x + cosf(a1) * sector.rad,
-        sector.pos.y + upY,
-        sector.pos.z + sinf(a1) * sector.rad
-    );
+	// å††å¼§ã®è¼ªéƒ­ã‚’è¦‹ã‚„ã™ãã™ã‚‹ãŸã‚ã«å°‘ã—ä¸Šã«æç”»
+	float upY = 10.0f;
+	vec::Vec3 posUp = vec3::VGet(
+		sector.pos.x + cosf(a1) * sector.rad,
+		sector.pos.y + upY,
+		sector.pos.z + sinf(a1) * sector.rad
+	);
 
-    for(int i = 0; i <= segment; i++)
-    {
-        float angle = a1 + (a2 - a1) * (StCas<float>(i) / StCas<float>(segment));
-        // ‰~ŒÊã‚ÌŒ»İ‚Ì“_
-        vec::Vec3 curPosUp = vec3::VGet(
-            sector.pos.x + cosf(angle) * sector.rad,
-            sector.pos.y + upY,
-            sector.pos.z + sinf(angle) * sector.rad
-        );
-        DxlibConverter::DrawLine3D(posUp, curPosUp, secColor);
+	for(int i = 0; i <= segment; i++)
+	{
+		float angle = a1 + (a2 - a1) * (StCas<float>(i) / StCas<float>(segment));
+		// å††å¼§ä¸Šã®ç¾åœ¨ã®ç‚¹
+		vec::Vec3 curPosUp = vec3::VGet(
+			sector.pos.x + cosf(angle) * sector.rad,
+			sector.pos.y + upY,
+			sector.pos.z + sinf(angle) * sector.rad
+		);
+		DxlibConverter::DrawLine3D(posUp, curPosUp, secColor);
 		posUp = curPosUp;
-    }
+	}
 
 
-    // ã‘¤‚Ì—¼’[‚Ìü‚ğ•`‰æ
-    vec::Vec3 leftEdgeUp = vec3::VGet(
-        sector.pos.x + cosf(a1) * sector.rad,
-        sector.pos.y + upY,
-        sector.pos.z + sinf(a1) * sector.rad
-    );
-    vec::Vec3 rightEdgeUp = vec3::VGet(
-        sector.pos.x + cosf(a2) * sector.rad,
-        sector.pos.y + upY,
-        sector.pos.z + sinf(a2) * sector.rad
-    );
-    DxlibConverter::DrawLine3D(sector.pos + vec3::VGet(0.0f, upY, 0.0f), leftEdgeUp, secColor);
-    DxlibConverter::DrawLine3D(sector.pos + vec3::VGet(0.0f, upY, 0.0f), rightEdgeUp, secColor);
+	// ä¸Šå´ã®ä¸¡ç«¯ã®ç·šã‚’æç”»
+	vec::Vec3 leftEdgeUp = vec3::VGet(
+		sector.pos.x + cosf(a1) * sector.rad,
+		sector.pos.y + upY,
+		sector.pos.z + sinf(a1) * sector.rad
+	);
+	vec::Vec3 rightEdgeUp = vec3::VGet(
+		sector.pos.x + cosf(a2) * sector.rad,
+		sector.pos.y + upY,
+		sector.pos.z + sinf(a2) * sector.rad
+	);
+	DxlibConverter::DrawLine3D(sector.pos + vec3::VGet(0.0f, upY, 0.0f), leftEdgeUp, secColor);
+	DxlibConverter::DrawLine3D(sector.pos + vec3::VGet(0.0f, upY, 0.0f), rightEdgeUp, secColor);
 
-    // ‘ÎÛˆÊ’u‚Ìü•Ó‚Éƒ}[ƒJ[‚ğ•`‰æ
+	// å¯¾è±¡ä½ç½®ã®å‘¨è¾ºã«ãƒãƒ¼ã‚«ãƒ¼ã‚’æç”»
 
-    at::art<vec::Vec3, 4> offsetpos =
-    {
-        vec3::VGet(-10.0f, 5.0f, 0.0f),
-        vec3::VGet(10.0f, 5.0f, 0.0f),
-        vec3::VGet(0.0f, 5.0f, -10.0f),
-        vec3::VGet(0.0f, 5.0f, 10.0f),
-    };
+	at::art<vec::Vec3, 4> offsetpos =
+	{
+		vec3::VGet(-10.0f, 5.0f, 0.0f),
+		vec3::VGet(10.0f, 5.0f, 0.0f),
+		vec3::VGet(0.0f, 5.0f, -10.0f),
+		vec3::VGet(0.0f, 5.0f, 10.0f),
+	};
 
-	// ƒ}[ƒJ[ˆÊ’u‚ğŒvZ
+	// ãƒãƒ¼ã‚«ãƒ¼ä½ç½®ã‚’è¨ˆç®—
 	at::art<vec::Vec3, 4> markerpos;
-    for(size_t i = 0; i < offsetpos.size(); i++)
-    {
-        markerpos[i] = vec3::VAdd(circle.pos, offsetpos[i]);
-    }
+	for(size_t i = 0; i < offsetpos.size(); i++)
+	{
+		markerpos[i] = vec3::VAdd(circle.pos, offsetpos[i]);
+	}
 
-	// \š‚ğ•`‰æ
-    DxlibConverter::DrawLine3D(markerpos[0], markerpos[1], cirColor);
+	// åå­—ã‚’æç”»
+	DxlibConverter::DrawLine3D(markerpos[0], markerpos[1], cirColor);
 	DxlibConverter::DrawLine3D(markerpos[2], markerpos[3], cirColor);
 
-    if(hit)
-    {
+	if(hit)
+	{
 		unsigned int hitColor = GetColor(r, g, b);
-        at::art<vec::Vec3, 4> hitoffset =
-        {
-            vec3::VGet(-6.0f, 8.0f, 0.0f),
-            vec3::VGet(6.0f, 8.0f, 0.0f),
-            vec3::VGet(0.0f, 8.0f, -6.0f),
-            vec3::VGet(0.0f, 8.0f, 6.0f),
-        };
-        at::art<vec::Vec3, 4> hitmarker;
-        for(size_t i = 0; i < hitoffset.size(); i++)
-        {
+		at::art<vec::Vec3, 4> hitoffset =
+		{
+			vec3::VGet(-6.0f, 8.0f, 0.0f),
+			vec3::VGet(6.0f, 8.0f, 0.0f),
+			vec3::VGet(0.0f, 8.0f, -6.0f),
+			vec3::VGet(0.0f, 8.0f, 6.0f),
+		};
+		at::art<vec::Vec3, 4> hitmarker;
+		for(size_t i = 0; i < hitoffset.size(); i++)
+		{
 			hitmarker[i] = vec3::VAdd(circle.pos, hitoffset[i]);
-        }
-		// \š‚ğ•`‰æ
-        DxlibConverter::DrawLine3D(hitmarker[0], hitmarker[1], hitColor);
+		}
+		// åå­—ã‚’æç”»
+		DxlibConverter::DrawLine3D(hitmarker[0], hitmarker[1], hitColor);
 		DxlibConverter::DrawLine3D(hitmarker[2], hitmarker[3], hitColor);
-    }
+	}
 }

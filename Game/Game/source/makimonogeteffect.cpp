@@ -1,3 +1,10 @@
+ï»¿/*********************************************************************/
+// * \file   makimonogeteffect.cpp
+// * \brief  å·»ç‰©å–å¾—ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚¯ãƒ©ã‚¹
+// *
+// * \author éˆ´æœ¨è£•ç¨€
+/*********************************************************************/
+
 #include "makimonogeteffect.h"
 
 MakimonoGetEffect::MakimonoGetEffect()
@@ -33,7 +40,7 @@ void MakimonoGetEffect::PlayEffect(const vec::Vec3& pos)
 		return;
 	}
 
-	// Šù‚ÉÄ¶’†‚È‚çˆê“xŽ~‚ß‚ÄÄ¶‚µ’¼‚·id•¡‚ð”ð‚¯‚éŠÈˆÕˆ—j
+	// æ—¢ã«å†ç”Ÿä¸­ãªã‚‰ä¸€åº¦æ­¢ã‚ã¦å†ç”Ÿã—ç›´ã™ï¼ˆé‡è¤‡ã‚’é¿ã‘ã‚‹ç°¡æ˜“å‡¦ç†ï¼‰
 	if(_playHandle != -1)
 	{
 		em->StopEffect(_playHandle);

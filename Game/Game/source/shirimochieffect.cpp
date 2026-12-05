@@ -1,3 +1,10 @@
+ï»¿/*********************************************************************/
+// * \file   shirimochieffect.cpp
+// * \brief  å°»ã‚‚ã¡ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚¯ãƒ©ã‚¹
+// *
+// * \author éˆ´æœ¨è£•ç¨€
+/*********************************************************************/
+
 #include "shirimochieffect.h"
 
 ShirimochiEffect::ShirimochiEffect()
@@ -34,17 +41,17 @@ void ShirimochiEffect::PlayEffect(const vec::Vec3& pos)
 
     if(_handle == -1)
     {
-        return; // ƒGƒtƒFƒNƒgƒtƒ@ƒCƒ‹‚ª“Ç‚Ýž‚Ü‚ê‚Ä‚¢‚È‚¢
+        return; // ã‚¨ãƒ•ã‚§ã‚¯ãƒˆãƒ•ã‚¡ã‚¤ãƒ«ãŒèª­ã¿è¾¼ã¾ã‚Œã¦ã„ãªã„
     }
 
-    // Šù‚ÉÄ¶’†‚È‚ç’âŽ~
+    // æ—¢ã«å†ç”Ÿä¸­ãªã‚‰åœæ­¢
     if(_playHandle != -1)
     {
         em->StopEffect(_playHandle);
         _playHandle = -1;
     }
 
-    // ƒGƒtƒFƒNƒgÄ¶
+    // ã‚¨ãƒ•ã‚§ã‚¯ãƒˆå†ç”Ÿ
     _playHandle = em->PlayEffect3DPos(_handle, pos);
 }
 

@@ -1,8 +1,8 @@
-/*********************************************************************/
+ï»¿/*********************************************************************/
 // * \file   walkeffect.cpp
-// * \brief  •à‚«ƒGƒtƒFƒNƒgƒNƒ‰ƒX
+// * \brief  æ­©ãã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚¯ãƒ©ã‚¹
 // *
-// * \author —é–Ø—T‹H
+// * \author éˆ´æœ¨è£•ç¨€
 /*********************************************************************/
 
 #include "walkeffect.h"
@@ -21,7 +21,7 @@ WalkEffect::WalkEffect()
 bool WalkEffect::Initialize()
 {
 	base::Initialize();
-	// ef::EF_walk ‚ğƒ[ƒh
+	// ef::EF_walk ã‚’ãƒ­ãƒ¼ãƒ‰
 	_handle = EffekseerManager::GetInstance()->LoadEffect(ef::EF_walk, 1.0f);
 	return true;
 }
@@ -46,7 +46,7 @@ bool WalkEffect::StopPlaying()
 	bool isStop = false;
 	auto em = EffekseerManager::GetInstance();
 
-	// ‚±‚ÌƒCƒ“ƒXƒ^ƒ“ƒX‚ª‹L˜^‚µ‚Ä‚¢‚é‘S‚Ä‚ÌÄ¶ƒnƒ“ƒhƒ‹‚ğ’â~
+	// ã“ã®ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãŒè¨˜éŒ²ã—ã¦ã„ã‚‹å…¨ã¦ã®å†ç”Ÿãƒãƒ³ãƒ‰ãƒ«ã‚’åœæ­¢
 	for(auto h : _playHandles)
 	{
 		if(h != -1 && em)
@@ -57,7 +57,7 @@ bool WalkEffect::StopPlaying()
 	}
 	_playHandles.clear();
 
-	// EffectBase ‚ª‚Â’Pˆêƒnƒ“ƒhƒ‹‚à’â~i”O‚Ì‚½‚ßj
+	// EffectBase ãŒæŒã¤å˜ä¸€ãƒãƒ³ãƒ‰ãƒ«ã‚‚åœæ­¢ï¼ˆå¿µã®ãŸã‚ï¼‰
 	if(base::StopPlaying())
 	{
 		isStop = true;
@@ -71,7 +71,7 @@ bool WalkEffect::Process()
 {
 	base::Process();
 
-	// ƒvƒŒƒCƒ„[–¢İ’è‚È‚ç‰½‚à‚µ‚È‚¢
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼æœªè¨­å®šãªã‚‰ä½•ã‚‚ã—ãªã„
 	if(!_playerBase) return true;
 
 	PlayerTanuki* tanuki = dynamic_cast<PlayerTanuki*>(_playerBase);
@@ -82,10 +82,10 @@ bool WalkEffect::Process()
 	}
 	else
 	{
-		isDash = false; // ƒvƒŒƒCƒ„[‚ª PlayerTanuki ‚Å‚È‚¢ê‡‚Íƒ_ƒbƒVƒ…‚µ‚Ä‚¢‚È‚¢‚Æ‚İ‚È‚·
+		isDash = false; // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒ PlayerTanuki ã§ãªã„å ´åˆã¯ãƒ€ãƒƒã‚·ãƒ¥ã—ã¦ã„ãªã„ã¨ã¿ãªã™
 	}
 
-	// ƒ_ƒbƒVƒ…ŠJn‚ÉƒGƒtƒFƒNƒg‚ğ”­¶‚³‚¹‚é
+	// ãƒ€ãƒƒã‚·ãƒ¥é–‹å§‹æ™‚ã«ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’ç™ºç”Ÿã•ã›ã‚‹
 	if(isDash && !_wasDash)
 	{
 		vec::Vec3 pos = _playerBase->GetPos();
@@ -101,38 +101,38 @@ bool WalkEffect::Process()
 		}
 
 		EnemySoundManager::GetInstance()->EmitSound(
-			_playerBase->GetPos(),  // •ó” ‚ÌˆÊ’u
-			5,						// ‰¹‚Ì‘å‚«‚³ƒŒƒxƒ‹i1-3‚Å’²®j
-			400.0f,					// ‰¹”g‚ÌÅ‘å”¼Œa
-			10.0f					// ‰¹”g‚Ì‘¬“x
+			_playerBase->GetPos(),  // å®ç®±ã®ä½ç½®
+			5,						// éŸ³ã®å¤§ãã•ãƒ¬ãƒ™ãƒ«ï¼ˆ1-3ã§èª¿æ•´ï¼‰
+			400.0f,					// éŸ³æ³¢ã®æœ€å¤§åŠå¾„
+			10.0f					// éŸ³æ³¢ã®é€Ÿåº¦
 		);
-		_stepCounter = _stepIntervalFrames; // ƒ_ƒbƒVƒ…ŠJn‚ÉƒJƒEƒ“ƒ^ƒŠƒZƒbƒg‚µ‚Ä‘¦”­¶‚³‚¹‚é
+		_stepCounter = _stepIntervalFrames; // ãƒ€ãƒƒã‚·ãƒ¥é–‹å§‹æ™‚ã«ã‚«ã‚¦ãƒ³ã‚¿ãƒªã‚»ãƒƒãƒˆã—ã¦å³ç™ºç”Ÿã•ã›ã‚‹
 	}
 
-	_wasDash = isDash; // ¡‚Ìƒ_ƒbƒVƒ…ó‘Ô‚ğ‹L˜^‚µ‚ÄŸƒtƒŒ[ƒ€‚Å”äŠr‚·‚é‚½‚ß‚É•Û‘¶
+	_wasDash = isDash; // ä»Šã®ãƒ€ãƒƒã‚·ãƒ¥çŠ¶æ…‹ã‚’è¨˜éŒ²ã—ã¦æ¬¡ãƒ•ãƒ¬ãƒ¼ãƒ ã§æ¯”è¼ƒã™ã‚‹ãŸã‚ã«ä¿å­˜
 
-	// ƒvƒŒƒCƒ„[‚ª•às’†‚È‚çˆê’èŠÔŠu‚ÅƒGƒtƒFƒNƒg‚ğ”­¶i”­¶ˆÊ’u‚Í‚»‚ÌuŠÔ‚ÌÀ•W‚ğ“n‚µŒÅ’è‚·‚éj
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒæ­©è¡Œä¸­ãªã‚‰ä¸€å®šé–“éš”ã§ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’ç™ºç”Ÿï¼ˆç™ºç”Ÿä½ç½®ã¯ãã®ç¬é–“ã®åº§æ¨™ã‚’æ¸¡ã—å›ºå®šã™ã‚‹ï¼‰
 	if(_playerBase->_status == CharaBase::STATUS::WALK)
 	{
 		if(_stepCounter <= 0)
 		{
-			// ”­¶ˆÊ’u‚ğæ“¾iƒvƒŒƒCƒ„[ˆÊ’u‚»‚Ì‚à‚ÌB•K—v‚È‚ç Y ‚ğ’²®‚µ‚Ä‚­‚¾‚³‚¢j
+			// ç™ºç”Ÿä½ç½®ã‚’å–å¾—ï¼ˆãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ä½ç½®ãã®ã‚‚ã®ã€‚å¿…è¦ãªã‚‰ Y ã‚’èª¿æ•´ã—ã¦ãã ã•ã„ï¼‰
 			vec::Vec3 pos = _playerBase->GetPos();
 
-			// Effekseer ‚É”­¶‚ÌÀ•W‚ÅÄ¶iÄ¶Œã‚ÍˆÊ’uXV‚µ‚È‚¢ -> ŒÅ’èj
+			// Effekseer ã«ç™ºç”Ÿæ™‚ã®åº§æ¨™ã§å†ç”Ÿï¼ˆå†ç”Ÿå¾Œã¯ä½ç½®æ›´æ–°ã—ãªã„ -> å›ºå®šï¼‰
 			auto em = EffekseerManager::GetInstance();
 			if(em && _handle != -1)
 			{
-				// ResetStage “™‚Å StopPlaying() ‚ª—LŒø‚É“­‚­‚æ‚¤‚É‚·‚é
+				// ResetStage ç­‰ã§ StopPlaying() ãŒæœ‰åŠ¹ã«åƒãã‚ˆã†ã«ã™ã‚‹
 				int playHandle = em->PlayEffect3DPos(_handle, pos);
 				if(playHandle != -1)
 				{
-					//SetSpeedPlayingEffekseer3DEffect(playHandle, 10.0f); // ‘¬“x‚ğ0‚É‚µ‚ÄŒÅ’è
+					//SetSpeedPlayingEffekseer3DEffect(playHandle, 10.0f); // é€Ÿåº¦ã‚’0ã«ã—ã¦å›ºå®š
 					_playHandles.emplace_back(playHandle);
 				}
 			}
 
-			// ƒJƒEƒ“ƒ^ƒŠƒZƒbƒg
+			// ã‚«ã‚¦ãƒ³ã‚¿ãƒªã‚»ãƒƒãƒˆ
 			_stepCounter = _stepIntervalFrames;
 		}
 		else
@@ -142,7 +142,7 @@ bool WalkEffect::Process()
 	}
 	else
 	{
-		// •às‚Å‚È‚¢‚Æ‚«‚ÍƒJƒEƒ“ƒ^ƒŠƒZƒbƒg‚µ‚Ä‚¨‚­iŸ‚É•à‚«n‚ß‚½uŠÔ‚É‘¦”­¶‚³‚¹‚½‚¢ê‡‚Í‚±‚±‚ğ’²®j
+		// æ­©è¡Œã§ãªã„ã¨ãã¯ã‚«ã‚¦ãƒ³ã‚¿ãƒªã‚»ãƒƒãƒˆã—ã¦ãŠãï¼ˆæ¬¡ã«æ­©ãå§‹ã‚ãŸç¬é–“ã«å³ç™ºç”Ÿã•ã›ãŸã„å ´åˆã¯ã“ã“ã‚’èª¿æ•´ï¼‰
 		_stepCounter = 0;
 	}
 

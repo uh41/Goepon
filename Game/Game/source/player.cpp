@@ -3,9 +3,6 @@
 // * \brief  人狸状態クラス
 // *
 // * \author 鈴木裕稀
-// * \date   2025/12/15
-// * \作業内容: 新規作成 鈴木裕稀　2025/12/15
-//			  : hp追加	鈴木裕稀 2026/01/06
 /*********************************************************************/
 
 #include "player.h"
@@ -26,8 +23,8 @@ bool Player::Initialize()
 	_fTotalTime = 0.0f;
 	_fPlayTime = 0.0f;
 	// 位置、向きの初期化
-	_vPos = vec3::VGet(0.0f, 0.0f, 0.0f); // 初期位置が同じだが、押し出され処理のおかげで位置がずれる
-	_vDir = vec3::VGet(0.0f, 0.0f, -1.0f);// キャラモデルはデフォルトで-Z方向を向いている
+	_vPos = vec3::VGet(0.0f, 0.0f, 0.0f);
+	_vDir = vec3::VGet(0.0f, 0.0f, -1.0f);
 	// 腰位置の設定
 	_fColSubY = 40.0f;
 	// コリジョン半径の設定
@@ -175,11 +172,6 @@ bool Player::Process()
 
 	SetTargetRotationFromDirection(_v); // 向きの目標値を移動方向に合わせる
 
-	// 重要：ここで直接 _vPos に加算しない。
-	// 移動（位置更新）と床判定は ModeGame::EscapeCollision に委ねる。
-	// 代わりに入力ベクトルを保存して、EscapeCollision が使えるようにする。
-
-	// 優先順：アナログ > キーボード
 	if (length > 0.0f)
 	{
 		_vInput = vec3::VGet(lStickZ, 0.0f, lStickX);

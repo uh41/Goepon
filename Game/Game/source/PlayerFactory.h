@@ -1,8 +1,8 @@
-/*********************************************************************/
+ï»¿/*********************************************************************/
 // * \file   playerfactory.cpp
-// * \brief  ƒvƒŒƒCƒ„[HêƒNƒ‰ƒX
+// * \brief  ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼å·¥å ´ã‚¯ãƒ©ã‚¹
 // *
-// * \author —é–Ø—T‹H
+// * \author éˆ´æœ¨è£•ç¨€
 /*********************************************************************/
 
 #pragma once
@@ -16,25 +16,25 @@ class PlayerMono;
 class PlayerFactory
 {
 public:
-	using Creator = at::fupc<PlayerBase>; // ƒvƒŒƒCƒ„[¶¬ŠÖ”‚ÌŒ^
-	using PlayerType = PlayerBase::PlayerType; // ƒvƒŒƒCƒ„[‚Ìí—Ş‚ğ•\‚·—ñ‹“Œ^
+	using Creator = at::fupc<PlayerBase>; // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ç”Ÿæˆé–¢æ•°ã®å‹
+	using PlayerType = PlayerBase::PlayerType; // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ç¨®é¡ã‚’è¡¨ã™åˆ—æŒ™å‹
 
-	static bool Initialize();// ‰Šú‰»
-	static bool Terminate(); // I—¹ˆ—
+	static bool Initialize();// åˆæœŸåŒ–
+	static bool Terminate(); // çµ‚äº†å‡¦ç†
 
-	static PlayerBase* GetTanukiPlayer(); // ƒ^ƒkƒLƒvƒŒƒCƒ„[‚ğæ“¾
-	static PlayerBase* GetHumanPlayer(); // lŠÔƒvƒŒƒCƒ„[‚ğæ“¾
-	static PlayerBase* GetMonoPlayer(); // ƒ‚ƒmƒvƒŒƒCƒ„[‚ğæ“¾
-	static PlayerBase* GetPlayer(PlayerType type); // ƒvƒŒƒCƒ„[‚ğæ“¾
+	static PlayerBase* GetTanukiPlayer(); // ã‚¿ãƒŒã‚­ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’å–å¾—
+	static PlayerBase* GetHumanPlayer(); // äººé–“ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’å–å¾—
+	static PlayerBase* GetMonoPlayer(); // ãƒ¢ãƒãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’å–å¾—
+	static PlayerBase* GetPlayer(PlayerType type); // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’å–å¾—
 
-	static void RegisterType(PlayerType type, Creator creator); // ƒvƒŒƒCƒ„[‚Ìí—Ş‚Æ¶¬ŠÖ”‚ğ“o˜^‚·‚éŠÖ”
+	static void RegisterType(PlayerType type, Creator creator); // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ç¨®é¡ã¨ç”Ÿæˆé–¢æ•°ã‚’ç™»éŒ²ã™ã‚‹é–¢æ•°
 
 private:
-	static at::upc<PlayerTanuki> _tanukiPlayer; // ƒ^ƒkƒLƒvƒŒƒCƒ„[‚ÌƒCƒ“ƒXƒ^ƒ“ƒX
-	static at::upc<Player> _humanPlayer; // lŠÔƒvƒŒƒCƒ„[‚ÌƒCƒ“ƒXƒ^ƒ“ƒX
-	static at::upc<PlayerMono> _monoPlayer; // ƒ‚ƒmƒvƒŒƒCƒ„[‚ÌƒCƒ“ƒXƒ^ƒ“ƒX
+	static at::upc<PlayerTanuki> _tanukiPlayer; // ã‚¿ãƒŒã‚­ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹
+	static at::upc<Player> _humanPlayer; // äººé–“ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹
+	static at::upc<PlayerMono> _monoPlayer; // ãƒ¢ãƒãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹
 
-	static at::mtt<PlayerType, Creator>& GetRegistry(); // ƒvƒŒƒCƒ„[‚Ìí—Ş‚Æ¶¬ŠÖ”‚Ìƒ}ƒbƒv‚ğæ“¾‚·‚éŠÖ”
-	static at::upc<PlayerBase> CreatePlayer(PlayerType type); // ƒvƒŒƒCƒ„[‚ğ¶¬‚·‚éŠÖ”
+	static at::mtt<PlayerType, Creator>& GetRegistry(); // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ç¨®é¡ã¨ç”Ÿæˆé–¢æ•°ã®ãƒãƒƒãƒ—ã‚’å–å¾—ã™ã‚‹é–¢æ•°
+	static at::upc<PlayerBase> CreatePlayer(PlayerType type); // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’ç”Ÿæˆã™ã‚‹é–¢æ•°
 };
 

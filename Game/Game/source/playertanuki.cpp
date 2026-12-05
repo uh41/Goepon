@@ -1,4 +1,10 @@
-﻿
+﻿/*********************************************************************/
+// * \file   playertanuki.cpp
+// * \brief  狸クラス
+// *
+// * \author 鈴木裕稀
+/*********************************************************************/
+
 #include "playertanuki.h"
 #include "appframe.h"
 #include "applicationglobal.h"
@@ -17,8 +23,8 @@ bool PlayerTanuki::Initialize()
 
 	_fColSubY = 40.0f;
 	
-	_fCollisionR = 30.0f;			// キャラの当たり判定用の円の半径
-	_fCollisionWeight = 20.0f;		// キャラの重さ
+	_fCollisionR = 30.0f;
+	_fCollisionWeight = 20.0f;
 	_cam = nullptr;
 	_fMvSpeed = 7.0f;
 

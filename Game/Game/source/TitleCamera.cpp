@@ -1,10 +1,10 @@
-#include "TitleCamera.h"
+ï»¿#include "TitleCamera.h"
 
 bool TitleCamera::Initialize()
 {
 	base::Initialize();
 
-	// ƒ^ƒCƒgƒ‹ƒJƒƒ‰‚Ì‰Šúİ’è
+	// ã‚¿ã‚¤ãƒˆãƒ«ã‚«ãƒ¡ãƒ©ã®åˆæœŸè¨­å®š
 	_vPos = vec::Vec3(50.0f, 120.0f, -250.0f);
 	_vTarget = vec::Vec3(25.0f, 50.0f, 0.0f);
 	_clipNear = 1.0f;

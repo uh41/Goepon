@@ -1,8 +1,8 @@
-/*********************************************************************/
+﻿/*********************************************************************/
 // * \file   sounditembgm.h
-// * \brief  BGM�Đ��N���X
+// * \brief  BGM再生クラス
 // *
-// * \author ��ؗT�H
+// * \author 授業、鈴木裕稀
 /*********************************************************************/
 
 #pragma once
@@ -11,7 +11,7 @@
 
 class SoundServer;
 
-// BGM�Đ��N���X
+// BGM再生クラス
 namespace soundserver
 {
 	class SoundItemBGM : public SoundItemStream
@@ -27,14 +27,14 @@ namespace soundserver
 		{
 			if(_soundServer)
 			{
-				_soundServer->StopType(TYPE::BGM); // ����BGM���~����
+				_soundServer->StopType(TYPE::BGM); // 他のBGMを停止する
 			}
 
-			StreamLoad();	// �X�g���[���Đ��̂��̂����[�h����
+			StreamLoad();	// ストリーム再生のものをロードする
 
 			if(IsPlay() == false)
 			{
-				PlayMem(DX_PLAYTYPE_LOOP);		// ���[�v�Đ��ōĐ�����
+				PlayMem(DX_PLAYTYPE_LOOP);		// ループ再生で再生する
 			}
 		}
 	};

@@ -2,7 +2,7 @@
 // * \file   utilmacro.h
 // * \brief  Utility Macro
 // *
-// * \author 鈴木裕稀
+// * \author 授業、鈴木裕稀
 /*********************************************************************/
 
 #define	SAFE_DELETE(x)	if(x){ delete x; x = nullptr; }

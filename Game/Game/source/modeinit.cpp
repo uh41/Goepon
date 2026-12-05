@@ -1,3 +1,10 @@
+ï»¿/*********************************************************************/
+// * \file   modeinit.cpp
+// * \brief  å­¦æ ¡ã®ãƒ­ã‚´ã‚¯ãƒ©ã‚¹
+// *
+// * \author éˆ´æœ¨è£•ç¨€
+/*********************************************************************/
+
 #include "modeinit.h"
 #include "modeteamlogo.h"
 
@@ -12,8 +19,8 @@ ModeInit::ModeInit()
 {
 	Initialize();
 
-	Fade::GetInstance()->ColorMask(0, 0, 0, 255);		// ƒJƒ‰[ƒ}ƒXƒN‚ÌÝ’è
-	Fade::GetInstance()->FadeIn(FADE_FRAME);	// ƒtƒF[ƒhƒCƒ“ŠJŽn
+	Fade::GetInstance()->ColorMask(0, 0, 0, 255);		// ã‚«ãƒ©ãƒ¼ãƒžã‚¹ã‚¯ã®è¨­å®š
+	Fade::GetInstance()->FadeIn(FADE_FRAME);	// ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¤ãƒ³é–‹å§‹
 
 	_state = ModeBase::State::FADE_IN;
 	_fadeTimer = 0;
@@ -44,7 +51,7 @@ bool ModeInit::Terminate()
 
 bool ModeInit::Process()
 {
-	// ƒtƒF[ƒhˆ—
+	// ãƒ•ã‚§ãƒ¼ãƒ‰å‡¦ç†
 	Fade::GetInstance()->Process();
 
 	ModeServer::GetInstance()->SkipProcessUnderLayer();

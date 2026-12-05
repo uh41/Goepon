@@ -1,3 +1,10 @@
+ï»¿/*********************************************************************/
+// * \file   playermono.cpp
+// * \brief  ãƒ¢ãƒã‚¯ãƒ©ã‚¹
+// *
+// * \author éˆ´æœ¨è£•ç¨€
+/*********************************************************************/
+
 #include "playermono.h"
 #include "applicationglobal.h"
 #include "playermanager.h"
@@ -25,8 +32,8 @@ bool PlayerMono::Initialize()
 
 	_fColSubY = 40.0f;
 
-	_fCollisionR = 30.0f;			// ƒLƒƒƒ‰‚Ì“–‚½‚è”»’è—p‚Ì‰~‚Ì”¼Œa
-	_fCollisionWeight = 20.0f;		// ƒLƒƒƒ‰‚Ìd‚³
+	_fCollisionR = 30.0f;
+	_fCollisionWeight = 20.0f;
 
 	_cam = nullptr;
 	_fMvSpeed = 3.5f;
@@ -141,7 +148,7 @@ bool PlayerMono::Process()
 		PlayerMonoSoundMove();
 	}
 
-	// ƒAƒjƒ[ƒVƒ‡ƒ“‚Ì–¼‘Oæ“¾
+	// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®åå‰å–å¾—
 	auto GetAnimName = [this](STATUS name) -> std::string
 		{
 			switch(name)
@@ -226,15 +233,15 @@ bool PlayerMono::Render()
 {
 	base::Render();
 
-	float vorty = atan2(_vDir.x * -1, _vDir.z * -1);// ƒ‚ƒfƒ‹‚ª•W€‚Å‚Ç‚¿‚ç‚ğŒü‚¢‚Ä‚¢‚é‚©‚Å®‚ª•Ï‚í‚é(‚±‚ê‚Í-z‚ğŒü‚¢‚Ä‚¢‚éê‡)
+	float vorty = atan2(_vDir.x * -1, _vDir.z * -1);// ãƒ¢ãƒ‡ãƒ«ãŒæ¨™æº–ã§ã©ã¡ã‚‰ã‚’å‘ã„ã¦ã„ã‚‹ã‹ã§å¼ãŒå¤‰ã‚ã‚‹(ã“ã‚Œã¯-zã‚’å‘ã„ã¦ã„ã‚‹å ´åˆ)
 
 	MATRIX mRotY = MGetRotY(DX_PI_F);
 
 	//MATRIX mRotX = MGetRotX(DX_PI_F);
 
-	MATRIX mTrans = MGetTranslate(DxlibConverter::VecToDxLib(_vPos)); // •½sˆÚ“®s—ñ
+	MATRIX mTrans = MGetTranslate(DxlibConverter::VecToDxLib(_vPos)); // å¹³è¡Œç§»å‹•è¡Œåˆ—
 
-	MATRIX mScale = MGetScale(VGet(2.5f, 2.5f, 2.5f));					// Šg‘ås—ñ
+	MATRIX mScale = MGetScale(VGet(2.5f, 2.5f, 2.5f));					// æ‹¡å¤§è¡Œåˆ—
 
 	MATRIX m = MGetIdent();
 

@@ -1,8 +1,8 @@
-/*********************************************************************/
+ï»¿/*********************************************************************/
 // * \file   walkeffect.h
-// * \brief  •à‚«ƒGƒtƒFƒNƒgƒNƒ‰ƒX
+// * \brief  æ­©ãã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚¯ãƒ©ã‚¹
 // *
-// * \author —é–Ø—T‹H
+// * \author éˆ´æœ¨è£•ç¨€
 /*********************************************************************/
 
 #pragma once
@@ -20,14 +20,14 @@ public:
 	virtual bool Process()override;
 	virtual bool Render()override;
 
-	virtual bool StopPlaying() override;// ƒGƒtƒFƒNƒg’â~
+	virtual bool StopPlaying() override;// ã‚¨ãƒ•ã‚§ã‚¯ãƒˆåœæ­¢
 
 	void SetPlayerPos(PlayerBase* player) { _playerBase = player; }
 
 protected:
 	PlayerBase* _playerBase;
-	int _stepIntervalFrames;	// •à‚­ƒGƒtƒFƒNƒg‚ÌÄ¶ŠÔŠu
-	int _stepCounter;			// •à‚­ƒGƒtƒFƒNƒg‚ÌƒJƒEƒ“ƒg
+	int _stepIntervalFrames;	// æ­©ãã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®å†ç”Ÿé–“éš”
+	int _stepCounter;			// æ­©ãã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®ã‚«ã‚¦ãƒ³ãƒˆ
 	at::vet<int> _playHandles;
-	bool _wasDash;				// ‘OƒtƒŒ[ƒ€‚Ìƒ_ƒbƒVƒ…ó‘Ô‚ğ‹L˜^‚·‚éƒtƒ‰ƒO
+	bool _wasDash;				// å‰ãƒ•ãƒ¬ãƒ¼ãƒ ã®ãƒ€ãƒƒã‚·ãƒ¥çŠ¶æ…‹ã‚’è¨˜éŒ²ã™ã‚‹ãƒ•ãƒ©ã‚°
 };

@@ -1,81 +1,81 @@
-/*********************************************************************/
+ï»¿/*********************************************************************/
 // * \file   aliastemplate.h
-// * \brief  ƒGƒCƒŠƒAƒXƒeƒ“ƒvƒŒ[ƒg
+// * \brief  ã‚¨ã‚¤ãƒªã‚¢ã‚¹ãƒ†ãƒ³ãƒ—ãƒ¬ãƒ¼ãƒˆ
 // *
-// * \author —é–Ø—T‹H
+// * \author éˆ´æœ¨è£•ç¨€
 /*********************************************************************/
 
 #pragma once
 #include "container.h"
 
-// ƒGƒCƒŠƒAƒXƒeƒ“ƒvƒŒ[ƒg
+// ã‚¨ã‚¤ãƒªã‚¢ã‚¹ãƒ†ãƒ³ãƒ—ãƒ¬ãƒ¼ãƒˆ
 namespace at
 {
 	template<typename C>
-	using vspc = std::vector<std::shared_ptr<C>>;	// ƒxƒNƒ^[‚ÆƒXƒ}[ƒgƒ|ƒCƒ“ƒ^‚ÆƒNƒ‰ƒX
+	using vspc = std::vector<std::shared_ptr<C>>;	// ãƒ™ã‚¯ã‚¿ãƒ¼ã¨ã‚¹ãƒãƒ¼ãƒˆãƒã‚¤ãƒ³ã‚¿ã¨ã‚¯ãƒ©ã‚¹
 
 	template<typename C>
-	using msc = std::map<std::string, C*>;			// ƒ}ƒbƒv‚ÆƒXƒgƒŠƒ“ƒO‚ÆƒNƒ‰ƒX
+	using msc = std::map<std::string, C*>;			// ãƒãƒƒãƒ—ã¨ã‚¹ãƒˆãƒªãƒ³ã‚°ã¨ã‚¯ãƒ©ã‚¹
 
 	template<typename C>
-	using spc = std::shared_ptr<C>;					//ƒXƒ}[ƒgƒ|ƒCƒ“ƒ^‚ÆƒNƒ‰ƒX
+	using spc = std::shared_ptr<C>;					//ã‚¹ãƒãƒ¼ãƒˆãƒã‚¤ãƒ³ã‚¿ã¨ã‚¯ãƒ©ã‚¹
 
 	template<typename C>
-	using upc = std::unique_ptr<C>;				// ƒ†ƒj[ƒNƒ|ƒCƒ“ƒ^‚ÆƒNƒ‰ƒX
+	using upc = std::unique_ptr<C>;				// ãƒ¦ãƒ‹ãƒ¼ã‚¯ãƒã‚¤ãƒ³ã‚¿ã¨ã‚¯ãƒ©ã‚¹
 
 	template<typename T>
-	using upt = std::unique_ptr<T>;				// ƒ†ƒj[ƒNƒ|ƒCƒ“ƒ^‚Æƒeƒ“ƒvƒŒ[ƒg(Œ^)
+	using upt = std::unique_ptr<T>;				// ãƒ¦ãƒ‹ãƒ¼ã‚¯ãƒã‚¤ãƒ³ã‚¿ã¨ãƒ†ãƒ³ãƒ—ãƒ¬ãƒ¼ãƒˆ(å‹)
 
 	template<typename C>
-	using vupc = std::vector<std::unique_ptr<C>>; // ƒxƒNƒ^[‚Æƒ†ƒj[ƒNƒ|ƒCƒ“ƒ^‚ÆƒNƒ‰ƒX
+	using vupc = std::vector<std::unique_ptr<C>>; // ãƒ™ã‚¯ã‚¿ãƒ¼ã¨ãƒ¦ãƒ‹ãƒ¼ã‚¯ãƒã‚¤ãƒ³ã‚¿ã¨ã‚¯ãƒ©ã‚¹
 
 	template<typename T>
-	using vupt = std::vector<std::unique_ptr<T>>; // ƒxƒNƒ^[‚Æƒ†ƒj[ƒNƒ|ƒCƒ“ƒ^‚Æƒeƒ“ƒvƒŒ[ƒg(Œ^)
+	using vupt = std::vector<std::unique_ptr<T>>; // ãƒ™ã‚¯ã‚¿ãƒ¼ã¨ãƒ¦ãƒ‹ãƒ¼ã‚¯ãƒã‚¤ãƒ³ã‚¿ã¨ãƒ†ãƒ³ãƒ—ãƒ¬ãƒ¼ãƒˆ(å‹)
 
 	template<typename T>
-	using qupt = std::queue<std::unique_ptr<T>>;		// ƒLƒ…[‚Æƒ†ƒj[ƒNƒ|ƒCƒ“ƒ^‚Æƒeƒ“ƒvƒŒ[ƒg(Œ^)
+	using qupt = std::queue<std::unique_ptr<T>>;		// ã‚­ãƒ¥ãƒ¼ã¨ãƒ¦ãƒ‹ãƒ¼ã‚¯ãƒã‚¤ãƒ³ã‚¿ã¨ãƒ†ãƒ³ãƒ—ãƒ¬ãƒ¼ãƒˆ(å‹)
 
 	template<typename T, typename C>
-	using umtc = std::unordered_map<T, C>;	// ƒAƒ“ƒI[ƒ_[ƒhƒ}ƒbƒv‚ÆƒXƒgƒŠƒ“ƒO‚ÆƒNƒ‰ƒX
+	using umtc = std::unordered_map<T, C>;	// ã‚¢ãƒ³ã‚ªãƒ¼ãƒ€ãƒ¼ãƒ‰ãƒãƒƒãƒ—ã¨ã‚¹ãƒˆãƒªãƒ³ã‚°ã¨ã‚¯ãƒ©ã‚¹
 
 	template<typename T, typename U>
-	using umtt = std::unordered_map<T, U>;	// ƒAƒ“ƒI[ƒ_[ƒhƒ}ƒbƒv‚Æƒeƒ“ƒvƒŒ[ƒg(Œ^)
+	using umtt = std::unordered_map<T, U>;	// ã‚¢ãƒ³ã‚ªãƒ¼ãƒ€ãƒ¼ãƒ‰ãƒãƒƒãƒ—ã¨ãƒ†ãƒ³ãƒ—ãƒ¬ãƒ¼ãƒˆ(å‹)
 
 	template<typename C, typename D>
-	using umcc = std::unordered_map<C,D>; // ƒAƒ“ƒI[ƒ_[ƒhƒ}ƒbƒv‚ÆƒNƒ‰ƒX‚ÆƒNƒ‰ƒX
+	using umcc = std::unordered_map<C,D>; // ã‚¢ãƒ³ã‚ªãƒ¼ãƒ€ãƒ¼ãƒ‰ãƒãƒƒãƒ—ã¨ã‚¯ãƒ©ã‚¹ã¨ã‚¯ãƒ©ã‚¹
 
 	template<typename T>
-	using ust = std::unordered_set<T>;			// ƒAƒ“ƒI[ƒ_[ƒhƒZƒbƒg‚Æƒeƒ“ƒvƒŒ[ƒg(Œ^)
+	using ust = std::unordered_set<T>;			// ã‚¢ãƒ³ã‚ªãƒ¼ãƒ€ãƒ¼ãƒ‰ã‚»ãƒƒãƒˆã¨ãƒ†ãƒ³ãƒ—ãƒ¬ãƒ¼ãƒˆ(å‹)
 
 	template<typename T, typename U>
-	using umss = std::unordered_map<std::string, std::string>; // ƒAƒ“ƒI[ƒ_[ƒhƒ}ƒbƒv‚ÆƒXƒgƒŠƒ“ƒO‚ÆƒXƒgƒŠƒ“ƒO 
+	using umss = std::unordered_map<std::string, std::string>; // ã‚¢ãƒ³ã‚ªãƒ¼ãƒ€ãƒ¼ãƒ‰ãƒãƒƒãƒ—ã¨ã‚¹ãƒˆãƒªãƒ³ã‚°ã¨ã‚¹ãƒˆãƒªãƒ³ã‚° 
 
 	template<typename C, size_t s>
-	using arc = std::array<C, s>;					// ƒAƒŒƒC‚ÆƒNƒ‰ƒX
+	using arc = std::array<C, s>;					// ã‚¢ãƒ¬ã‚¤ã¨ã‚¯ãƒ©ã‚¹
 
 	template<typename T, size_t s>
-	using art = std::array<T, s>;					// ƒAƒŒƒC‚Æƒeƒ“ƒvƒŒ[ƒg(Œ^)
+	using art = std::array<T, s>;					// ã‚¢ãƒ¬ã‚¤ã¨ãƒ†ãƒ³ãƒ—ãƒ¬ãƒ¼ãƒˆ(å‹)
 
 	template<typename C, typename D>
-	using vpcc = std::vector<std::pair<C, D>>;	// ƒxƒNƒ^[‚ÆƒyƒA‚ÆƒNƒ‰ƒX
+	using vpcc = std::vector<std::pair<C, D>>;	// ãƒ™ã‚¯ã‚¿ãƒ¼ã¨ãƒšã‚¢ã¨ã‚¯ãƒ©ã‚¹
 
 	template<typename C>
-	using vec = std::vector<C>;					// ƒxƒNƒ^[‚ÆƒNƒ‰ƒX
+	using vec = std::vector<C>;					// ãƒ™ã‚¯ã‚¿ãƒ¼ã¨ã‚¯ãƒ©ã‚¹
 
 	template<typename T>
-	using mst = std::map<std::string, T>;		// ƒ}ƒbƒv‚ÆƒXƒgƒŠƒ“ƒO‚Æƒeƒ“ƒvƒŒ[ƒg(Œ^)
+	using mst = std::map<std::string, T>;		// ãƒãƒƒãƒ—ã¨ã‚¹ãƒˆãƒªãƒ³ã‚°ã¨ãƒ†ãƒ³ãƒ—ãƒ¬ãƒ¼ãƒˆ(å‹)
 
 	template<typename T>
-	using vet = std::vector<T>;					// ƒxƒNƒ^[‚Æƒeƒ“ƒvƒŒ[ƒg(Œ^)
+	using vet = std::vector<T>;					// ãƒ™ã‚¯ã‚¿ãƒ¼ã¨ãƒ†ãƒ³ãƒ—ãƒ¬ãƒ¼ãƒˆ(å‹)
 
 	template<typename C>
-	using fc = std::function<C>;				// ƒtƒ@ƒ“ƒNƒVƒ‡ƒ“‚ÆƒNƒ‰ƒX
+	using fc = std::function<C>;				// ãƒ•ã‚¡ãƒ³ã‚¯ã‚·ãƒ§ãƒ³ã¨ã‚¯ãƒ©ã‚¹
 
 	template<typename C>
-	using fupc = std::function<std::unique_ptr<C>()>; // ƒtƒ@ƒ“ƒNƒVƒ‡ƒ“‚Æƒ†ƒj[ƒNƒ|ƒCƒ“ƒ^‚ÆƒNƒ‰ƒX
+	using fupc = std::function<std::unique_ptr<C>()>; // ãƒ•ã‚¡ãƒ³ã‚¯ã‚·ãƒ§ãƒ³ã¨ãƒ¦ãƒ‹ãƒ¼ã‚¯ãƒã‚¤ãƒ³ã‚¿ã¨ã‚¯ãƒ©ã‚¹
 
 	template<typename T, typename U>
-	using mtt = std::map<T, U>;					// ƒ}ƒbƒv‚Æƒeƒ“ƒvƒŒ[ƒg(Œ^)‚Æƒeƒ“ƒvƒŒ[ƒg(Œ^)
+	using mtt = std::map<T, U>;					// ãƒãƒƒãƒ—ã¨ãƒ†ãƒ³ãƒ—ãƒ¬ãƒ¼ãƒˆ(å‹)ã¨ãƒ†ãƒ³ãƒ—ãƒ¬ãƒ¼ãƒˆ(å‹)
 
 }
 

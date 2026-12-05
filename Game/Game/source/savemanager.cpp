@@ -1,3 +1,10 @@
+ï»¿/*********************************************************************/
+// * \file   savemanager.cpp
+// * \brief  ã‚»ãƒ¼ãƒ–ç®¡ç†ã‚¯ãƒ©ã‚¹
+// *
+// * \author éˆ´æœ¨è£•ç¨€
+/*********************************************************************/
+
 #include "savemanager.h"
 
 bool SaveManager::JsonToVec3(const nlohmann::json& j, vec::Vec3& out)
@@ -15,7 +22,7 @@ bool SaveManager::Save(const SaveData& data, const std::string& path)
 	std::filesystem::path p(path);
 	if(p.has_parent_path())
 	{
-		std::filesystem::create_directories(p.parent_path());// ƒfƒBƒŒƒNƒgƒŠ‚ª‘¶İ‚µ‚È‚¢ê‡‚Íì¬
+		std::filesystem::create_directories(p.parent_path());// ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªãŒå­˜åœ¨ã—ãªã„å ´åˆã¯ä½œæˆ
 	}
 
 	nlohmann::json j;
@@ -57,24 +64,24 @@ bool SaveManager::Save(const SaveData& data, const std::string& path)
 	}
 
 	auto Path = p;
-	Path += ".tmp"; // ‘‚«‚İ’†‚Ìˆêƒtƒ@ƒCƒ‹
+	Path += ".tmp"; // æ›¸ãè¾¼ã¿ä¸­ã®ä¸€æ™‚ãƒ•ã‚¡ã‚¤ãƒ«
 	{
-		std::ofstream ofs(Path, std::ios::binary);// ‘‚«‚İ—p‚Ìƒtƒ@ƒCƒ‹ƒXƒgƒŠ[ƒ€‚ğŠJ‚­
+		std::ofstream ofs(Path, std::ios::binary);// æ›¸ãè¾¼ã¿ç”¨ã®ãƒ•ã‚¡ã‚¤ãƒ«ã‚¹ãƒˆãƒªãƒ¼ãƒ ã‚’é–‹ã
 		if(!ofs.is_open())
 		{
-			return false; // ƒtƒ@ƒCƒ‹‚ªŠJ‚¯‚È‚¢ê‡‚Ífalse‚ğ•Ô‚·
+			return false; // ãƒ•ã‚¡ã‚¤ãƒ«ãŒé–‹ã‘ãªã„å ´åˆã¯falseã‚’è¿”ã™
 		}
 
-		ofs << j.dump(2); // JSON‚ğ®Œ`‚µ‚Ä‘‚«‚Ş
-		ofs.close(); // ƒtƒ@ƒCƒ‹ƒXƒgƒŠ[ƒ€‚ğ•Â‚¶‚é
+		ofs << j.dump(2); // JSONã‚’æ•´å½¢ã—ã¦æ›¸ãè¾¼ã‚€
+		ofs.close(); // ãƒ•ã‚¡ã‚¤ãƒ«ã‚¹ãƒˆãƒªãƒ¼ãƒ ã‚’é–‰ã˜ã‚‹
 	}
 
-	std::error_code ec; // ƒGƒ‰[ƒR[ƒh‚ğó‚¯æ‚é‚½‚ß‚ÌƒIƒuƒWƒFƒNƒg
-	std::filesystem::rename(Path, p, ec); // ˆêƒtƒ@ƒCƒ‹‚ğ–Ú“I‚Ìƒtƒ@ƒCƒ‹–¼‚ÉƒŠƒl[ƒ€
+	std::error_code ec; // ã‚¨ãƒ©ãƒ¼ã‚³ãƒ¼ãƒ‰ã‚’å—ã‘å–ã‚‹ãŸã‚ã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
+	std::filesystem::rename(Path, p, ec); // ä¸€æ™‚ãƒ•ã‚¡ã‚¤ãƒ«ã‚’ç›®çš„ã®ãƒ•ã‚¡ã‚¤ãƒ«åã«ãƒªãƒãƒ¼ãƒ 
 	if(ec)
 	{
-		std::filesystem::remove(p, ec); // Šù‘¶‚Ìƒtƒ@ƒCƒ‹‚ğíœi‘¶İ‚·‚éê‡j
-		std::filesystem::rename(Path, p, ec); // Ä“xƒŠƒl[ƒ€‚ğ‚İ‚é
+		std::filesystem::remove(p, ec); // æ—¢å­˜ã®ãƒ•ã‚¡ã‚¤ãƒ«ã‚’å‰Šé™¤ï¼ˆå­˜åœ¨ã™ã‚‹å ´åˆï¼‰
+		std::filesystem::rename(Path, p, ec); // å†åº¦ãƒªãƒãƒ¼ãƒ ã‚’è©¦ã¿ã‚‹
 	}
 
 	return true;
@@ -82,17 +89,17 @@ bool SaveManager::Save(const SaveData& data, const std::string& path)
 
 bool SaveManager::TryLoad(SaveData& outData, const std::string& path)
 {
-	std::ifstream ifs(path, std::ios::binary);// “Ç‚İ‚İ—p‚Ìƒtƒ@ƒCƒ‹ƒXƒgƒŠ[ƒ€‚ğŠJ‚­
+	std::ifstream ifs(path, std::ios::binary);// èª­ã¿è¾¼ã¿ç”¨ã®ãƒ•ã‚¡ã‚¤ãƒ«ã‚¹ãƒˆãƒªãƒ¼ãƒ ã‚’é–‹ã
 	if(!ifs.is_open())
 	{
-		return false; // ƒtƒ@ƒCƒ‹‚ªŠJ‚¯‚È‚¢ê‡‚Ífalse‚ğ•Ô‚·
+		return false; // ãƒ•ã‚¡ã‚¤ãƒ«ãŒé–‹ã‘ãªã„å ´åˆã¯falseã‚’è¿”ã™
 	}
 
 	nlohmann::json j;
-	ifs >> j; // JSON‚ğ“Ç‚İ‚Ş
-	ifs.close(); // ƒtƒ@ƒCƒ‹ƒXƒgƒŠ[ƒ€‚ğ•Â‚¶‚é
+	ifs >> j; // JSONã‚’èª­ã¿è¾¼ã‚€
+	ifs.close(); // ãƒ•ã‚¡ã‚¤ãƒ«ã‚¹ãƒˆãƒªãƒ¼ãƒ ã‚’é–‰ã˜ã‚‹
 
-	outData = SaveData{}; // ƒfƒtƒHƒ‹ƒg’l‚Å‰Šú‰»
+	outData = SaveData{}; // ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆå€¤ã§åˆæœŸåŒ–
 
 	if(j.contains("version"))
 	{
@@ -162,7 +169,7 @@ bool SaveManager::TryLoad(SaveData& outData, const std::string& path)
 			auto& arr = it.value();
 			if(!arr.is_array())
 			{
-				continue; // ”z—ñ‚Å‚È‚¢ê‡‚ÍƒXƒLƒbƒv
+				continue; // é…åˆ—ã§ãªã„å ´åˆã¯ã‚¹ã‚­ãƒƒãƒ—
 			}
 
 			at::vet<SaveData::PatrolPoint> points;

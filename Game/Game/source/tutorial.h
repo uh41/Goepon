@@ -1,15 +1,23 @@
+ï»¿/*********************************************************************/
+// * \file   tutorial.h
+// * \brief  ãƒãƒ¥ãƒ¼ãƒˆãƒªã‚¢ãƒ«ã‚¯ãƒ©ã‚¹
+// *
+// * \author éˆ´æœ¨è£•ç¨€
+/*********************************************************************/
+
 #pragma once
 #include "objectbase.h"
+
 class Tutorial : public ObjectBase
 {
 	typedef ObjectBase base;
 public:
 	Tutorial();
 	virtual ~Tutorial() = default;
-	bool Initialize() override; // ‰Šú‰»
-	bool Terminate()  override; // I—¹
-	bool Process()    override; // ˆ—
-	bool Render()     override; // •`‰æ
+	bool Initialize() override; // åˆæœŸåŒ–
+	bool Terminate()  override; // çµ‚äº†
+	bool Process()    override; // å‡¦ç†
+	bool Render()     override; // æç”»
 
 	auto GetTutorialCollisionFrame() const { return _tutorialCollisionFrame; }
 
@@ -18,17 +26,17 @@ public:
 	auto GetEventId() const { return _eventId; }
 	void SetEventId(int id) { _eventId = id; }
 
-	void PlayTutorial();// ƒ`ƒ…[ƒgƒŠƒAƒ‹ƒGƒtƒFƒNƒg‚ÌÄ¶
+	void PlayTutorial();// ãƒãƒ¥ãƒ¼ãƒˆãƒªã‚¢ãƒ«ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®å†ç”Ÿ
 
-	void LoadEffect();// ƒCƒxƒ“ƒg‚Ì“Ç‚İ‚İ
+	void LoadEffect();// ã‚¤ãƒ™ãƒ³ãƒˆã®èª­ã¿è¾¼ã¿
 
 protected:
 
-	at::umtt<std::string, int> _eventHandle; // ƒCƒxƒ“ƒg–¼‚Æƒnƒ“ƒhƒ‹
+	at::umtt<std::string, int> _eventHandle; // ã‚¤ãƒ™ãƒ³ãƒˆåã¨ãƒãƒ³ãƒ‰ãƒ«
 
-	int _tutorialCollisionFrame; // “–‚½‚è”»’è—pƒtƒŒ[ƒ€
-	int _attachIndex;             // ƒ‚ƒfƒ‹‚Ì“–‚½‚è”»’è—pƒtƒŒ[ƒ€‚ÌƒAƒ^ƒbƒ`”Ô†
-	bool _isVisible;              // •\¦ƒtƒ‰ƒO
-	int _eventId;                  // ƒCƒxƒ“ƒgID
+	int _tutorialCollisionFrame; // å½“ãŸã‚Šåˆ¤å®šç”¨ãƒ•ãƒ¬ãƒ¼ãƒ 
+	int _attachIndex;             // ãƒ¢ãƒ‡ãƒ«ã®å½“ãŸã‚Šåˆ¤å®šç”¨ãƒ•ãƒ¬ãƒ¼ãƒ ã®ã‚¢ã‚¿ãƒƒãƒç•ªå·
+	bool _isVisible;              // è¡¨ç¤ºãƒ•ãƒ©ã‚°
+	int _eventId;                  // ã‚¤ãƒ™ãƒ³ãƒˆID
 };
 

@@ -1,3 +1,10 @@
+ï»¿/*********************************************************************/
+// * \file   modeteamlogo.cpp
+// * \brief  ãƒãƒ¼ãƒ ãƒ­ã‚´ã‚¯ãƒ©ã‚¹
+// *
+// * \author éˆ´æœ¨è£•ç¨€
+/*********************************************************************/
+
 #include "modeteamlogo.h"
 #include "modetitle.h"
 
@@ -12,8 +19,8 @@ ModeTeamLogo::ModeTeamLogo()
 {
 	Initialize();
 
-	Fade::GetInstance()->ColorMask(0, 0, 0, 255);		// ƒJƒ‰[ƒ}ƒXƒN‚ÌÝ’è
-	Fade::GetInstance()->FadeIn(FADE_FRAME);	// ƒtƒF[ƒhƒCƒ“ŠJŽn
+	Fade::GetInstance()->ColorMask(0, 0, 0, 255);		// ã‚«ãƒ©ãƒ¼ãƒžã‚¹ã‚¯ã®è¨­å®š
+	Fade::GetInstance()->FadeIn(FADE_FRAME);	// ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¤ãƒ³é–‹å§‹
 
 	_state = ModeBase::State::FADE_IN;
 	_fadeTimer = 0;
@@ -43,7 +50,7 @@ bool ModeTeamLogo::Terminate()
 
 bool ModeTeamLogo::Process()
 {
-	// ƒtƒF[ƒhˆ—
+	// ãƒ•ã‚§ãƒ¼ãƒ‰å‡¦ç†
 	Fade::GetInstance()->Process();
 	ModeServer::GetInstance()->SkipProcessUnderLayer();
 	ModeServer::GetInstance()->SkipRenderUnderLayer();
@@ -65,7 +72,7 @@ bool ModeTeamLogo::Process()
 			if(_fadeTimer <= 0)
 			{
 				_state = ModeBase::State::FADE_OUT;
-				Fade::GetInstance()->FadeOut(0, 0, 0, FADE_FRAME);	// ƒtƒF[ƒhƒAƒEƒgŠJŽn
+				Fade::GetInstance()->FadeOut(0, 0, 0, FADE_FRAME);	// ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¢ã‚¦ãƒˆé–‹å§‹
 			}
 			break;
 		}
@@ -79,7 +86,7 @@ bool ModeTeamLogo::Process()
 		}
 		case ModeBase::State::DONE:
 		{
-			// ŽŸ‚Ìƒ‚[ƒh‚ÖˆÚs
+			// æ¬¡ã®ãƒ¢ãƒ¼ãƒ‰ã¸ç§»è¡Œ
 			ModeServer::GetInstance()->Add(NEW ModeTitle(), 1, "game");
 			ModeServer::GetInstance()->Del(this);
 
@@ -91,10 +98,10 @@ bool ModeTeamLogo::Process()
 
 bool ModeTeamLogo::Render()
 {
-	// ‰æ–Ê’†‰›‚ÉƒƒS‚ð•`‰æ
+	// ç”»é¢ä¸­å¤®ã«ãƒ­ã‚´ã‚’æç”»
 
 	DrawGraph(0, 0, _handle, TRUE);
-	// ƒtƒF[ƒh•`‰æ
+	// ãƒ•ã‚§ãƒ¼ãƒ‰æç”»
 	Fade::GetInstance()->Render();
 	return true;
 }

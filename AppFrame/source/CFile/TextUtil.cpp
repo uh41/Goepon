@@ -1,13 +1,13 @@
-#include "TextUtil.h"
+ï»¿#include "TextUtil.h"
 
-// ‹ó”’ƒ`ƒFƒbƒN
+// ç©ºç™½ãƒã‚§ãƒƒã‚¯
 bool TextUtil::IsSpace(unsigned char character)
 {
-	// ‹ó”’E‰üsEƒ^ƒu‚©‚Ç‚¤‚©‚ğ”»’è
+	// ç©ºç™½ãƒ»æ”¹è¡Œãƒ»ã‚¿ãƒ–ã‹ã©ã†ã‹ã‚’åˆ¤å®š
 	return std::isspace(character) != 0 || character == '\r' || character == '\n';
 }
 
-// std::string‚Ì‘O•ûƒgƒŠƒ€
+// std::stringã®å‰æ–¹ãƒˆãƒªãƒ 
 void TextUtil::LTrim(std::string& text)
 {
 	size_t i = 0;
@@ -16,38 +16,38 @@ void TextUtil::LTrim(std::string& text)
 	if(i > 0) text.erase(0, i);
 }
 
-// std::string‚ÌŒã•ûƒgƒŠƒ€
+// std::stringã®å¾Œæ–¹ãƒˆãƒªãƒ 
 void TextUtil::RTrim(std::string& text)
 {
-	// ‹ó‚©‚Ç‚¤‚©‚ğƒ`ƒFƒbƒN
+	// ç©ºã‹ã©ã†ã‹ã‚’ãƒã‚§ãƒƒã‚¯
 	if (text.empty()) return;
 	size_t i = text.size();
-	// •¶š—ñ‚ÌŒã‚ë‚©‚ç‹ó”’•¶š‚ğƒXƒLƒƒƒ“‚µ‚Ä‚¢‚­
+	// æ–‡å­—åˆ—ã®å¾Œã‚ã‹ã‚‰ç©ºç™½æ–‡å­—ã‚’ã‚¹ã‚­ãƒ£ãƒ³ã—ã¦ã„ã
 	while (i > 0 && IsSpace(StCas<unsigned char>(text[i - 1])))
 	{
-		// ‹ó”’‚ªŒ©‚Â‚©‚é‚½‚Ñ‚ÉA—LŒø‚È•¶š”(i)‚ğŒ¸‚ç‚µ‚Ä‚¢‚­
+		// ç©ºç™½ãŒè¦‹ã¤ã‹ã‚‹ãŸã³ã«ã€æœ‰åŠ¹ãªæ–‡å­—æ•°(i)ã‚’æ¸›ã‚‰ã—ã¦ã„ã
 		--i;
 	}
-	// —LŒø‚È•¶šˆÈ~‚ğíœ
+	// æœ‰åŠ¹ãªæ–‡å­—ä»¥é™ã‚’å‰Šé™¤
 	if (i < text.size())
 	{
 		text.erase(i);
 	}
 }
 
-// ‘OŒãƒgƒŠƒ€
+// å‰å¾Œãƒˆãƒªãƒ 
 void TextUtil::Trim(std::string& str)
 {
 	LTrim(str);
 	RTrim(str);
 }
 
-// ¬•¶š•ÏŠ·
+// å°æ–‡å­—å¤‰æ›
 std::string TextUtil::ToLower(const std::string& input)
 {
 	std::string dst = input;
 
-	// 1•¶š‚¸‚Â¬•¶š‰»
+	// 1æ–‡å­—ãšã¤å°æ–‡å­—åŒ–
 	for(size_t i = 0; i < dst.size(); ++i)
 	{
 		dst[i] = StCas<char>(std::tolower(StCas<unsigned char>(dst[i])));
@@ -56,97 +56,97 @@ std::string TextUtil::ToLower(const std::string& input)
 }
 
 
-// •¶š—ñ-> float‚ÌˆÀ‘Sƒo[ƒX
+// æ–‡å­—åˆ—-> floatã®å®‰å…¨ãƒãƒ¼ã‚¹
 bool TextUtil::TryParseFloat(const std::string& text, float& outValue)
 {
-	// ‹óƒ`ƒFƒbƒN
+	// ç©ºãƒã‚§ãƒƒã‚¯
 	if (text.empty()) return false;
-	// •ÏŠ·‚ğ‚İ‚é
+	// å¤‰æ›ã‚’è©¦ã¿ã‚‹
 	try
 	{
-		// •¶š—ñ‚ğfloat‚É•ÏŠ·‚ğ‚İ‚é
-		// ––”ö‚É‹ó”’‚â‰üs(\r‚È‚Ç)‚ªŠÜ‚Ü‚ê‚Ä‚¢‚Ä‚àA”’l•”•ª‚¾‚¯‚ğ’Šo‰Â”\
+		// æ–‡å­—åˆ—ã‚’floatã«å¤‰æ›ã‚’è©¦ã¿ã‚‹
+		// æœ«å°¾ã«ç©ºç™½ã‚„æ”¹è¡Œ(\rãªã©)ãŒå«ã¾ã‚Œã¦ã„ã¦ã‚‚ã€æ•°å€¤éƒ¨åˆ†ã ã‘ã‚’æŠ½å‡ºå¯èƒ½
 		outValue = std::stof(text);
 		return true;
 	}
 	catch (...)
 	{
-		// ”’l‚Æ‚µ‚Ä‰ğß‚Å‚«‚È‚¢•¶š(‚ ‚¢‚¤‚¦‚¨“™)‚Ìê‡A
-		// ƒvƒƒOƒ‰ƒ€‚ğ—‚Æ‚³‚¸‚É¸”s‚Æ‚µ‚Äˆ—‚·‚é
+		// æ•°å€¤ã¨ã—ã¦è§£é‡ˆã§ããªã„æ–‡å­—(ã‚ã„ã†ãˆãŠç­‰)ã®å ´åˆã€
+		// ãƒ—ãƒ­ã‚°ãƒ©ãƒ ã‚’è½ã¨ã•ãšã«å¤±æ•—ã¨ã—ã¦å‡¦ç†ã™ã‚‹
 		return false;
 	}
 }
 
-// •¶š—ñˆÏ‚©‚çkey=value‚ğƒo[ƒX‚µ‚Ämap‚ğ•Ô‚·(CFil‚Æ‘g‚İ‡‚í‚¹‚Äg‚¤){ƒp[ƒT[ˆ—p
+// æ–‡å­—åˆ—å§”ã‹ã‚‰key=valueã‚’ãƒãƒ¼ã‚¹ã—ã¦mapã‚’è¿”ã™(CFilã¨çµ„ã¿åˆã‚ã›ã¦ä½¿ã†){ãƒ‘ãƒ¼ã‚µãƒ¼å‡¦ç†ï½
 std::unordered_map<std::string, std::string> TextUtil::ParseKeyValueConfig(const std::string& content)
 {
-	std::unordered_map<std::string, std::string> result; // Œ‹‰ÊŠi”[—pƒ}ƒbƒv
-	std::istringstream iss(content);                     // “ü—Í•¶š—ñƒXƒgƒŠ[ƒ€
-	std::string line;                                    // sƒoƒbƒtƒ@
-	// 1s‚¸‚Âæ‚èo‚·
+	std::unordered_map<std::string, std::string> result; // çµæœæ ¼ç´ç”¨ãƒãƒƒãƒ—
+	std::istringstream iss(content);                     // å…¥åŠ›æ–‡å­—åˆ—ã‚¹ãƒˆãƒªãƒ¼ãƒ 
+	std::string line;                                    // è¡Œãƒãƒƒãƒ•ã‚¡
+	// 1è¡Œãšã¤å–ã‚Šå‡ºã™
 	while (std::getline(iss, line))
 	{
 		Trim(line);
 		if (line.empty()) continue;
 		if (line[0] == '#' || line[0] == ';') continue;
 
-		// '='‚ÌˆÊ’u‚ğŒŸõ
+		// '='ã®ä½ç½®ã‚’æ¤œç´¢
 		size_t pos = line.find('=');
-		// '='‚ª–³‚¯‚ê‚ÎƒXƒLƒbƒv
+		// '='ãŒç„¡ã‘ã‚Œã°ã‚¹ã‚­ãƒƒãƒ—
 		if (pos == std::string::npos) continue;
 
-		// key‚Æval‚ğ•ªŠ„
+		// keyã¨valã‚’åˆ†å‰²
 		std::string key = line.substr(0, pos);
 		std::string val = line.substr(pos + 1);
-		// ‘OŒã‚Ì‹ó”’‚ğƒgƒŠƒ€
+		// å‰å¾Œã®ç©ºç™½ã‚’ãƒˆãƒªãƒ 
 		Trim(key);
 		Trim(val);
-		// val‚ÌŒã‚ë‚Ì‰üsƒR[ƒh‚ğíœ
+		// valã®å¾Œã‚ã®æ”¹è¡Œã‚³ãƒ¼ãƒ‰ã‚’å‰Šé™¤
 		while (!val.empty() && (val.back() == '\r' || val.back() == '\n'))
 		{
 			val.pop_back();
 		}
 
-		// key‚©val‚ª‹ó‚È‚çƒXƒLƒbƒv
+		// keyã‹valãŒç©ºãªã‚‰ã‚¹ã‚­ãƒƒãƒ—
 		if (key.empty() || val.empty()) continue;
 
-		// ¬•¶š‰»‚µ‚½key‚Å“o˜^
+		// å°æ–‡å­—åŒ–ã—ãŸkeyã§ç™»éŒ²
 		result[ToLower(key)] = val;
 	}
 	return result;
 }
 
-// İ’è’l—p‚ÌŠÖ”
+// è¨­å®šå€¤ç”¨ã®é–¢æ•°
 bool TextUtil::GetConfig(const at::umss<std::string, std::string>& config, const std::string& key, float& value)
 {
-	auto it = config.find(ToLower(key));// ¬•¶š‰»‚µ‚½key‚ÅŒŸõ
+	auto it = config.find(ToLower(key));// å°æ–‡å­—åŒ–ã—ãŸkeyã§æ¤œç´¢
 	if(it == config.end())
 	{
-		it = config.find(key); // Œ³‚Ìkey‚ÅÄŒŸõ
+		it = config.find(key); // å…ƒã®keyã§å†æ¤œç´¢
 		if(it == config.end())
 		{
-			return false; // Œ©‚Â‚©‚ç‚È‚©‚Á‚½
+			return false; // è¦‹ã¤ã‹ã‚‰ãªã‹ã£ãŸ
 		}
 	}
 
 	float val;
-	// •ÏŠ·‚ğ‚İ‚é
+	// å¤‰æ›ã‚’è©¦ã¿ã‚‹
 	if(!TryParseFloat(it->second, val))
 	{
-		return false; // •ÏŠ·¸”s
+		return false; // å¤‰æ›å¤±æ•—
 	}
 
 	value = val;
 	return true;
 }
 
-// 1‰ñƒtƒ@ƒCƒ‹‚ğ“Ç‚İ‚İA•¶š—ñ‚Æ‚µ‚Ä•Ô‚·
+// 1å›ãƒ•ã‚¡ã‚¤ãƒ«ã‚’èª­ã¿è¾¼ã¿ã€æ–‡å­—åˆ—ã¨ã—ã¦è¿”ã™
 at::umss<std::string, std::string> TextUtil::LoadConfigFile(const std::string& filename)
 {
 	CFile cfgFile(filename);
 	if(!cfgFile.Success())
 	{
-		return at::umss<std::string, std::string>();// ‹ó‚Ìƒ}ƒbƒv‚ğ•Ô‚·
+		return at::umss<std::string, std::string>();// ç©ºã®ãƒãƒƒãƒ—ã‚’è¿”ã™
 	}
-	return ParseKeyValueConfig(cfgFile.DataStr());// ƒp[ƒX‚µ‚Ä•Ô‚·
+	return ParseKeyValueConfig(cfgFile.DataStr());// ãƒ‘ãƒ¼ã‚¹ã—ã¦è¿”ã™
 }

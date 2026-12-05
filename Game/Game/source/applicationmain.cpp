@@ -2,7 +2,7 @@
 // * \file   applicationmain.cpp
 // * \brief  アプリケーションメインクラス
 // *
-// * \author 鈴木裕稀
+// * \author 授業、鈴木裕稀
 /*********************************************************************/
 
 #include "applicationmain.h"

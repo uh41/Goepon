@@ -1,3 +1,10 @@
+ï»¿/*********************************************************************/
+// * \file   modebase.cpp
+// * \brief  ãƒ¢ãƒ¼ãƒ‰ãƒ™ãƒ¼ã‚¹ã‚¯ãƒ©ã‚¹
+// *
+// * \author æˆæ¥­ã€éˆ´æœ¨è£•ç¨€
+/*********************************************************************/
+
 #include "mymath.h"
 
 #define TwoPI   (PI * 2.0f)
@@ -6,296 +13,296 @@
 namespace mymath
 {
 
-    // ƒC[ƒWƒ“ƒO
-    
-    // í‚É‰Á‘¬“x‚ªˆê’è‚ÅŠÉ‹}‚Ì‚È‚¢ƒC[ƒWƒ“ƒO
-    float EasingLinear(float cnt, float start, float end, float frames)
-    {
-        return (end - start) * cnt / frames + start;
-    }
+	// ã‚¤ãƒ¼ã‚¸ãƒ³ã‚°
+	
+	// å¸¸ã«åŠ é€Ÿåº¦ãŒä¸€å®šã§ç·©æ€¥ã®ãªã„ã‚¤ãƒ¼ã‚¸ãƒ³ã‚°
+	float EasingLinear(float cnt, float start, float end, float frames)
+	{
+		return (end - start) * cnt / frames + start;
+	}
 
-	// ‰Á‘¬‚µ‚Ä‚¢‚­ƒC[ƒWƒ“ƒO
-    float EasingInQuad(float cnt, float start, float end, float frames)
-    {
-        cnt /= frames;
-        return (end - start) * cnt * cnt + start;
-    }
+	// åŠ é€Ÿã—ã¦ã„ãã‚¤ãƒ¼ã‚¸ãƒ³ã‚°
+	float EasingInQuad(float cnt, float start, float end, float frames)
+	{
+		cnt /= frames;
+		return (end - start) * cnt * cnt + start;
+	}
 
-	// Œ¸‘¬‚µ‚Ä‚¢‚­ƒC[ƒWƒ“ƒO
-    float EasingOutQuad(float cnt, float start, float end, float frames)
-    {
-        cnt /= frames;
-        return -(end - start) * cnt * (cnt - 2) + start;
-    }
-    
-	// ‰Á‘¬‚µ‚Ä‚©‚çŒ¸‘¬‚µ‚Ä‚¢‚­ƒC[ƒWƒ“ƒO
-    float EasingInOutQuad(float cnt, float start, float end, float frames)
-    {
-        cnt /= StCas<float>(frames) / 2.0f; 
-        if(cnt < 1)
-        {
-            return StCas<float>((end - start) / 2.0f * cnt * cnt + start);
-        }
-        cnt--;
-        return StCas<float>(-(end - start) / 2.0f * (cnt * (cnt - 2) - 1) + start); 
-    }
+	// æ¸›é€Ÿã—ã¦ã„ãã‚¤ãƒ¼ã‚¸ãƒ³ã‚°
+	float EasingOutQuad(float cnt, float start, float end, float frames)
+	{
+		cnt /= frames;
+		return -(end - start) * cnt * (cnt - 2) + start;
+	}
+	
+	// åŠ é€Ÿã—ã¦ã‹ã‚‰æ¸›é€Ÿã—ã¦ã„ãã‚¤ãƒ¼ã‚¸ãƒ³ã‚°
+	float EasingInOutQuad(float cnt, float start, float end, float frames)
+	{
+		cnt /= StCas<float>(frames) / 2.0f; 
+		if(cnt < 1)
+		{
+			return StCas<float>((end - start) / 2.0f * cnt * cnt + start);
+		}
+		cnt--;
+		return StCas<float>(-(end - start) / 2.0f * (cnt * (cnt - 2) - 1) + start); 
+	}
 
-	// ‰Á‘¬‚ª‚³‚ç‚É‹­‚¢ƒC[ƒWƒ“ƒO
-    float EasingInCubic(float cnt, float start, float end, float frames)
-    {
-        cnt /= StCas<float>(frames);
-        return (end - start) * cnt * cnt * cnt + start;
-    }
+	// åŠ é€ŸãŒã•ã‚‰ã«å¼·ã„ã‚¤ãƒ¼ã‚¸ãƒ³ã‚°
+	float EasingInCubic(float cnt, float start, float end, float frames)
+	{
+		cnt /= StCas<float>(frames);
+		return (end - start) * cnt * cnt * cnt + start;
+	}
 
-	// Œ¸‘¬‚ª‚³‚ç‚É‹­‚¢ƒC[ƒWƒ“ƒO
-    float EasingOutCubic(float cnt, float start, float end, float frames)
-    {
-        cnt /= frames;
-        cnt--;
-        return StCas<float>((end - start) * (cnt * cnt * cnt + 1) + start);
-    }
+	// æ¸›é€ŸãŒã•ã‚‰ã«å¼·ã„ã‚¤ãƒ¼ã‚¸ãƒ³ã‚°
+	float EasingOutCubic(float cnt, float start, float end, float frames)
+	{
+		cnt /= frames;
+		cnt--;
+		return StCas<float>((end - start) * (cnt * cnt * cnt + 1) + start);
+	}
 
-	// ‰Á‘¬‚ÆŒ¸‘¬‚ª‚³‚ç‚É‹­‚¢ƒC[ƒWƒ“ƒO
-    float EasingInOutCubic(float cnt, float start, float end, float frames)
-    {
-        cnt /= StCas<float>(frames) / 2.0f;
-        if(cnt < 1)
-        {
-            return StCas<float>((end - start) / 2.0f * cnt * cnt * cnt + start);
-        }
-        cnt -= 2;
-        return StCas<float>((end - start) / 2.0f * (cnt * cnt * cnt + 2) + start);
-    }
+	// åŠ é€Ÿã¨æ¸›é€ŸãŒã•ã‚‰ã«å¼·ã„ã‚¤ãƒ¼ã‚¸ãƒ³ã‚°
+	float EasingInOutCubic(float cnt, float start, float end, float frames)
+	{
+		cnt /= StCas<float>(frames) / 2.0f;
+		if(cnt < 1)
+		{
+			return StCas<float>((end - start) / 2.0f * cnt * cnt * cnt + start);
+		}
+		cnt -= 2;
+		return StCas<float>((end - start) / 2.0f * (cnt * cnt * cnt + 2) + start);
+	}
 
-	// ‰Á‘¬‚ÆŒ¸‘¬‚ª‚³‚ç‚É‚³‚ç‚É‹­‚¢ƒC[ƒWƒ“ƒO
-    float EasingInQuart(float cnt, float start, float end, float frames)
-    {
-        cnt /= frames;
-        return (end - start) * cnt * cnt * cnt * cnt + start;
-    }
+	// åŠ é€Ÿã¨æ¸›é€ŸãŒã•ã‚‰ã«ã•ã‚‰ã«å¼·ã„ã‚¤ãƒ¼ã‚¸ãƒ³ã‚°
+	float EasingInQuart(float cnt, float start, float end, float frames)
+	{
+		cnt /= frames;
+		return (end - start) * cnt * cnt * cnt * cnt + start;
+	}
 
-	// Œ¸‘¬‚ª‚³‚ç‚É‚³‚ç‚É‹­‚¢ƒC[ƒWƒ“ƒO
-    float EasingOutQuart(float cnt, float start, float end, float frames)
-    {
-        cnt /= frames;
-        cnt--;
-        return -(end - start) * (cnt * cnt * cnt * cnt - 1) + start;
-    }
+	// æ¸›é€ŸãŒã•ã‚‰ã«ã•ã‚‰ã«å¼·ã„ã‚¤ãƒ¼ã‚¸ãƒ³ã‚°
+	float EasingOutQuart(float cnt, float start, float end, float frames)
+	{
+		cnt /= frames;
+		cnt--;
+		return -(end - start) * (cnt * cnt * cnt * cnt - 1) + start;
+	}
 
-	// ‰Á‘¬‚ÆŒ¸‘¬‚ª‚³‚ç‚É‚³‚ç‚É‹­‚¢ƒC[ƒWƒ“ƒO
-    float EasingInOutQuart(float cnt, float start, float end, float frames)
-    {
-        cnt /= frames / 2.0f;
-        if(cnt < 1)
-        {
-            return StCas<float>((end - start) / 2.0f * cnt * cnt * cnt * cnt + start);
-        }
-        cnt -= 2;
-        return StCas<float>(-(end - start) / 2.0f * (cnt * cnt * cnt * cnt - 2) + start);
-    }
+	// åŠ é€Ÿã¨æ¸›é€ŸãŒã•ã‚‰ã«ã•ã‚‰ã«å¼·ã„ã‚¤ãƒ¼ã‚¸ãƒ³ã‚°
+	float EasingInOutQuart(float cnt, float start, float end, float frames)
+	{
+		cnt /= frames / 2.0f;
+		if(cnt < 1)
+		{
+			return StCas<float>((end - start) / 2.0f * cnt * cnt * cnt * cnt + start);
+		}
+		cnt -= 2;
+		return StCas<float>(-(end - start) / 2.0f * (cnt * cnt * cnt * cnt - 2) + start);
+	}
 
-	// ‰Á‘¬‚ÆŒ¸‘¬‚ª‚³‚ç‚É‚³‚ç‚É‚³‚ç‚É‹­‚¢ƒC[ƒWƒ“ƒO
-    float EasingInQuint(float cnt, float start, float end, float frames)
-    {
-        cnt /= frames;
-        return (end - start) * cnt * cnt * cnt * cnt * cnt + start;
-    }
+	// åŠ é€Ÿã¨æ¸›é€ŸãŒã•ã‚‰ã«ã•ã‚‰ã«ã•ã‚‰ã«å¼·ã„ã‚¤ãƒ¼ã‚¸ãƒ³ã‚°
+	float EasingInQuint(float cnt, float start, float end, float frames)
+	{
+		cnt /= frames;
+		return (end - start) * cnt * cnt * cnt * cnt * cnt + start;
+	}
 
-	// Œ¸‘¬‚ª‚³‚ç‚É‚³‚ç‚É‚³‚ç‚É‹­‚¢ƒC[ƒWƒ“ƒO
-    float EasingOutQuint(float cnt, float start, float end, float frames)
-    {
-        cnt /= frames;
-        cnt--;
-        return (end - start) * (cnt * cnt * cnt * cnt * cnt + 1) + start;
-    }
+	// æ¸›é€ŸãŒã•ã‚‰ã«ã•ã‚‰ã«ã•ã‚‰ã«å¼·ã„ã‚¤ãƒ¼ã‚¸ãƒ³ã‚°
+	float EasingOutQuint(float cnt, float start, float end, float frames)
+	{
+		cnt /= frames;
+		cnt--;
+		return (end - start) * (cnt * cnt * cnt * cnt * cnt + 1) + start;
+	}
 
-	// ‰Á‘¬‚ÆŒ¸‘¬‚ª‚³‚ç‚É‚³‚ç‚É‚³‚ç‚É‹­‚¢ƒC[ƒWƒ“ƒO
-    float EasingInOutQuint(float cnt, float start, float end, float frames)
-    {
-        cnt /= frames / 2.0f;
-        if(cnt < 1)
-        {
-            return StCas<float>((end - start) / 2.0f * cnt * cnt * cnt * cnt * cnt + start);
-        }
-        cnt -= 2;
-        return StCas<float>((end - start) / 2.0f * (cnt * cnt * cnt * cnt * cnt + 2) + start);
-    }
+	// åŠ é€Ÿã¨æ¸›é€ŸãŒã•ã‚‰ã«ã•ã‚‰ã«ã•ã‚‰ã«å¼·ã„ã‚¤ãƒ¼ã‚¸ãƒ³ã‚°
+	float EasingInOutQuint(float cnt, float start, float end, float frames)
+	{
+		cnt /= frames / 2.0f;
+		if(cnt < 1)
+		{
+			return StCas<float>((end - start) / 2.0f * cnt * cnt * cnt * cnt * cnt + start);
+		}
+		cnt -= 2;
+		return StCas<float>((end - start) / 2.0f * (cnt * cnt * cnt * cnt * cnt + 2) + start);
+	}
 
-	// ƒTƒCƒ“”g‚ğ—˜—p‚µ‚½ƒC[ƒWƒ“ƒO
-    float EasingInSine(float cnt, float start, float end, float frames)
-    {
-        return StCas<float>(-(end - start) * cos(cnt / frames * (PIOver2)) + end + start);
-    }
+	// ã‚µã‚¤ãƒ³æ³¢ã‚’åˆ©ç”¨ã—ãŸã‚¤ãƒ¼ã‚¸ãƒ³ã‚°
+	float EasingInSine(float cnt, float start, float end, float frames)
+	{
+		return StCas<float>(-(end - start) * cos(cnt / frames * (PIOver2)) + end + start);
+	}
 
-	// ƒTƒCƒ“”g‚ğ—˜—p‚µ‚½ƒC[ƒWƒ“ƒO
-    float EasingOutSine(float cnt, float start, float end, float frames)
-    {
-        return StCas<float>((end - start) * sin(cnt / frames * PIOver2) + start);
-    }
+	// ã‚µã‚¤ãƒ³æ³¢ã‚’åˆ©ç”¨ã—ãŸã‚¤ãƒ¼ã‚¸ãƒ³ã‚°
+	float EasingOutSine(float cnt, float start, float end, float frames)
+	{
+		return StCas<float>((end - start) * sin(cnt / frames * PIOver2) + start);
+	}
 
-	// ƒTƒCƒ“”g‚ğ—˜—p‚µ‚½ƒC[ƒWƒ“ƒO
-    float EasingInOutSine(float cnt, float start, float end, float frames)
-    {
-        return StCas<float>(-(end - start) / 2.0 * (cos(PI * cnt / frames) - 1) + start);
-    }
+	// ã‚µã‚¤ãƒ³æ³¢ã‚’åˆ©ç”¨ã—ãŸã‚¤ãƒ¼ã‚¸ãƒ³ã‚°
+	float EasingInOutSine(float cnt, float start, float end, float frames)
+	{
+		return StCas<float>(-(end - start) / 2.0 * (cos(PI * cnt / frames) - 1) + start);
+	}
 
-	// w”ŠÖ”‚ğ—˜—p‚µ‚½ƒC[ƒWƒ“ƒO
-    float EasingInExpo(float cnt, float start, float end, float frames)
-    {
-        return StCas<float>((end - start) * pow(2.0, 10 * (cnt / frames - 1)) + start);
-    }
+	// æŒ‡æ•°é–¢æ•°ã‚’åˆ©ç”¨ã—ãŸã‚¤ãƒ¼ã‚¸ãƒ³ã‚°
+	float EasingInExpo(float cnt, float start, float end, float frames)
+	{
+		return StCas<float>((end - start) * pow(2.0, 10 * (cnt / frames - 1)) + start);
+	}
 
-	// w”ŠÖ”‚ğ—˜—p‚µ‚½ƒC[ƒWƒ“ƒO
-    float EasingOutExpo(float cnt, float start, float end, float frames)
-    {
-        return StCas<float>((end - start) * (-pow(2.0, -10 * cnt / frames) + 1) + start);
-    }
+	// æŒ‡æ•°é–¢æ•°ã‚’åˆ©ç”¨ã—ãŸã‚¤ãƒ¼ã‚¸ãƒ³ã‚°
+	float EasingOutExpo(float cnt, float start, float end, float frames)
+	{
+		return StCas<float>((end - start) * (-pow(2.0, -10 * cnt / frames) + 1) + start);
+	}
 
-	// w”ŠÖ”‚ğ—˜—p‚µ‚½ƒC[ƒWƒ“ƒO
-    float EasingInOutExpo(float cnt, float start, float end, float frames)
-    {
-        cnt /= frames / 2.0f;
-        if(cnt < 1)
-        {
-            return StCas<float>((end - start) / 2.0 * pow(2.0, 10 * (cnt - 1)) + start);
-        }
-        cnt--;
-        return StCas<float>((end - start) / 2.0 * (-pow(2.0, -10 * cnt) + 2) + start);
-    }
+	// æŒ‡æ•°é–¢æ•°ã‚’åˆ©ç”¨ã—ãŸã‚¤ãƒ¼ã‚¸ãƒ³ã‚°
+	float EasingInOutExpo(float cnt, float start, float end, float frames)
+	{
+		cnt /= frames / 2.0f;
+		if(cnt < 1)
+		{
+			return StCas<float>((end - start) / 2.0 * pow(2.0, 10 * (cnt - 1)) + start);
+		}
+		cnt--;
+		return StCas<float>((end - start) / 2.0 * (-pow(2.0, -10 * cnt) + 2) + start);
+	}
 
-	// ‰~‚ğ—˜—p‚µ‚½ƒC[ƒWƒ“ƒO
-    float EasingInCirc(float cnt, float start, float end, float frames)
-    {
-        cnt /= frames;
-        return -(end - start) * StCas<float>(sqrt(1 - cnt * cnt) - 1) + start;
-    }
+	// å††ã‚’åˆ©ç”¨ã—ãŸã‚¤ãƒ¼ã‚¸ãƒ³ã‚°
+	float EasingInCirc(float cnt, float start, float end, float frames)
+	{
+		cnt /= frames;
+		return -(end - start) * StCas<float>(sqrt(1 - cnt * cnt) - 1) + start;
+	}
 
-	// ‰~‚ğ—˜—p‚µ‚½ƒC[ƒWƒ“ƒO
-    float EasingOutCirc(float cnt, float start, float end, float frames)
-    {
-        cnt /= frames;
-        cnt--;
-        return StCas<float>((end - start) * sqrt(1 - cnt * cnt) + start);
-    }
+	// å††ã‚’åˆ©ç”¨ã—ãŸã‚¤ãƒ¼ã‚¸ãƒ³ã‚°
+	float EasingOutCirc(float cnt, float start, float end, float frames)
+	{
+		cnt /= frames;
+		cnt--;
+		return StCas<float>((end - start) * sqrt(1 - cnt * cnt) + start);
+	}
 
-	// ‰~‚ğ—˜—p‚µ‚½ƒC[ƒWƒ“ƒO
-    float EasingInOutCirc(float cnt, float start, float end, float frames)
-    {
-        cnt /= frames / 2.0f;
-        if(cnt < 1)
-        {
-            return StCas<float>(-(end - start) / 2.0 * (sqrt(1 - cnt * cnt) - 1) + start);
-        }
-        cnt -= 2;
-        return StCas<float>((end - start) / 2.0 * (sqrt(1 - cnt * cnt) + 1) + start);
-    }
+	// å††ã‚’åˆ©ç”¨ã—ãŸã‚¤ãƒ¼ã‚¸ãƒ³ã‚°
+	float EasingInOutCirc(float cnt, float start, float end, float frames)
+	{
+		cnt /= frames / 2.0f;
+		if(cnt < 1)
+		{
+			return StCas<float>(-(end - start) / 2.0 * (sqrt(1 - cnt * cnt) - 1) + start);
+		}
+		cnt -= 2;
+		return StCas<float>((end - start) / 2.0 * (sqrt(1 - cnt * cnt) + 1) + start);
+	}
 
-	// ƒSƒ€‚Ì‚æ‚¤‚È’e«“I‚ÈƒC[ƒWƒ“ƒO(‰Á‘¬)
-    float EasingInElastic(float cnt, float start, float end, float frames)
-    {
-        if(cnt == 0) return start; 
-        cnt /= frames;
-        if(cnt == 1) return end;
-        float period = frames * 0.3f;  // U“®‚ÌüŠú
-        float amplitude = end - start; // U•iU“®‚Ì‘å‚«‚³j
-        float shift = period / 4.0f;   // ˆÊ‘Š‚ÌƒVƒtƒg
-        cnt--;
-        return StCas<float>(-(amplitude * pow(2.0, 10 * cnt) * sin((cnt * frames - shift) * TwoPI / period)) + start); 
-    }
+	// ã‚´ãƒ ã®ã‚ˆã†ãªå¼¾æ€§çš„ãªã‚¤ãƒ¼ã‚¸ãƒ³ã‚°(åŠ é€Ÿ)
+	float EasingInElastic(float cnt, float start, float end, float frames)
+	{
+		if(cnt == 0) return start; 
+		cnt /= frames;
+		if(cnt == 1) return end;
+		float period = frames * 0.3f;  // æŒ¯å‹•ã®å‘¨æœŸ
+		float amplitude = end - start; // æŒ¯å¹…ï¼ˆæŒ¯å‹•ã®å¤§ãã•ï¼‰
+		float shift = period / 4.0f;   // ä½ç›¸ã®ã‚·ãƒ•ãƒˆ
+		cnt--;
+		return StCas<float>(-(amplitude * pow(2.0, 10 * cnt) * sin((cnt * frames - shift) * TwoPI / period)) + start); 
+	}
 
-    // ƒoƒl‚Ì‚æ‚¤‚È’e«“I‚ÈƒC[ƒWƒ“ƒOiŒ¸‘¬j
-    float EasingOutElastic(float cnt, float start, float end, float frames)
-    {
-        if(cnt == 0) return start;
-        cnt /= frames;
-        if(cnt == 1) return end;
-        float period = frames * 0.3f;
-        float amplitude = end - start;
-        float shift = period / 4.0f;
-        return StCas<float>(amplitude * pow(2.0, -10 * cnt) * sin((cnt * frames - shift) * TwoPI / period) + end);
-    }
+	// ãƒãƒã®ã‚ˆã†ãªå¼¾æ€§çš„ãªã‚¤ãƒ¼ã‚¸ãƒ³ã‚°ï¼ˆæ¸›é€Ÿï¼‰
+	float EasingOutElastic(float cnt, float start, float end, float frames)
+	{
+		if(cnt == 0) return start;
+		cnt /= frames;
+		if(cnt == 1) return end;
+		float period = frames * 0.3f;
+		float amplitude = end - start;
+		float shift = period / 4.0f;
+		return StCas<float>(amplitude * pow(2.0, -10 * cnt) * sin((cnt * frames - shift) * TwoPI / period) + end);
+	}
 
-    // ƒoƒl‚Ì‚æ‚¤‚È’e«“I‚ÈƒC[ƒWƒ“ƒOi‰Á‘¬‚µ‚Ä‚©‚çŒ¸‘¬j
-    float EasingInOutElastic(float cnt, float start, float end, float frames)
-    {
-        if(cnt == 0) return start;
-        cnt /= frames / 2.0f;
-        if(cnt == 2) return end;
-        float period = frames * (0.3f * 1.5f);
-        float amplitude = end - start;
-        float shift = period / 4.0f;
+	// ãƒãƒã®ã‚ˆã†ãªå¼¾æ€§çš„ãªã‚¤ãƒ¼ã‚¸ãƒ³ã‚°ï¼ˆåŠ é€Ÿã—ã¦ã‹ã‚‰æ¸›é€Ÿï¼‰
+	float EasingInOutElastic(float cnt, float start, float end, float frames)
+	{
+		if(cnt == 0) return start;
+		cnt /= frames / 2.0f;
+		if(cnt == 2) return end;
+		float period = frames * (0.3f * 1.5f);
+		float amplitude = end - start;
+		float shift = period / 4.0f;
 
-        if(cnt < 1)
-        {
-            cnt--;
-            return StCas<float>(-0.5f * (amplitude * pow(2.0, 10 * cnt) * sin((cnt * frames - shift) * TwoPI / period)) + start);
-        }
-        cnt--;
-        return StCas<float>(amplitude * pow(2.0, -10 * cnt) * sin((cnt * frames - shift) * TwoPI / period) * 0.5f + end);
-    }
+		if(cnt < 1)
+		{
+			cnt--;
+			return StCas<float>(-0.5f * (amplitude * pow(2.0, 10 * cnt) * sin((cnt * frames - shift) * TwoPI / period)) + start);
+		}
+		cnt--;
+		return StCas<float>(amplitude * pow(2.0, -10 * cnt) * sin((cnt * frames - shift) * TwoPI / period) * 0.5f + end);
+	}
 
-    // ƒ{[ƒ‹‚ª’µ‚Ë•Ô‚é‚æ‚¤‚ÈƒC[ƒWƒ“ƒOi‰Á‘¬j
-    float EasingInBounce(float cnt, float start, float end, float frames)
-    {
-        return end - EasingOutBounce(frames - cnt, 0, end - start, frames);
-    }
+	// ãƒœãƒ¼ãƒ«ãŒè·³ã­è¿”ã‚‹ã‚ˆã†ãªã‚¤ãƒ¼ã‚¸ãƒ³ã‚°ï¼ˆåŠ é€Ÿï¼‰
+	float EasingInBounce(float cnt, float start, float end, float frames)
+	{
+		return end - EasingOutBounce(frames - cnt, 0, end - start, frames);
+	}
 
-    // ƒ{[ƒ‹‚ª’µ‚Ë•Ô‚é‚æ‚¤‚ÈƒC[ƒWƒ“ƒOiŒ¸‘¬j
-    float EasingOutBounce(float cnt, float start, float end, float frames)
-    {
-        float change = end - start;
-        cnt /= frames;
+	// ãƒœãƒ¼ãƒ«ãŒè·³ã­è¿”ã‚‹ã‚ˆã†ãªã‚¤ãƒ¼ã‚¸ãƒ³ã‚°ï¼ˆæ¸›é€Ÿï¼‰
+	float EasingOutBounce(float cnt, float start, float end, float frames)
+	{
+		float change = end - start;
+		cnt /= frames;
 
-        if(cnt < (1.0f / 2.75f))
-        {
-            return StCas<float>(change * (GRAVITY_COEFFICIENT * cnt * cnt) + start);
-        }
-        else if(cnt < (2.0f / 2.75f))
-        {
-            cnt -= (1.5f / 2.75f);
-            return StCas<float>(change * (GRAVITY_COEFFICIENT * cnt * cnt + 0.75f) + start);
-        }
-        else if(cnt < (2.5f / 2.75f))
-        {
-            cnt -= (2.25f / 2.75f);
-            return StCas<float>(change * (GRAVITY_COEFFICIENT * cnt * cnt + 0.9375f) + start);
-        }
-        else
-        {
-            cnt -= (2.625f / 2.75f);
-            return StCas<float>(change * (GRAVITY_COEFFICIENT * cnt * cnt + 0.984375f) + start);
-        }
-    }
+		if(cnt < (1.0f / 2.75f))
+		{
+			return StCas<float>(change * (GRAVITY_COEFFICIENT * cnt * cnt) + start);
+		}
+		else if(cnt < (2.0f / 2.75f))
+		{
+			cnt -= (1.5f / 2.75f);
+			return StCas<float>(change * (GRAVITY_COEFFICIENT * cnt * cnt + 0.75f) + start);
+		}
+		else if(cnt < (2.5f / 2.75f))
+		{
+			cnt -= (2.25f / 2.75f);
+			return StCas<float>(change * (GRAVITY_COEFFICIENT * cnt * cnt + 0.9375f) + start);
+		}
+		else
+		{
+			cnt -= (2.625f / 2.75f);
+			return StCas<float>(change * (GRAVITY_COEFFICIENT * cnt * cnt + 0.984375f) + start);
+		}
+	}
 
-    // ƒ{[ƒ‹‚ª’µ‚Ë•Ô‚é‚æ‚¤‚ÈƒC[ƒWƒ“ƒOi‰Á‘¬‚µ‚Ä‚©‚çŒ¸‘¬j
-    float EasingInOutBounce(float cnt, float start, float end, float frames)
-    {
-        if(cnt < frames / 2.0f)
-        {
-            return StCas<float>(EasingInBounce(cnt * 2.0f, 0, end - start, frames) * 0.5f + start);
-        }
-        else
-        {
-            return StCas<float>(EasingOutBounce(cnt * 2.0f - frames, 0, end - start, frames) * 0.5f + (end - start) * 0.5f + start);
-        }
-    }
+	// ãƒœãƒ¼ãƒ«ãŒè·³ã­è¿”ã‚‹ã‚ˆã†ãªã‚¤ãƒ¼ã‚¸ãƒ³ã‚°ï¼ˆåŠ é€Ÿã—ã¦ã‹ã‚‰æ¸›é€Ÿï¼‰
+	float EasingInOutBounce(float cnt, float start, float end, float frames)
+	{
+		if(cnt < frames / 2.0f)
+		{
+			return StCas<float>(EasingInBounce(cnt * 2.0f, 0, end - start, frames) * 0.5f + start);
+		}
+		else
+		{
+			return StCas<float>(EasingOutBounce(cnt * 2.0f - frames, 0, end - start, frames) * 0.5f + (end - start) * 0.5f + start);
+		}
+	}
 
-    float EasingInBack(float cnt, float start, float end, float frame)
-    {
+	float EasingInBack(float cnt, float start, float end, float frame)
+	{
 		const float change = end  - start;
-		const float s = 7.0f; // ƒI[ƒo[ƒVƒ…[ƒg‚Ì—Ê‚ğ’²®‚·‚é’è”
+		const float s = 7.0f; // ã‚ªãƒ¼ãƒãƒ¼ã‚·ãƒ¥ãƒ¼ãƒˆã®é‡ã‚’èª¿æ•´ã™ã‚‹å®šæ•°
 
 		cnt /= frame;
 		return StCas<float>(change * cnt * cnt * ((s + 1) * cnt - s) + start);
-    }
+	}
 
-	// ƒeƒXƒg—pŠÖ”
-    void TestEasing()
-    {
-		for(int i = 0; i <= 60; i++) // 0ƒtƒŒ[ƒ€‚©‚ç60ƒtƒŒ[ƒ€‚Ü‚Å‚ÌƒC[ƒWƒ“ƒO’l‚ğƒeƒXƒg•\¦
-        {
-            float val = EasingInOutQuad(StCas<float>(i), 0.0f, 100.0f, 60.0f);
-            printf("Frame %d: %f\n", i, val);
+	// ãƒ†ã‚¹ãƒˆç”¨é–¢æ•°
+	void TestEasing()
+	{
+		for(int i = 0; i <= 60; i++) // 0ãƒ•ãƒ¬ãƒ¼ãƒ ã‹ã‚‰60ãƒ•ãƒ¬ãƒ¼ãƒ ã¾ã§ã®ã‚¤ãƒ¼ã‚¸ãƒ³ã‚°å€¤ã‚’ãƒ†ã‚¹ãƒˆè¡¨ç¤º
+		{
+			float val = EasingInOutQuad(StCas<float>(i), 0.0f, 100.0f, 60.0f);
+			printf("Frame %d: %f\n", i, val);
 		}
-    }
+	}
 }

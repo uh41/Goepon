@@ -1,6 +1,14 @@
+﻿/*********************************************************************/
+// * \file   makimonogeteffect.h
+// * \brief  巻物取得エフェクトクラス
+// *
+// * \author 鈴木裕稀
+/*********************************************************************/
+
 #pragma once
 #include "effectbase.h"
 #include "playerbase.h"
+
 class MakimonoGetEffect : public EffectBase
 {
 	typedef EffectBase base;

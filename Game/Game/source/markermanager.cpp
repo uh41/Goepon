@@ -1,18 +1,18 @@
-/*********************************************************************/
+ï»¿/*********************************************************************/
 // * \file   markermanager.h
-// * \brief  ƒ}[ƒJ[iƒXƒ|[ƒ“ˆÊ’u‚È‚ÇjŠÇ—ƒNƒ‰ƒX
+// * \brief  ãƒãƒ¼ã‚«ãƒ¼ï¼ˆã‚¹ãƒãƒ¼ãƒ³ä½ç½®ãªã©ï¼‰ç®¡ç†ã‚¯ãƒ©ã‚¹
 // *
-// * \author —é–Ø—T‹H
+// * \author éˆ´æœ¨è£•ç¨€
 /*********************************************************************/
 
 #include "markermanager.h"
 
-at::umtc<std::string, MarkerManager::MarkerData> MarkerManager::_marker; // ƒ}[ƒJ[‚Ìƒf[ƒ^ƒ}ƒbƒv
-at::umtc<MarkerManager::MarkerType, at::vec<MarkerManager::MarkerData>> MarkerManager::_markerType; // ƒ}[ƒJ[ƒ^ƒCƒv‚Æƒ}[ƒJ[ƒf[ƒ^‚ÌƒŠƒXƒg‚Ìƒ}ƒbƒv
+at::umtc<std::string, MarkerManager::MarkerData> MarkerManager::_marker; // ãƒãƒ¼ã‚«ãƒ¼ã®ãƒ‡ãƒ¼ã‚¿ãƒãƒƒãƒ—
+at::umtc<MarkerManager::MarkerType, at::vec<MarkerManager::MarkerData>> MarkerManager::_markerType; // ãƒãƒ¼ã‚«ãƒ¼ã‚¿ã‚¤ãƒ—ã¨ãƒãƒ¼ã‚«ãƒ¼ãƒ‡ãƒ¼ã‚¿ã®ãƒªã‚¹ãƒˆã®ãƒãƒƒãƒ—
 
 bool MarkerManager::Initialize()
 {
-	ClearAllMarker(); // Šù‘¶‚Ìƒ}[ƒJ[ƒf[ƒ^‚ğƒNƒŠƒA
+	ClearAllMarker(); // æ—¢å­˜ã®ãƒãƒ¼ã‚«ãƒ¼ãƒ‡ãƒ¼ã‚¿ã‚’ã‚¯ãƒªã‚¢
 	return true;
 }
 
@@ -34,7 +34,7 @@ MarkerManager::MarkerType MarkerManager::GetMarkerType(const std::string& object
 	{
 		return MarkerType::ENEMY_DOG;
 	}
-	return MarkerType::UNKNOWN; // •s–¾‚Èƒ}[ƒJ[ƒ^ƒCƒv
+	return MarkerType::UNKNOWN; // ä¸æ˜ãªãƒãƒ¼ã‚«ãƒ¼ã‚¿ã‚¤ãƒ—
 }
 
 MarkerManager::MarkerData MarkerManager::ParseMarkerFromJson(const nlohmann::json& object)
@@ -66,7 +66,7 @@ MarkerManager::MarkerData MarkerManager::ParseMarkerFromJson(const nlohmann::jso
 		float rotYDeg = rotate.at("y").get<float>();
 		float rotZDeg = rotate.at("z").get<float>();
 
-		data.rotation = DEG2RAD(rotYDeg); // Y²‰ñ“]‚ğƒ‰ƒWƒAƒ“‚É•ÏŠ·‚µ‚Ä•Û‘¶
+		data.rotation = DEG2RAD(rotYDeg); // Yè»¸å›è»¢ã‚’ãƒ©ã‚¸ã‚¢ãƒ³ã«å¤‰æ›ã—ã¦ä¿å­˜
 	}
 
 	data.jsonData = object;
@@ -81,36 +81,36 @@ const MarkerManager::MarkerData* MarkerManager::GetMarkerData(const std::string&
 	{
 		return &(it->second);
 	}
-	return nullptr; // Œ©‚Â‚©‚ç‚È‚¢ê‡‚Ínullptr‚ğ•Ô‚·
+	return nullptr; // è¦‹ã¤ã‹ã‚‰ãªã„å ´åˆã¯nullptrã‚’è¿”ã™
 }
 
 void MarkerManager::RegisterMarkerData(const MarkerData& data)
 {
 	if(data.customId.empty())
 	{
-		return; // ƒJƒXƒ^ƒ€ID‚ª‹ó‚Ìê‡‚Í“o˜^‚µ‚È‚¢
+		return; // ã‚«ã‚¹ã‚¿ãƒ IDãŒç©ºã®å ´åˆã¯ç™»éŒ²ã—ãªã„
 	}
 
-	_marker[data.customId] = data; // ƒJƒXƒ^ƒ€ID‚ğƒL[‚É‚µ‚Äƒ}[ƒJ[ƒf[ƒ^‚ğ“o˜^
-	std::string typeKey = std::to_string(static_cast<int>(data.type)); // ƒ}[ƒJ[ƒ^ƒCƒv‚ğ•¶š—ñƒL[‚É•ÏŠ·
-	_markerType[data.type].push_back(data); // ƒ}[ƒJ[ƒ^ƒCƒv‚ğƒL[‚É‚µ‚Äƒ}[ƒJ[ƒf[ƒ^‚ğƒŠƒXƒg‚É’Ç‰Á
+	_marker[data.customId] = data; // ã‚«ã‚¹ã‚¿ãƒ IDã‚’ã‚­ãƒ¼ã«ã—ã¦ãƒãƒ¼ã‚«ãƒ¼ãƒ‡ãƒ¼ã‚¿ã‚’ç™»éŒ²
+	std::string typeKey = std::to_string(static_cast<int>(data.type)); // ãƒãƒ¼ã‚«ãƒ¼ã‚¿ã‚¤ãƒ—ã‚’æ–‡å­—åˆ—ã‚­ãƒ¼ã«å¤‰æ›
+	_markerType[data.type].push_back(data); // ãƒãƒ¼ã‚«ãƒ¼ã‚¿ã‚¤ãƒ—ã‚’ã‚­ãƒ¼ã«ã—ã¦ãƒãƒ¼ã‚«ãƒ¼ãƒ‡ãƒ¼ã‚¿ã‚’ãƒªã‚¹ãƒˆã«è¿½åŠ 
 }
 
 void MarkerManager::ClearAllMarker()
 {
-	_marker.clear(); // ƒ}[ƒJ[ƒf[ƒ^ƒ}ƒbƒv‚ğƒNƒŠƒA
-	_markerType.clear(); // ƒ}[ƒJ[ƒ^ƒCƒvƒ}ƒbƒv‚ğƒNƒŠƒA
+	_marker.clear(); // ãƒãƒ¼ã‚«ãƒ¼ãƒ‡ãƒ¼ã‚¿ãƒãƒƒãƒ—ã‚’ã‚¯ãƒªã‚¢
+	_markerType.clear(); // ãƒãƒ¼ã‚«ãƒ¼ã‚¿ã‚¤ãƒ—ãƒãƒƒãƒ—ã‚’ã‚¯ãƒªã‚¢
 }
 
 at::vec<MarkerManager::MarkerData> MarkerManager::GetMarkerType(MarkerType type)
 {
-	std::string typeKey = std::to_string(static_cast<int>(type)); // ƒ}[ƒJ[ƒ^ƒCƒv‚ğ•¶š—ñƒL[‚É•ÏŠ·
+	std::string typeKey = std::to_string(static_cast<int>(type)); // ãƒãƒ¼ã‚«ãƒ¼ã‚¿ã‚¤ãƒ—ã‚’æ–‡å­—åˆ—ã‚­ãƒ¼ã«å¤‰æ›
 	auto it = _markerType.find(type);
 	if(it != _markerType.end())
 	{
-		return it->second; // ƒ}[ƒJ[ƒ^ƒCƒv‚É‘Î‰‚·‚éƒ}[ƒJ[ƒf[ƒ^‚ÌƒŠƒXƒg‚ğ•Ô‚·
+		return it->second; // ãƒãƒ¼ã‚«ãƒ¼ã‚¿ã‚¤ãƒ—ã«å¯¾å¿œã™ã‚‹ãƒãƒ¼ã‚«ãƒ¼ãƒ‡ãƒ¼ã‚¿ã®ãƒªã‚¹ãƒˆã‚’è¿”ã™
 	}
-	return at::vec<MarkerManager::MarkerData>(); // Œ©‚Â‚©‚ç‚È‚¢ê‡‚Í‹ó‚ÌƒŠƒXƒg‚ğ•Ô‚·
+	return at::vec<MarkerManager::MarkerData>(); // è¦‹ã¤ã‹ã‚‰ãªã„å ´åˆã¯ç©ºã®ãƒªã‚¹ãƒˆã‚’è¿”ã™
 }
 
 float MarkerManager::GetPlayerSpawnRotation()
@@ -118,7 +118,7 @@ float MarkerManager::GetPlayerSpawnRotation()
 	auto marker = GetMarkerType(MarkerType::PLAYER_SPAWN);
 	if(!marker.empty())
 	{
-		return marker[0].rotation; // ƒvƒŒƒCƒ„[ƒXƒ|[ƒ“ƒ}[ƒJ[‚Ì‰ñ“]‚ğ•Ô‚·
+		return marker[0].rotation; // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚¹ãƒãƒ¼ãƒ³ãƒãƒ¼ã‚«ãƒ¼ã®å›è»¢ã‚’è¿”ã™
 	}
-	return 0.0f; // ƒvƒŒƒCƒ„[ƒXƒ|[ƒ“ƒ}[ƒJ[‚ªŒ©‚Â‚©‚ç‚È‚¢ê‡‚Í0‚ğ•Ô‚·
+	return 0.0f; // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚¹ãƒãƒ¼ãƒ³ãƒãƒ¼ã‚«ãƒ¼ãŒè¦‹ã¤ã‹ã‚‰ãªã„å ´åˆã¯0ã‚’è¿”ã™
 }

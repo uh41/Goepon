@@ -1,8 +1,8 @@
-#include "FrameRateController.h"
+ï»¿#include "FrameRateController.h"
 
 FrameRateController::FrameRateController(double targetFps)
 	: _targetFps(targetFps)
-	, _frameDuration(std::chrono::duration<double>(1.0 / targetFps))  // –¾¦“I‚ÉƒLƒƒƒXƒg
+	, _frameDuration(std::chrono::duration<double>(1.0 / targetFps))  // æ˜ç¤ºçš„ã«ã‚­ãƒ£ã‚¹ãƒˆ
 	, _frameCount(0)
 	, _currentFps(0)
 	, _deltaTime(0.0)
@@ -36,7 +36,7 @@ void FrameRateController::BeginFrame()
 
 	auto now = std::chrono::steady_clock::now();
 
-	// ƒfƒ‹ƒ^ƒ^ƒCƒ€‚ÌŒvZ
+	// ãƒ‡ãƒ«ã‚¿ã‚¿ã‚¤ãƒ ã®è¨ˆç®—
 	auto elapsed = now - _lastFrameTime;
 	_deltaTime = std::chrono::duration<double>(elapsed).count();
 	_lastFrameTime = now;
@@ -44,16 +44,16 @@ void FrameRateController::BeginFrame()
 
 void FrameRateController::EndFrame()
 {
-	// FPSŒv‘ª
+	// FPSè¨ˆæ¸¬
 	UpdateFpsCounter();
 
-	// FPS•\¦
+	// FPSè¡¨ç¤º
 	if(_showFpsDisplay)
 	{
 		RenderFpsDisplay();
 	}
 
-	// ƒtƒŒ[ƒ€ƒŒ[ƒg§Œä
+	// ãƒ•ãƒ¬ãƒ¼ãƒ ãƒ¬ãƒ¼ãƒˆåˆ¶å¾¡
 	WaitForNextFrame();
 }
 
@@ -91,9 +91,9 @@ void FrameRateController::UpdateFpsCounter()
 	++_frameCount;
 
 	auto now = std::chrono::steady_clock::now();
-	auto elapsed = now - _fpsLastUpdateTime; // ‘O‰ñ‚ÌFPSXV‚©‚ç‚ÌŒo‰ßŠÔ
+	auto elapsed = now - _fpsLastUpdateTime; // å‰å›ã®FPSæ›´æ–°ã‹ã‚‰ã®çµŒéæ™‚é–“
 
-	// 1•bŒo‰ß‚µ‚½‚çFPS‚ğXV
+	// 1ç§’çµŒéã—ãŸã‚‰FPSã‚’æ›´æ–°
 	if(elapsed >= std::chrono::seconds(1)) {
 		_currentFps = _frameCount;
 		_frameCount = 0;
@@ -109,25 +109,25 @@ void FrameRateController::WaitForNextFrame()
 	{
 		auto remain = _nextFrameTime - now;
 
-		// \•ª‚ÉŠÔ‚ª‚ ‚é‚È‚çƒXƒŠ[ƒv
+		// ååˆ†ã«æ™‚é–“ãŒã‚ã‚‹ãªã‚‰ã‚¹ãƒªãƒ¼ãƒ—
 		if(remain > std::chrono::milliseconds(2)) 
 		{
-			std::this_thread::sleep_for(remain - std::chrono::milliseconds(1)); // ­‚µ—]—T‚ğ‚½‚¹‚ÄƒXƒŠ[ƒv
+			std::this_thread::sleep_for(remain - std::chrono::milliseconds(1)); // å°‘ã—ä½™è£•ã‚’æŒãŸã›ã¦ã‚¹ãƒªãƒ¼ãƒ—
 		}
 
-		// ¸–§‚È‘Ò‹@iƒXƒsƒ“ƒEƒFƒCƒgj
+		// ç²¾å¯†ãªå¾…æ©Ÿï¼ˆã‚¹ãƒ”ãƒ³ã‚¦ã‚§ã‚¤ãƒˆï¼‰
 		while(std::chrono::steady_clock::now() < _nextFrameTime) 
 		{
-			// ’ZŠÔ‚ÌƒXƒsƒ“ƒEƒFƒCƒg
+			// çŸ­æ™‚é–“ã®ã‚¹ãƒ”ãƒ³ã‚¦ã‚§ã‚¤ãƒˆ
 		}
 	}
 	else
 	{
-		// ˆ—‚ª’x‚ê‚Ä‚¢‚éê‡‚ÍŒ»İ‚É’Ç]iƒhƒŠƒtƒg–h~j
+		// å‡¦ç†ãŒé…ã‚Œã¦ã„ã‚‹å ´åˆã¯ç¾åœ¨æ™‚åˆ»ã«è¿½å¾“ï¼ˆãƒ‰ãƒªãƒ•ãƒˆé˜²æ­¢ï¼‰
 		_nextFrameTime = std::chrono::steady_clock::now();
 	}
 
-	// ŸƒtƒŒ[ƒ€–Ú•W‚ğXV
+	// æ¬¡ãƒ•ãƒ¬ãƒ¼ãƒ ç›®æ¨™æ™‚åˆ»ã‚’æ›´æ–°
 	_nextFrameTime += std::chrono::duration_cast<std::chrono::steady_clock::duration>(_frameDuration);
 }
 

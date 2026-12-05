@@ -1,11 +1,18 @@
-﻿#include "modegameoverload.h"
+﻿/*********************************************************************/
+// * \file   modegameoverload.cpp
+// * \brief  ゲームオーバー時の読み込みクラス
+// *
+// * \author 鈴木裕稀
+/*********************************************************************/
+
+#include "modegameoverload.h"
 #include "ModeGame.h"
 #include "applicationglobal.h"
 
 ModeGameOverLoad::ModeGameOverLoad(ModeBase* ownerGame, const std::string& stageId)
 {
 	_owner = ownerGame;
-	_stageId = stageId.empty() ? "Stage1" : stageId; // �R���X�g���N�^�Őݒ�
+	_stageId = stageId.empty() ? "Stage1" : stageId;
 	_handle = -1;
 	_frameShow = 0;
 	_requestedReset = false;
@@ -41,32 +48,31 @@ bool ModeGameOverLoad::Process()
 {
 	base::Process();
 
-	// ModeGame���ۑ����邩�m�F
 	ModeBase* gameBase = ModeServer::GetInstance()->Get("game");
 	if(gameBase == nullptr)
 	{
-		// game���Ȃ���Έ�x�����V�����ǉ����ă��[�h��J�n
+		// gameモードが存在しない場合、新しいgameモードを作成
 		if(!_spawnedGame)
 		{
-			// �ۑ����ꂽ�X�e�[�WID��g�p���ĐV����ModeGame��쐬
+			// 新しいゲームモードを作成して初期化
 			auto* newGame = new ModeGame();
 			newGame->SetInitialStageId(_stageId);
 
 			ModeServer::GetInstance()->Add(newGame, 0, "game");
-			ModeServer::GetInstance()->ProcessInit(); // �ǉ��������[�h��Initialize��Ăяo��
+			ModeServer::GetInstance()->ProcessInit();
 			_spawnedGame = true;
 		}
-		// �ǉ�����̓��[�h���i�ނ܂ő҂�
+		
 		return true;
 	}
 	auto* game = dynamic_cast<ModeGame*>(gameBase);
 	if(game == nullptr) return false;
 
-	// �V�����ǉ����ꂽ ModeGame �����[�h����������I�[�o�[���C��폜����
+	// ゲームモードが存在する場合、ロード完了を待つ
 	if(game->IsLoadComplete())
 	{
 		game->StartSpotLightFadeIn();
-		ModeServer::GetInstance()->Del(this); // �������g��폜�\��	
+		ModeServer::GetInstance()->Del(this);
 	}
 	return true;
 }
@@ -77,19 +83,15 @@ bool ModeGameOverLoad::Render()
 
 	_frameShow++;
 
-	// �f�o�b�O: Render �Ăяo���m�F�\���i��ʍ���j
 	DrawFormatString(10, 10, GetColor(255, 255, 0), "ModeGameOverLoad Render frame=%d handle=%d", _frameShow, _handle);
 
 	if(_handle != -1)
 	{
-		// �摜���ʒ����ɕ`��
 		int screenW, screenH;
 		GetScreenState(&screenW, &screenH, nullptr);
 
 		int imgW, imgH;
 		GetGraphSize(_handle, &imgW, &imgH);
-
-		// �f�o�b�O: �摜�T�C�Y�\��
 		DrawFormatString(10, 30, GetColor(255, 255, 0), "imgW=%d imgH=%d", imgW, imgH);
 
 		int x = (screenW - imgW) / 2;
@@ -99,7 +101,6 @@ bool ModeGameOverLoad::Render()
 	}
 	else
 	{
-		// �t�H�[���o�b�N�\���i�f�o�b�O�p�j
 		DrawString(10, 10, "GameOver overlay missing", GetColor(255, 0, 0));
 	}
 	return true;

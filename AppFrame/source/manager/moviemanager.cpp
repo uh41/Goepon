@@ -1,8 +1,8 @@
-/*********************************************************************/
+ï»¿/*********************************************************************/
 // * \file   moviemanager.cpp
-// * \brief  ƒ€[ƒr[ŠÇ—ƒNƒ‰ƒX
+// * \brief  ãƒ ãƒ¼ãƒ“ãƒ¼ç®¡ç†ã‚¯ãƒ©ã‚¹
 // *
-// * \author —é–Ø—T‹H
+// * \author éˆ´æœ¨è£•ç¨€
 /*********************************************************************/
 
 #include "moviemanager.h"
@@ -42,7 +42,7 @@ int MovieManager::LoadMovie(const std::string& path)
 	int handle = OpenMovieToGraph(path.c_str(), FALSE);
 	if(handle != -1)
 	{
-		_handle.insert(handle);// ¬Œ÷‚µ‚½‚çƒnƒ“ƒhƒ‹‚ğƒZƒbƒg‚É’Ç‰Á
+		_handle.insert(handle);// æˆåŠŸã—ãŸã‚‰ãƒãƒ³ãƒ‰ãƒ«ã‚’ã‚»ãƒƒãƒˆã«è¿½åŠ 
 	}
 	return handle;
 }
@@ -66,7 +66,7 @@ bool MovieManager::PlayMovie(int handle, bool loop)
 
 	int ret = PlayMovieToGraph(handle, loopFlag);
 
-	return ret == 0; // ¬Œ÷‚µ‚½‚ç0‚ª•Ô‚é
+	return ret == 0; // æˆåŠŸã—ãŸã‚‰0ãŒè¿”ã‚‹
 }
 
 bool MovieManager::StopMovie(int handle)
@@ -76,7 +76,7 @@ bool MovieManager::StopMovie(int handle)
 		return false;
 	}
 
-	PauseMovieToGraph(handle); // Ä¶‚ğ’â~‚·‚é
+	PauseMovieToGraph(handle); // å†ç”Ÿã‚’åœæ­¢ã™ã‚‹
 
 	return true;
 }
@@ -88,11 +88,11 @@ void MovieManager::UnloadMovie(int handle)
 		return;
 	}
 
-	// ƒnƒ“ƒhƒ‹‚ªƒZƒbƒg‚É‘¶İ‚·‚é‚©Šm”F
+	// ãƒãƒ³ãƒ‰ãƒ«ãŒã‚»ãƒƒãƒˆã«å­˜åœ¨ã™ã‚‹ã‹ç¢ºèª
 	auto it = _handle.find(handle);
 	if(it != _handle.end())
 	{
-		// ƒ€[ƒr[‚ªÄ¶’†‚Å‚ ‚ê‚Î’â~‚·‚é
+		// ãƒ ãƒ¼ãƒ“ãƒ¼ãŒå†ç”Ÿä¸­ã§ã‚ã‚Œã°åœæ­¢ã™ã‚‹
 		if(!IsMoviePlaying(handle))
 		{
 			StopMovie(handle);
@@ -107,6 +107,6 @@ bool MovieManager::IsMoviePlaying(int handle)
 {
 	if(handle < 0) return false;
 
-	int state = GetMovieStateToGraph(handle);// “®‰æ‚ÌÄ¶ó‘Ô‚ğæ“¾
+	int state = GetMovieStateToGraph(handle);// å‹•ç”»ã®å†ç”ŸçŠ¶æ…‹ã‚’å–å¾—
 	return (state == movie::MOVIE_STATE_PLAY);
 }

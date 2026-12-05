@@ -2,8 +2,9 @@
 // * \file   enemybase.h
 // * \brief  エネミーベースクラス
 // *
-// * \author 市村義春
+// * \author 市村義春、鈴木裕稀
 /*********************************************************************/
+
 #pragma once
 #include "charabase.h"
 #include "appframe.h"

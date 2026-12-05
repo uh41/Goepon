@@ -1,8 +1,8 @@
-/*********************************************************************/
+ï»¿/*********************************************************************/
 // * \file   hatenaeffect.h
-// * \brief  ƒnƒeƒiƒGƒtƒFƒNƒgƒNƒ‰ƒX
+// * \brief  ãƒãƒ†ãƒŠã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚¯ãƒ©ã‚¹
 // *
-// * \author —é–Ø—T‹H
+// * \author éˆ´æœ¨è£•ç¨€
 /*********************************************************************/
 
 #pragma once
@@ -20,16 +20,16 @@ public:
 	virtual bool Process() override;
 	virtual bool Render() override;
 
-	void Enemy(at::vspc<EnemyBase>& enemy) { _enemy = enemy; }// “G‚ÌƒŠƒXƒg‚ğİ’è
+	void Enemy(at::vspc<EnemyBase>& enemy) { _enemy = enemy; }// æ•µã®ãƒªã‚¹ãƒˆã‚’è¨­å®š
 
-	// 1‰ñ‚¾‚¯Ä¶
+	// 1å›ã ã‘å†ç”Ÿ
 	void PlayOnce(EnemyBase* enemy);
 
-	// ƒGƒlƒ~[‚ÌƒŠƒZƒbƒg
+	// ã‚¨ãƒãƒŸãƒ¼ã®ãƒªã‚»ãƒƒãƒˆ
 	void ResetEnemyEffect(EnemyBase* enemy);
 
 protected:
 	at::vspc<EnemyBase> _enemy;
-	at::umtc<EnemyBase*, bool> _playHandleMap;// “G‚²‚Æ‚ÌƒGƒtƒFƒNƒg
+	at::umtc<EnemyBase*, bool> _playHandleMap;// æ•µã”ã¨ã®ã‚¨ãƒ•ã‚§ã‚¯ãƒˆ
 };
 

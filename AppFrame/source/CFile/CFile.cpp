@@ -1,4 +1,11 @@
-﻿#include "../container.h"
+﻿/*********************************************************************/
+// * \file   cfile.cpp
+// * \brief  ファイルの読み書き込みクラス
+// *
+// * \author 授業
+/*********************************************************************/
+
+#include "../container.h"
 #include "cfile.h"
 #include "../Application/utilmacro.h"
 

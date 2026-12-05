@@ -1,3 +1,10 @@
+ï»¿/*********************************************************************/
+// * \file   goaleffect.cpp
+// * \brief  ã‚´ãƒ¼ãƒ«ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚¯ãƒ©ã‚¹
+// *
+// * \author éˆ´æœ¨è£•ç¨€
+/*********************************************************************/
+
 #include "goaleffect.h"
 #include "Goal.h"
 
@@ -46,7 +53,7 @@ bool GoalEffect::Process()
         return true;
     }
 
-    // ƒGƒtƒFƒNƒg‚ª–¢Ä¶A‚Ü‚½‚ÍÄ¶I—¹‚µ‚½‚çƒS[ƒ‹ˆÊ’u‚ÅÄ¶‚·‚é
+    // ã‚¨ãƒ•ã‚§ã‚¯ãƒˆãŒæœªå†ç”Ÿã€ã¾ãŸã¯å†ç”Ÿçµ‚äº†ã—ãŸã‚‰ã‚´ãƒ¼ãƒ«ä½ç½®ã§å†ç”Ÿã™ã‚‹
     if(_goalEffectHandle == -1 || !em->IsPlayingEffect(_goalEffectHandle))
     {
         _goalEffectHandle = em->PlayEffect3DPos(_handle, _goal->GetPos());

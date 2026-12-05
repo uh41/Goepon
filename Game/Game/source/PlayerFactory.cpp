@@ -1,8 +1,8 @@
-/*********************************************************************/
+ï»¿/*********************************************************************/
 // * \file   playerfactory.cpp
-// * \brief  ƒvƒŒƒCƒ„[HêƒNƒ‰ƒX
+// * \brief  ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼å·¥å ´ã‚¯ãƒ©ã‚¹
 // *
-// * \author —é–Ø—T‹H
+// * \author éˆ´æœ¨è£•ç¨€
 /*********************************************************************/
 
 #include "PlayerFactory.h"
@@ -10,36 +10,36 @@
 #include "player.h"
 #include "playermono.h"
 
-// Ã“Iƒƒ“ƒo‚Ì‰Šú‰»
+// é™çš„ãƒ¡ãƒ³ãƒã®åˆæœŸåŒ–
 at::upc<PlayerTanuki> PlayerFactory::_tanukiPlayer = nullptr;
 at::upc<Player> PlayerFactory::_humanPlayer = nullptr;
 at::upc<PlayerMono> PlayerFactory::_monoPlayer = nullptr;
 
 at::mtt<PlayerBase::PlayerType, PlayerFactory::Creator>& PlayerFactory::GetRegistry()
 {
-	static at::mtt<PlayerBase::PlayerType, Creator> registry; // ƒvƒŒƒCƒ„[‚Ìí—Ş‚Æ¶¬ŠÖ”‚Ìƒ}ƒbƒv
+	static at::mtt<PlayerBase::PlayerType, Creator> registry; // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ç¨®é¡ã¨ç”Ÿæˆé–¢æ•°ã®ãƒãƒƒãƒ—
 	return registry;
 }
 
 bool PlayerFactory::Initialize()
 {
 
-	RegisterType(PlayerType::TANUKI, []()// ƒ^ƒkƒLƒvƒŒƒCƒ„[‚ğ“o˜^
+	RegisterType(PlayerType::TANUKI, []()// ã‚¿ãƒŒã‚­ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’ç™»éŒ²
 		{
 			return std::make_unique<PlayerTanuki>();
 		});
 
-	RegisterType(PlayerType::HUMAN, []()// lŠÔƒvƒŒƒCƒ„[‚ğ“o˜^
+	RegisterType(PlayerType::HUMAN, []()// äººé–“ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’ç™»éŒ²
 		{
 			return std::make_unique<Player>();
 		});
 
-	RegisterType(PlayerType::MONO, []()// ƒ‚ƒmƒvƒŒƒCƒ„[‚ğ“o˜^
+	RegisterType(PlayerType::MONO, []()// ãƒ¢ãƒãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’ç™»éŒ²
 		{
 			return std::make_unique<PlayerMono>();
 		});
 
-	// ƒ^ƒkƒLƒvƒŒƒCƒ„[‚Ì¶¬‚Æ‰Šú‰»
+	// ã‚¿ãƒŒã‚­ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ç”Ÿæˆã¨åˆæœŸåŒ–
 	auto tanuki = CreatePlayer(PlayerType::TANUKI);
 	if(!tanuki)
 	{
@@ -51,7 +51,7 @@ bool PlayerFactory::Initialize()
 		return false;
 	}
 
-	// lŠÔƒvƒŒƒCƒ„[‚Ì¶¬‚Æ‰Šú‰»
+	// äººé–“ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ç”Ÿæˆã¨åˆæœŸåŒ–
 	auto human = CreatePlayer(PlayerType::HUMAN);
 	if(!human)
 	{
@@ -63,7 +63,7 @@ bool PlayerFactory::Initialize()
 		return false;
 	}
 
-	// ƒ‚ƒmƒvƒŒƒCƒ„[‚Ì¶¬‚Æ‰Šú‰»
+	// ãƒ¢ãƒãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ç”Ÿæˆã¨åˆæœŸåŒ–
 	auto mono = CreatePlayer(PlayerType::MONO);
 	if(!mono)
 	{
@@ -83,7 +83,7 @@ at::upc<PlayerBase> PlayerFactory::CreatePlayer(PlayerType type)
 	auto it = GetRegistry().find(type);
 	if(it != GetRegistry().end())
 	{
-		return it->second(); // “o˜^‚³‚ê‚½¶¬ŠÖ”‚ğŒÄ‚Ño‚µ‚ÄƒvƒŒƒCƒ„[‚ğ¶¬
+		return it->second(); // ç™»éŒ²ã•ã‚ŒãŸç”Ÿæˆé–¢æ•°ã‚’å‘¼ã³å‡ºã—ã¦ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’ç”Ÿæˆ
 	}
 	return nullptr;
 }
@@ -128,7 +128,7 @@ PlayerBase* PlayerFactory::GetPlayer(PlayerType type)
 
 void PlayerFactory::RegisterType(PlayerType type, Creator creator)
 {
-	GetRegistry()[type] = creator; // ƒvƒŒƒCƒ„[‚Ìí—Ş‚Æ¶¬ŠÖ”‚ğƒ}ƒbƒv‚É“o˜^
+	GetRegistry()[type] = creator; // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ç¨®é¡ã¨ç”Ÿæˆé–¢æ•°ã‚’ãƒãƒƒãƒ—ã«ç™»éŒ²
 }
 
 bool PlayerFactory::Terminate()

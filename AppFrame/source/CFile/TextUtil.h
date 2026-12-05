@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "../appframe.h"
 
 class TextUtil
@@ -10,27 +10,27 @@ public:
 		return &instance;
 	}
 
-	// ‹ó”’”»’è
+	// ç©ºç™½åˆ¤å®š
 	static bool IsSpace(unsigned char character);
 
-	// ƒgƒŠƒ€
+	// ãƒˆãƒªãƒ 
 	static void LTrim(std::string& text);
 	static void RTrim(std::string& text);
 	static void Trim (std::string& text);
 
-	// ¬•¶š•ÏŠ·
+	// å°æ–‡å­—å¤‰æ›
 	static std::string ToLower(const std::string& input);
 
-	// •¶š—ñ-> float‚ÌˆÀ‘S•ÏŠ·
+	// æ–‡å­—åˆ—-> floatã®å®‰å…¨å¤‰æ›
 	static bool TryParseFloat(const std::string& text, float& outValue);
 
-	// •¶š—ñ‚©‚çkey=value ‚ğƒp[ƒX‚µ‚Ä map ‚ğ•Ô‚·
+	// æ–‡å­—åˆ—ã‹ã‚‰key=value ã‚’ãƒ‘ãƒ¼ã‚¹ã—ã¦ map ã‚’è¿”ã™
 	static std::unordered_map<std::string, std::string> ParseKeyValueConfig(const std::string& content);
 
-	// İ’è’l—p‚ÌŠÖ”
+	// è¨­å®šå€¤ç”¨ã®é–¢æ•°
 	static bool GetConfig(const at::umss<std::string, std::string>& config, const std::string& key, float& value);	
 
-	// ƒtƒ@ƒCƒ‹‚ğ1‰ñ“Ç‚İ‚İA•¶š—ñ‚Æ‚µ‚Ä•Ô‚·
+	// ãƒ•ã‚¡ã‚¤ãƒ«ã‚’1å›èª­ã¿è¾¼ã¿ã€æ–‡å­—åˆ—ã¨ã—ã¦è¿”ã™
 	static at::umss<std::string, std::string> LoadConfigFile(const std::string& filename);
 
 };

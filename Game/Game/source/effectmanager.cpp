@@ -1,3 +1,10 @@
+ï»¿/*********************************************************************/
+// * \file   effectmanager.cpp
+// * \brief  ã‚¨ãƒ•ã‚§ã‚¯ãƒˆç®¡ç†ã‚¯ãƒ©ã‚¹
+// *
+// * \author éˆ´æœ¨è£•ç¨€
+/*********************************************************************/
+
 #include "effectmanager.h"
 #include "playerbase.h"
 #include "Goal.h"
@@ -109,11 +116,11 @@ bool EffectManager::InitializeMultiInstanceEffect()
 
 bool EffectManager::InitializePooledEffect()
 {
-	_hensinEffectPool = std::make_unique<EffectPool<HensinEffect>>(10); // •ÏgƒGƒtƒFƒNƒg‚ğ–‘O‚É“o˜^
-	_findEffectPool = std::make_unique<EffectPool<FindEffect>>(10); // ”­Œ©ƒGƒtƒFƒNƒg‚ğ–‘O‚É“o˜^
-	_hatenaEffectPool = std::make_unique<EffectPool<HatenaEffect>>(10); // ‚Í‚Ä‚ÈƒGƒtƒFƒNƒg‚ğ–‘O‚É“o˜^
-	_stunEffectPool = std::make_unique<EffectPool<StunEffect>>(10); // ƒXƒ^ƒ“ƒGƒtƒFƒNƒg‚ğ–‘O‚É“o˜^
-	_makimonoGetEffectPool = std::make_unique<EffectPool<MakimonoGetEffect>>(10); // Šª•¨ƒQƒbƒgƒGƒtƒFƒNƒg‚ğ–‘O‚É“o˜^
+	_hensinEffectPool = std::make_unique<EffectPool<HensinEffect>>(10); // å¤‰èº«ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’äº‹å‰ã«ç™»éŒ²
+	_findEffectPool = std::make_unique<EffectPool<FindEffect>>(10); // ç™ºè¦‹ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’äº‹å‰ã«ç™»éŒ²
+	_hatenaEffectPool = std::make_unique<EffectPool<HatenaEffect>>(10); // ã¯ã¦ãªã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’äº‹å‰ã«ç™»éŒ²
+	_stunEffectPool = std::make_unique<EffectPool<StunEffect>>(10); // ã‚¹ã‚¿ãƒ³ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’äº‹å‰ã«ç™»éŒ²
+	_makimonoGetEffectPool = std::make_unique<EffectPool<MakimonoGetEffect>>(10); // å·»ç‰©ã‚²ãƒƒãƒˆã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’äº‹å‰ã«ç™»éŒ²
 	return true;
 }
 
@@ -247,13 +254,13 @@ HatenaEffect* EffectManager::GetHatenaEffect()
 	return nullptr;
 }
 
-// “G‚ª‰ŠúˆÊ’u‚É–ß‚é‚Æ‚«‚ÌƒGƒtƒFƒNƒg
+// æ•µãŒåˆæœŸä½ç½®ã«æˆ»ã‚‹ã¨ãã®ã‚¨ãƒ•ã‚§ã‚¯ãƒˆ
 ShirimochiEffect* EffectManager::GetEnemyReturnEffect()
 {
 	return _shirimochiEffect.get();
 }
 
-// “G‚ÌƒXƒ^ƒ“ƒGƒtƒFƒNƒg
+// æ•µã®ã‚¹ã‚¿ãƒ³ã‚¨ãƒ•ã‚§ã‚¯ãƒˆ
 StunEffect* EffectManager::GetEnemyStunEffect()
 {
 	if(_stunEffectPool)

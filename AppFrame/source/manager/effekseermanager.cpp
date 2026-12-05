@@ -1,4 +1,4 @@
-#include "effekseermanager.h"
+ï»¿#include "effekseermanager.h"
 
 bool EffekseerManager::Initialize()
 {
@@ -34,7 +34,7 @@ int EffekseerManager::LoadEffect(const char* path, float scale)
 		return it->second;
 	}
 
-	// ƒGƒtƒFƒNƒg“Ç‚İ‚İ
+	// ã‚¨ãƒ•ã‚§ã‚¯ãƒˆèª­ã¿è¾¼ã¿
 	int handle = LoadEffekseerEffect(path, scale);
 	if(handle != -1)
 	{
@@ -56,11 +56,11 @@ bool EffekseerManager::DeleteEffect(int handle)
 	{
 		if(it->second == handle)
 		{
-			it = _effect.erase(it); // erase‚Ì–ß‚è’l‚ğŸ‚Ìit‚Æ‚µ‚Äg‚¤
+			it = _effect.erase(it); // eraseã®æˆ»ã‚Šå€¤ã‚’æ¬¡ã®itã¨ã—ã¦ä½¿ã†
 		}
 		else
 		{
-			++it; // ‚±‚±‚Å1‰ñ‚¾‚¯i‚ß‚é
+			++it; // ã“ã“ã§1å›ã ã‘é€²ã‚ã‚‹
 		}
 	}
 
@@ -187,7 +187,7 @@ bool EffekseerManager::SetPauseEffect(int handle, bool pause)
 	}
 	if(pause)
 	{
-		// ’â~
+		// åœæ­¢
 		int res = StopEffekseer3DEffect(handle);
 		if(res == -1)
 		{
@@ -196,7 +196,7 @@ bool EffekseerManager::SetPauseEffect(int handle, bool pause)
 	}
 	else
 	{
-		// ÄŠJ
+		// å†é–‹
 		int playing = PlayEffekseer3DEffect(handle);
 		if(playing != -1)
 		{
@@ -242,7 +242,7 @@ bool EffekseerManager::SetRotationEffect(int handle, const vec::Vec3& rad)
 	{
 		return false;
 	}
-	// Effekseer‘¤‚Åƒ‰ƒWƒAƒ“w’è‚ª–³‚¢‚½‚ßA“x‚É•ÏŠ·
+	// Effekseerå´ã§ãƒ©ã‚¸ã‚¢ãƒ³æŒ‡å®šãŒç„¡ã„ãŸã‚ã€åº¦ã«å¤‰æ›
 	float degX = RAD2DEG(rad.x);
 	float degY = RAD2DEG(rad.y);
 	float degZ = RAD2DEG(rad.z);
@@ -362,7 +362,7 @@ vec::Vec3 EffekseerManager::GetRotationEffectDeg(int handle) const
 
 
 
-// 	// 2DƒGƒtƒFƒNƒgÄ¶
+// 	// 2Dã‚¨ãƒ•ã‚§ã‚¯ãƒˆå†ç”Ÿ
 int EffekseerManager::PlayEffect2D(int handle)
 {
 	if(handle == -1)
@@ -378,7 +378,7 @@ int EffekseerManager::PlayEffect2D(int handle)
 	return playing;
 }
 
-// 	// 2DƒGƒtƒFƒNƒgÄ¶(ˆÊ’uw’è)
+// 	// 2Dã‚¨ãƒ•ã‚§ã‚¯ãƒˆå†ç”Ÿ(ä½ç½®æŒ‡å®š)
 int EffekseerManager::PlayEffect2DPos(int handle, const vec::Vec3& pos)
 {
 	if(handle == -1)
@@ -395,7 +395,7 @@ int EffekseerManager::PlayEffect2DPos(int handle, const vec::Vec3& pos)
 	return playing;
 }
 
-// 	// 2DƒGƒtƒFƒNƒg’â~
+// 	// 2Dã‚¨ãƒ•ã‚§ã‚¯ãƒˆåœæ­¢
 bool EffekseerManager::StopEffect2D(int handle)
 {
 	if(handle == -1)
@@ -411,7 +411,7 @@ bool EffekseerManager::StopEffect2D(int handle)
 	return true;
 }
 
-// 	// 2DƒGƒtƒFƒNƒgÄ¶’†‚©‚Ç‚¤‚©
+// 	// 2Dã‚¨ãƒ•ã‚§ã‚¯ãƒˆå†ç”Ÿä¸­ã‹ã©ã†ã‹
 bool EffekseerManager::IsPlayingEffect2D(int handle) const
 {
 	if(handle == -1)
@@ -426,7 +426,7 @@ bool EffekseerManager::IsPlayingEffect2D(int handle) const
 	return true;
 }
 
-// 	// 2DƒGƒtƒFƒNƒgˆê’â~/ÄŠJ
+// 	// 2Dã‚¨ãƒ•ã‚§ã‚¯ãƒˆä¸€æ™‚åœæ­¢/å†é–‹
 bool EffekseerManager::SetPauseEffect2D(int handle, bool pause)
 {
 	if(handle == -1)
@@ -435,7 +435,7 @@ bool EffekseerManager::SetPauseEffect2D(int handle, bool pause)
 	}
 	if(pause)
 	{
-		// ’â~
+		// åœæ­¢
 		int res = StopEffekseer2DEffect(handle);
 		if(res == -1)
 		{
@@ -444,7 +444,7 @@ bool EffekseerManager::SetPauseEffect2D(int handle, bool pause)
 	}
 	else
 	{
-		// ÄŠJ
+		// å†é–‹
 		int playing = PlayEffekseer2DEffect(handle);
 		if(playing != -1)
 		{
@@ -459,7 +459,7 @@ bool EffekseerManager::SetPauseEffect2D(int handle, bool pause)
 	return true;
 }
 
-// 	// 2DƒGƒtƒFƒNƒg‘¬“xİ’è
+// 	// 2Dã‚¨ãƒ•ã‚§ã‚¯ãƒˆé€Ÿåº¦è¨­å®š
 bool EffekseerManager::SetSpeedEffect2D(int handle, float speed)
 {
 	if(handle == -1)
@@ -492,7 +492,7 @@ float EffekseerManager::GetSpeedEffect2D(int handle) const
 	return 1.0f;
 }
 
-// 	// 2DƒGƒtƒFƒNƒgƒXƒP[ƒ‹İ’è
+// 	// 2Dã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚¹ã‚±ãƒ¼ãƒ«è¨­å®š
 bool EffekseerManager::SetScaleEffect2D(int handle, float scale)
 {
 	if(handle == -1)
@@ -521,7 +521,7 @@ vec::Vec3 EffekseerManager::GetPosEffect2D(int handle) const
 	return it->second;
 }
 
-// 	// 2DƒGƒtƒFƒNƒgˆÊ’uİ’è
+// 	// 2Dã‚¨ãƒ•ã‚§ã‚¯ãƒˆä½ç½®è¨­å®š
 bool EffekseerManager::SetPosEffect2D(int handle, const vec::Vec3& pos)
 {
 	if(handle == -1)
@@ -537,14 +537,14 @@ bool EffekseerManager::SetPosEffect2D(int handle, const vec::Vec3& pos)
 }
 
 
-// 	// 2DƒGƒtƒFƒNƒg‰ñ“]İ’è
+// 	// 2Dã‚¨ãƒ•ã‚§ã‚¯ãƒˆå›è»¢è¨­å®š
 bool EffekseerManager::SetRotationEffect2D(int handle, const vec::Vec3& rad)
 {
 	if(handle == -1)
 	{
 		return false;
 	}
-	// Effekseer‘¤‚Åƒ‰ƒWƒAƒ“w’è‚ª–³‚¢‚½‚ßA“x‚É•ÏŠ·
+	// Effekseerå´ã§ãƒ©ã‚¸ã‚¢ãƒ³æŒ‡å®šãŒç„¡ã„ãŸã‚ã€åº¦ã«å¤‰æ›
 	float degX = RAD2DEG(rad.x);
 	float degY = RAD2DEG(rad.y);
 	float degZ = RAD2DEG(rad.z);
@@ -584,7 +584,7 @@ vec::Vec3 EffekseerManager::GetScaleEffect2D(int handle) const
 	return it->second;
 }
 
-// 	// 2DƒGƒtƒFƒNƒgXV
+// 	// 2Dã‚¨ãƒ•ã‚§ã‚¯ãƒˆæ›´æ–°
 void EffekseerManager::Update2D()
 {
 	if(!_initialize)
@@ -611,8 +611,8 @@ bool EffekseerManager::SetEffectMatrix(int handle, const Effekseer::Matrix43& ma
 		return false;
 	}
 
-	// DxLib(EffekseerForDXLib) ‘¤‚ªŠÇ—‚µ‚Ä‚¢‚é Effekseer::Manager ‚ğæ‚Á‚Ä‚­‚é•K—v‚ª‚ ‚é
-	// ¦ŠÖ”–¼‚ÍŠÂ‹«·‚ª‚ ‚é‚½‚ßA‚±‚±‚ÍƒvƒƒWƒFƒNƒg‘¤API‚É‡‚í‚¹‚Ä’²®‚µ‚Ä‚­‚¾‚³‚¢
+	// DxLib(EffekseerForDXLib) å´ãŒç®¡ç†ã—ã¦ã„ã‚‹ Effekseer::Manager ã‚’å–ã£ã¦ãã‚‹å¿…è¦ãŒã‚ã‚‹
+	// â€»é–¢æ•°åã¯ç’°å¢ƒå·®ãŒã‚ã‚‹ãŸã‚ã€ã“ã“ã¯ãƒ—ãƒ­ã‚¸ã‚§ã‚¯ãƒˆå´APIã«åˆã‚ã›ã¦èª¿æ•´ã—ã¦ãã ã•ã„
 	auto manager = GetEffekseer3DManager();
 	if(manager == nullptr)
 	{
@@ -629,11 +629,11 @@ void EffekseerManager::Update()
 	{
 		return;
 	}
-	// Effekseer ‚ÌXV
+	// Effekseer ã®æ›´æ–°
 	UpdateEffekseer3D();
 	UpdateEffekseer2D();
 
-	// Ä¶‚ªI—¹‚µ‚½ƒnƒ“ƒhƒ‹‚ÌƒNƒŠ[ƒ“ƒAƒbƒv
+	// å†ç”ŸãŒçµ‚äº†ã—ãŸãƒãƒ³ãƒ‰ãƒ«ã®ã‚¯ãƒªãƒ¼ãƒ³ã‚¢ãƒƒãƒ—
 	if(!_effectSpeed.empty())
 	{
 		at::vet<int> removeList;
@@ -642,7 +642,7 @@ void EffekseerManager::Update()
 		for(auto& p : _effectSpeed)
 		{
 			int handle = p.first;
-			// Effekseer ‚Ì API ‚Í 0:Ä¶’†, -1:Ä¶‚³‚ê‚Ä‚¢‚È‚¢iI—¹j‚ğ•Ô‚·
+			// Effekseer ã® API ã¯ 0:å†ç”Ÿä¸­, -1:å†ç”Ÿã•ã‚Œã¦ã„ãªã„ï¼ˆçµ‚äº†ï¼‰ã‚’è¿”ã™
 			bool playing3D = (IsEffekseer3DEffectPlaying(handle) == 0);
 			bool playing2D = (IsEffekseer2DEffectPlaying(handle) == 0);
 

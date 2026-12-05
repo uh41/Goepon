@@ -1,8 +1,8 @@
-/*********************************************************************/
+ï»¿/*********************************************************************/
 // * \file   nakieffect.cpp
-// * \brief  ‹ƒ‚«ŠçƒGƒtƒFƒNƒgƒNƒ‰ƒX
+// * \brief  æ³£ãé¡”ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚¯ãƒ©ã‚¹
 // *
-// * \author —é–Ø—T‹H
+// * \author éˆ´æœ¨è£•ç¨€
 /*********************************************************************/
 
 #include "nakieffect.h"
@@ -38,7 +38,7 @@ bool NakiEffect::Terminate()
 
 void NakiEffect::PlayEffect(const vec::Vec3& pos)
 {
-	// Šù‚Éˆê“xÄ¶‚µ‚Ä‚¢‚éê‡‚ÍÄ¶‚µ‚È‚¢
+	// æ—¢ã«ä¸€åº¦å†ç”Ÿã—ã¦ã„ã‚‹å ´åˆã¯å†ç”Ÿã—ãªã„
 	if(_isPlay)
 	{
 		return;
@@ -50,14 +50,14 @@ void NakiEffect::PlayEffect(const vec::Vec3& pos)
 		return;
 	}
 
-	// Ä¶ƒCƒ“ƒXƒ^ƒ“ƒX‚Ìƒnƒ“ƒhƒ‹‚ğ•Û‘¶‚·‚é
+	// å†ç”Ÿã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã®ãƒãƒ³ãƒ‰ãƒ«ã‚’ä¿å­˜ã™ã‚‹
 	int playHandle = em->PlayEffect3DPos(_handle, pos);
 	if(playHandle != -1)
 	{
 		_playHandle = playHandle;
 		_isPlay = true;
 
-		// ’Ç]‘ÎÛ‚ªİ’è‚³‚ê‚Ä‚¢‚ê‚Î‰ŠúˆÊ’u‚ğ‡‚í‚¹‚é
+		// è¿½å¾“å¯¾è±¡ãŒè¨­å®šã•ã‚Œã¦ã„ã‚Œã°åˆæœŸä½ç½®ã‚’åˆã‚ã›ã‚‹
 		if(_targetPlayer)
 		{
 			em->SetPosEffect(_playHandle, _targetPlayer->GetPos());
@@ -76,7 +76,7 @@ bool NakiEffect::Process()
 {
 	base::Process();
 
-	// Ä¶’†‚Å’Ç]‘ÎÛ‚ª‚ ‚ê‚Î–ˆƒtƒŒ[ƒ€ˆÊ’u‚ğXV
+	// å†ç”Ÿä¸­ã§è¿½å¾“å¯¾è±¡ãŒã‚ã‚Œã°æ¯ãƒ•ãƒ¬ãƒ¼ãƒ ä½ç½®ã‚’æ›´æ–°
 	if(_isPlay && _playHandle != -1 && _targetPlayer)
 	{
 		auto em = EffekseerManager::GetInstance();

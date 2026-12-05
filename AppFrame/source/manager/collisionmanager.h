@@ -1,10 +1,8 @@
-/*********************************************************************/
+ï»¿/*********************************************************************/
 // * \file   CollisionManager.h
-// * \brief  ƒRƒŠƒWƒ‡ƒ“”»’èƒ}ƒl[ƒWƒƒ[ƒNƒ‰ƒX(îŒ`‚Æ‰~)
+// * \brief  ã‚³ãƒªã‚¸ãƒ§ãƒ³åˆ¤å®šãƒãƒãƒ¼ã‚¸ãƒ£ãƒ¼ã‚¯ãƒ©ã‚¹(æ‰‡å½¢ã¨å††)
 // *
-// * \author —é–Ø—T‹H
-// * \date   2026/01/23
-// * \ì‹Æ“à—e: V‹Kì¬ —é–Ø—T‹H@2026/01/23
+// * \author éˆ´æœ¨è£•ç¨€
 /*********************************************************************/
 
 
@@ -14,11 +12,11 @@
 class CollisionManager
 {
 public:
-	// ‰~‚Ì“–‚½‚è”»’è\‘¢‘Ì
+	// å††ã®å½“ãŸã‚Šåˆ¤å®šæ§‹é€ ä½“
 	struct CircleCollison
 	{
-		vec::Vec3 pos;		// ‰~‚Ì’†SÀ•W
-		float rad;			// ‰~‚Ì”¼Œa
+		vec::Vec3 pos;		// å††ã®ä¸­å¿ƒåº§æ¨™
+		float rad;			// å††ã®åŠå¾„
 
 		CircleCollison()
 		{
@@ -33,13 +31,13 @@ public:
 		}
 	};
 
-	// îŒ`‚Ì“–‚½‚è”»’è\‘¢‘Ì
+	// æ‰‡å½¢ã®å½“ãŸã‚Šåˆ¤å®šæ§‹é€ ä½“
 	struct SectorCollison
 	{
-		vec::Vec3 pos;		// îŒ`‚Ì’†SÀ•W
-		vec::Vec3 dir;		// îŒ`‚ÌŒü‚«(³‹K‰»ƒxƒNƒgƒ‹)
-		float rad;			// îŒ`‚Ì”¼Œa
-		float halfAngle;	// îŒ`‚Ì”¼Šp(ƒ‰ƒWƒAƒ“)
+		vec::Vec3 pos;		// æ‰‡å½¢ã®ä¸­å¿ƒåº§æ¨™
+		vec::Vec3 dir;		// æ‰‡å½¢ã®å‘ã(æ­£è¦åŒ–ãƒ™ã‚¯ãƒˆãƒ«)
+		float rad;			// æ‰‡å½¢ã®åŠå¾„
+		float halfAngle;	// æ‰‡å½¢ã®åŠè§’(ãƒ©ã‚¸ã‚¢ãƒ³)
 
 		SectorCollison()
 		{
@@ -58,15 +56,15 @@ public:
 		}
 	};
 
-	// ƒfƒoƒbƒNî•ñ\‘¢‘Ì
+	// ãƒ‡ãƒãƒƒã‚¯æƒ…å ±æ§‹é€ ä½“
 	struct DebugInfo
 	{
-		SectorCollison sector;	// îŒ`‚Ì“–‚½‚è”»’èî•ñ
-		CircleCollison circle1;	// ‰~‚Ì“–‚½‚è”»’èî•ñ
-		CircleCollison circle2;	// ‰~‚Ì“–‚½‚è”»’èî•ñ
-		bool isResult;		// “–‚½‚è”»’èŒ‹‰Ê
-		bool hasData;	// ƒfƒoƒbƒNî•ñ‚ª‘¶İ‚·‚é‚©‚Ç‚¤‚©
-		vec::Vec3 pos;// ƒ^[ƒQƒbƒg‚ÌˆÊ’u
+		SectorCollison sector;	// æ‰‡å½¢ã®å½“ãŸã‚Šåˆ¤å®šæƒ…å ±
+		CircleCollison circle1;	// å††ã®å½“ãŸã‚Šåˆ¤å®šæƒ…å ±
+		CircleCollison circle2;	// å††ã®å½“ãŸã‚Šåˆ¤å®šæƒ…å ±
+		bool isResult;		// å½“ãŸã‚Šåˆ¤å®šçµæœ
+		bool hasData;	// ãƒ‡ãƒãƒƒã‚¯æƒ…å ±ãŒå­˜åœ¨ã™ã‚‹ã‹ã©ã†ã‹
+		vec::Vec3 pos;// ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã®ä½ç½®
 
 		DebugInfo()
 		{
@@ -81,13 +79,13 @@ public:
 	bool Initialize();
 	bool Terminate();
 
-	// îŒ`‚ÆˆÊ’u‚Ì“–‚½‚è”»’è
-	// \param secpos îŒ`‚Ì’†SˆÊ’u
-	// \param secdir îŒ`‚ÌŒü‚«
-	// \param secrad îŒ`‚Ì”¼Œa
-	// \param sechalfangle îŒ`‚Ì”¼Šp(ƒ‰ƒWƒAƒ“)
-	// \param targetpos ‘ÎÛ‚ÌˆÊ’u
-	// \return “–‚½‚Á‚Ä‚¢‚éê‡true
+	// æ‰‡å½¢ã¨ä½ç½®ã®å½“ãŸã‚Šåˆ¤å®š
+	// \param secpos æ‰‡å½¢ã®ä¸­å¿ƒä½ç½®
+	// \param secdir æ‰‡å½¢ã®å‘ã
+	// \param secrad æ‰‡å½¢ã®åŠå¾„
+	// \param sechalfangle æ‰‡å½¢ã®åŠè§’(ãƒ©ã‚¸ã‚¢ãƒ³)
+	// \param targetpos å¯¾è±¡ã®ä½ç½®
+	// \return å½“ãŸã£ã¦ã„ã‚‹å ´åˆtrue
 	bool CheckSectorToPosition(
 		const vec::Vec3& secpos,
 		const vec::Vec3& secdir,
@@ -96,23 +94,23 @@ public:
 		const vec::Vec3& targetpos
 	);
 
-	// ‰~‚ÆˆÊ’u‚Ì“–‚½‚è”»’è
-	// \param circlepos ‰~‚Ì’†SˆÊ’u
-	// \param circlerad ‰~‚Ì”¼Œa
-	// \param targetpos ‘ÎÛ‚ÌˆÊ’u
-	// \return “–‚½‚Á‚Ä‚¢‚éê‡true
+	// å††ã¨ä½ç½®ã®å½“ãŸã‚Šåˆ¤å®š
+	// \param circlepos å††ã®ä¸­å¿ƒä½ç½®
+	// \param circlerad å††ã®åŠå¾„
+	// \param targetpos å¯¾è±¡ã®ä½ç½®
+	// \return å½“ãŸã£ã¦ã„ã‚‹å ´åˆtrue
 	bool CheckCircleToPosition(
 		const vec::Vec3& cirpos,
 		float cirrad,
 		const vec::Vec3& targetpos
 	);
 
-	// ‰~‚Æ‰~‚Ì“–‚½‚è”»’è
-	// \param cir1pos ‰~1‚Ì’†SˆÊ’u
-	// \param cir1rad ‰~1‚Ì”¼Œa
-	// \param cir2pos ‰~2‚Ì’†SˆÊ’u
-	// \param cir2rad ‰~2‚Ì”¼Œa
-	// \return “–‚½‚Á‚Ä‚¢‚éê‡true
+	// å††ã¨å††ã®å½“ãŸã‚Šåˆ¤å®š
+	// \param cir1pos å††1ã®ä¸­å¿ƒä½ç½®
+	// \param cir1rad å††1ã®åŠå¾„
+	// \param cir2pos å††2ã®ä¸­å¿ƒä½ç½®
+	// \param cir2rad å††2ã®åŠå¾„
+	// \return å½“ãŸã£ã¦ã„ã‚‹å ´åˆtrue
 	bool CheckCircleToCircle(
 		const vec::Vec3& cir1pos,
 		float cir1rad,
@@ -120,15 +118,15 @@ public:
 		float cir2rad
 	);
 
-	// îŒ`‚ÆƒJƒvƒZƒ‹‚Ì“–‚½‚è”»’è
-	// \param secpos îŒ`‚Ì’†SˆÊ’u
-	// \param secdir îŒ`‚ÌŒü‚«
-	// \param secrad îŒ`‚Ì”¼Œa
-	// \param sechalfangle îŒ`‚Ì”¼Šp(ƒ‰ƒWƒAƒ“)
-	// \param captop ƒJƒvƒZƒ‹‚Ìã’[ˆÊ’u
-	// \param capbottom ƒJƒvƒZƒ‹‚Ì‰º’[ˆÊ’u
-	// \param caprad ƒJƒvƒZƒ‹‚Ì”¼Œa
-	// \return “–‚½‚Á‚Ä‚¢‚éê‡true
+	// æ‰‡å½¢ã¨ã‚«ãƒ—ã‚»ãƒ«ã®å½“ãŸã‚Šåˆ¤å®š
+	// \param secpos æ‰‡å½¢ã®ä¸­å¿ƒä½ç½®
+	// \param secdir æ‰‡å½¢ã®å‘ã
+	// \param secrad æ‰‡å½¢ã®åŠå¾„
+	// \param sechalfangle æ‰‡å½¢ã®åŠè§’(ãƒ©ã‚¸ã‚¢ãƒ³)
+	// \param captop ã‚«ãƒ—ã‚»ãƒ«ã®ä¸Šç«¯ä½ç½®
+	// \param capbottom ã‚«ãƒ—ã‚»ãƒ«ã®ä¸‹ç«¯ä½ç½®
+	// \param caprad ã‚«ãƒ—ã‚»ãƒ«ã®åŠå¾„
+	// \return å½“ãŸã£ã¦ã„ã‚‹å ´åˆtrue
 	bool CheckSectorToCapsule(
 		const vec::Vec3& secpos,
 		const vec::Vec3& secdir,
@@ -140,13 +138,13 @@ public:
 	);
 
 
-	// ˆÊ’ui˜‚‚³‚©‚ç‰º•ûŒüj‚ÆƒRƒŠƒWƒ‡ƒ“”»’è
-	// \param pos ”»’è‚·‚éX,ZˆÊ’uiY‚ÍŠî€j
-	// \param handle MV1ƒ‚ƒfƒ‹ƒnƒ“ƒhƒ‹
-	// \param frameIndex ƒRƒŠƒWƒ‡ƒ“—pƒtƒŒ[ƒ€ƒCƒ“ƒfƒbƒNƒX
-	// \param colSubY ˜ˆÊ’uƒIƒtƒZƒbƒgiã‚©‚ç‚ÌƒXƒ^[ƒg‚‚³j
-	// \param outHitPos ƒqƒbƒg‚µ‚½ƒ[ƒ‹ƒhÀ•WiY‚ªƒqƒbƒgY‚ÉƒZƒbƒg‚³‚ê‚éj
-	// \return “–‚½‚Á‚½‚ç true
+	// ä½ç½®ï¼ˆè…°é«˜ã•ã‹ã‚‰ä¸‹æ–¹å‘ï¼‰ã¨ã‚³ãƒªã‚¸ãƒ§ãƒ³åˆ¤å®š
+	// \param pos åˆ¤å®šã™ã‚‹X,Zä½ç½®ï¼ˆYã¯åŸºæº–ï¼‰
+	// \param handle MV1ãƒ¢ãƒ‡ãƒ«ãƒãƒ³ãƒ‰ãƒ«
+	// \param frameIndex ã‚³ãƒªã‚¸ãƒ§ãƒ³ç”¨ãƒ•ãƒ¬ãƒ¼ãƒ ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹
+	// \param colSubY è…°ä½ç½®ã‚ªãƒ•ã‚»ãƒƒãƒˆï¼ˆä¸Šã‹ã‚‰ã®ã‚¹ã‚¿ãƒ¼ãƒˆé«˜ã•ï¼‰
+	// \param outHitPos ãƒ’ãƒƒãƒˆã—ãŸãƒ¯ãƒ¼ãƒ«ãƒ‰åº§æ¨™ï¼ˆYãŒãƒ’ãƒƒãƒˆYã«ã‚»ãƒƒãƒˆã•ã‚Œã‚‹ï¼‰
+	// \return å½“ãŸã£ãŸã‚‰ true
 	bool CheckPositionToMV1Collision(
 		const vec::Vec3& pos,
 		int handle,
@@ -166,11 +164,11 @@ private:
 	CollisionManager();
 	~CollisionManager();
 
-	// ƒRƒs[‹Ö~
+	// ã‚³ãƒ”ãƒ¼ç¦æ­¢
 	CollisionManager(const CollisionManager&) = delete;
 	CollisionManager& operator=(const CollisionManager&) = delete;
 
-	bool _debugDraw;			// ƒfƒoƒbƒN•`‰æ‚ğs‚¤‚©‚Ç‚¤‚©
-	DebugInfo _debugInfo;		// ƒfƒoƒbƒNî•ñ
+	bool _debugDraw;			// ãƒ‡ãƒãƒƒã‚¯æç”»ã‚’è¡Œã†ã‹ã©ã†ã‹
+	DebugInfo _debugInfo;		// ãƒ‡ãƒãƒƒã‚¯æƒ…å ±
 };
 

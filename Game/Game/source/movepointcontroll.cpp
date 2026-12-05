@@ -1,3 +1,10 @@
+ï»¿/*********************************************************************/
+// * \file   movepointcontroll.cpp
+// * \brief  ç§»å‹•ãƒã‚¤ãƒ³ãƒˆåˆ¶å¾¡ã‚¯ãƒ©ã‚¹
+// *
+// * \author éˆ´æœ¨è£•ç¨€
+/*********************************************************************/
+
 #include "movepointcontroll.h"
 #include <limits>
 
@@ -16,8 +23,8 @@ vec::Vec3 MovePointControll::GetTargetPoint() const
 {
 	if(_movePoints.empty())
 	{
-		// ƒfƒoƒbƒOo—Í‚ğ’Ç‰Á
-		OutputDebugString("Œx: _movePoints ‚ª‹ó‚Å‚·I\n");
+		// ãƒ‡ãƒãƒƒã‚°å‡ºåŠ›ã‚’è¿½åŠ 
+		OutputDebugString("è­¦å‘Š: _movePoints ãŒç©ºã§ã™ï¼\n");
 		return vec3::VGet(0.0f, 0.0f, 0.0f);
 	}
 
@@ -32,12 +39,12 @@ bool MovePointControll::IsReachTarget(const vec::Vec3& pos, float threshold) con
 	}
 
 	vec::Vec3 target = _movePoints[_index];
-	vec::Vec3 diff = vec3::VSub(target, pos);// ·•ªƒxƒNƒgƒ‹
-	diff.y = 0.0f; // Y•ûŒü‚Í–³‹
+	vec::Vec3 diff = vec3::VSub(target, pos);// å·®åˆ†ãƒ™ã‚¯ãƒˆãƒ«
+	diff.y = 0.0f; // Yæ–¹å‘ã¯ç„¡è¦–
 
-	float distSq = diff.LengthSquare();			// ‹——£‚Ì“ñæ
+	float distSq = diff.LengthSquare();			// è·é›¢ã®äºŒä¹—
 
-	return distSq < (threshold * threshold);	// è‡’l‚Ì“ñæ‚Æ”äŠr
+	return distSq < (threshold * threshold);	// é–¾å€¤ã®äºŒä¹—ã¨æ¯”è¼ƒ
 }
 
 void MovePointControll::MoveToNextPoint()
@@ -50,7 +57,7 @@ void MovePointControll::MoveToNextPoint()
 	_index++;
 	if(_index >= StCas<int>(_movePoints.size()))
 	{
-		_index = 0; // ƒ‹[ƒv‚³‚¹‚é
+		_index = 0; // ãƒ«ãƒ¼ãƒ—ã•ã›ã‚‹
 	}
 }
 
@@ -61,7 +68,7 @@ void MovePointControll::SetMovePointIndex(int index)
 		return;
 	}
 
-	// ”ÍˆÍ“à‚Éû‚ß‚é
+	// ç¯„å›²å†…ã«åã‚ã‚‹
 	if(index < 0 || index >= StCas<int>(_movePoints.size()))
 	{
 		_index = 0;
@@ -80,16 +87,16 @@ int MovePointControll::FindNearPointIndex(const vec::Vec3& pos) const
 	}
 
 	int nearIndex = 0;
-	float minDistSq = FLT_MAX;	// \•ª‘å‚«‚È’l‚Å‰Šú‰»
+	float minDistSq = FLT_MAX;	// ååˆ†å¤§ããªå€¤ã§åˆæœŸåŒ–
 
-	// ‘Sƒ|ƒCƒ“ƒg‚ğƒ`ƒFƒbƒN
+	// å…¨ãƒã‚¤ãƒ³ãƒˆã‚’ãƒã‚§ãƒƒã‚¯
 	for(int i = 0; i < StCas<int>(_movePoints.size()); i++)
 	{
-		vec::Vec3 diff = vec3::VSub(_movePoints[i], pos);// ·•ªƒxƒNƒgƒ‹
-		diff.y = 0.0f; // Y•ûŒü‚Í–³‹
-		float distSq = diff.LengthSquare();// ‹——£‚Ì“ñæ
+		vec::Vec3 diff = vec3::VSub(_movePoints[i], pos);// å·®åˆ†ãƒ™ã‚¯ãƒˆãƒ«
+		diff.y = 0.0f; // Yæ–¹å‘ã¯ç„¡è¦–
+		float distSq = diff.LengthSquare();// è·é›¢ã®äºŒä¹—
 
-		// Å¬‹——£‚ğXV
+		// æœ€å°è·é›¢ã‚’æ›´æ–°
 		if(distSq < minDistSq)
 		{
 			minDistSq = distSq;

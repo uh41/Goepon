@@ -1,8 +1,8 @@
-/*********************************************************************/
+ï»¿/*********************************************************************/
 // * \file   vector3operator.h
-// * \brief  ƒxƒNƒ^[3‰‰Zq
+// * \brief  ãƒ™ã‚¯ã‚¿ãƒ¼3æ¼”ç®—å­
 // *
-// * \author —é–Ø—T‹H
+// * \author éˆ´æœ¨è£•ç¨€
 /*********************************************************************/
 
 #pragma once
@@ -13,46 +13,46 @@ namespace vec3
 {
 	using Vec3 = vec::Vec3;
 
-	// ƒxƒNƒgƒ‹‚Ì¶¬
+	// ãƒ™ã‚¯ãƒˆãƒ«ã®ç”Ÿæˆ
 	template <typename T>
 	inline Vec3 VGet(T x, T y, T z)
 	{
 		return Vec3(StCas<float>(x), StCas<float>(y), StCas<float>(z));
 	}
 
-	// ƒxƒNƒgƒ‹‚Ì‰ÁZ
+	// ãƒ™ã‚¯ãƒˆãƒ«ã®åŠ ç®—
 	inline Vec3 VAdd(const Vec3& a, const Vec3& b)
 	{
 		return a + b;
 	}
 
-	// ƒxƒNƒgƒ‹‚ÌŒ¸Z
+	// ãƒ™ã‚¯ãƒˆãƒ«ã®æ¸›ç®—
 	inline Vec3 VSub(const Vec3& a, const Vec3& b)
 	{
 		return a - b;
 	}
 
-	// ƒxƒNƒgƒ‹‚ÌƒXƒJƒ‰[æZ
+	// ãƒ™ã‚¯ãƒˆãƒ«ã®ã‚¹ã‚«ãƒ©ãƒ¼ä¹—ç®—
 	template <typename T>
 	inline Vec3 VScale(const Vec3& v, T scale)
 	{
 		return v * StCas<float>(scale);
 	}
 
-	// ƒxƒNƒgƒ‹‚ÌƒXƒJƒ‰[œZ
+	// ãƒ™ã‚¯ãƒˆãƒ«ã®ã‚¹ã‚«ãƒ©ãƒ¼é™¤ç®—
 	template <typename T>
 	inline Vec3 VDiv(const Vec3& v, T div)
 	{
 		return v / StCas<float>(div);
 	}
 
-	// ƒxƒNƒgƒ‹‚Ì’·‚³
+	// ãƒ™ã‚¯ãƒˆãƒ«ã®é•·ã•
 	inline float VSize(const Vec3& v)
 	{
 		return v.Length();
 	}
 
-	// ³‹K‰»
+	// æ­£è¦åŒ–
 	inline Vec3 VNorm(const Vec3& v)
 	{
 		return v.Normalized();

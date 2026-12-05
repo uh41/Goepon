@@ -1,8 +1,8 @@
-/*********************************************************************/
+ï»¿/*********************************************************************/
 // * \file   fade.h
-// * \brief  ƒtƒF[ƒhƒNƒ‰ƒX
+// * \brief  ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¯ãƒ©ã‚¹
 // *
-// * \author —é–Ø—T‹H
+// * \author éˆ´æœ¨è£•ç¨€
 /*********************************************************************/
 
 #pragma once
@@ -20,29 +20,29 @@ public:
 	bool Process();
 	bool Render();
 
-	// ƒVƒ“ƒOƒ‹ƒgƒ“
+	// ã‚·ãƒ³ã‚°ãƒ«ãƒˆãƒ³
 	static Fade* GetInstance();
 
-	// w’è‚ÌF‚ÌƒJƒ‰[ƒ}ƒXƒN
+	// æŒ‡å®šã®è‰²ã®ã‚«ãƒ©ãƒ¼ãƒã‚¹ã‚¯
 	void ColorMask(int R, int G, int B, int alpha);
 
-	void FadeIn(float frame);// Œ»İ‚ÌƒJƒ‰[ƒ}ƒXƒN‚©‚çƒtƒF[ƒhƒCƒ“
-	void FadeOut(int R, int G, int B, float frame);// w’è‚ÌF‚ÉƒtƒF[ƒhƒAƒEƒg
+	void FadeIn(float frame);// ç¾åœ¨ã®ã‚«ãƒ©ãƒ¼ãƒã‚¹ã‚¯ã‹ã‚‰ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¤ãƒ³
+	void FadeOut(int R, int G, int B, float frame);// æŒ‡å®šã®è‰²ã«ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¢ã‚¦ãƒˆ
 
-	bool IsFade();		// ƒtƒF[ƒh’†‚©‚Ç‚¤‚©
+	bool IsFade();		// ãƒ•ã‚§ãƒ¼ãƒ‰ä¸­ã‹ã©ã†ã‹
 
 protected:
 
 
-	at::art<int, 4> _fadeColor; // ƒtƒF[ƒh—pƒJƒ‰[”z—ñ(RGBA)
+	at::art<int, 4> _fadeColor; // ãƒ•ã‚§ãƒ¼ãƒ‰ç”¨ã‚«ãƒ©ãƒ¼é…åˆ—(RGBA)
 
-	at::art<int, 4> _fadeStColor; // ƒtƒF[ƒhƒCƒ“—pŠJnƒJƒ‰[”z—ñ(RGBA)
+	at::art<int, 4> _fadeStColor; // ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¤ãƒ³ç”¨é–‹å§‹ã‚«ãƒ©ãƒ¼é…åˆ—(RGBA)
 
-	at::art<int, 4> _fadeEdColor; // ƒtƒF[ƒhƒAƒEƒg—pI—¹ƒJƒ‰[”z—ñ(RGBA)
+	at::art<int, 4> _fadeEdColor; // ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¢ã‚¦ãƒˆç”¨çµ‚äº†ã‚«ãƒ©ãƒ¼é…åˆ—(RGBA)
 
-	// ƒtƒF[ƒh‚ÌƒtƒŒ[ƒ€ƒJƒEƒ“ƒg”
-	float _iFadeFrames;	// ƒtƒF[ƒh‚ÌƒtƒŒ[ƒ€”
-	float _iFadeCnt;		// ƒtƒF[ƒh‚ÌƒJƒEƒ“ƒg
+	// ãƒ•ã‚§ãƒ¼ãƒ‰ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã‚«ã‚¦ãƒ³ãƒˆæ•°
+	float _iFadeFrames;	// ãƒ•ã‚§ãƒ¼ãƒ‰ã®ãƒ•ãƒ¬ãƒ¼ãƒ æ•°
+	float _iFadeCnt;		// ãƒ•ã‚§ãƒ¼ãƒ‰ã®ã‚«ã‚¦ãƒ³ãƒˆ
 
 };
 

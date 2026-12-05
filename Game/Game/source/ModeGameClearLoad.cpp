@@ -1,10 +1,17 @@
+ï»¿/*********************************************************************/
+// * \file   ModeGameClearLoad.cpp
+// * \brief  ã‚¯ãƒªã‚¢æ™‚ã®ãƒ­ãƒ¼ãƒ‰ã‚¯ãƒ©ã‚¹
+// *
+// * \author éˆ´æœ¨è£•ç¨€
+/*********************************************************************/
+
 #include "ModeGameClearLoad.h"
 #include "ModeAffterScenario.h"
 
 ModeGameClearLoad::ModeGameClearLoad(ModeBase* owneeGame, const std::string& stageId)
 {
 	_owner = owneeGame;
-	_stageId = stageId.empty() ? "Stage1" : stageId; // ƒfƒtƒHƒ‹ƒg‚ÌƒXƒe[ƒWID
+	_stageId = stageId.empty() ? "Stage1" : stageId; // ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã®ã‚¹ãƒ†ãƒ¼ã‚¸ID
 	_handle = -1;
 	_frameShow = 0;
 	_requestedReset = false;
@@ -41,20 +48,20 @@ bool ModeGameClearLoad::Process()
 {
 	base::Process();
 
-	// æ‚ÉŸ‚ÌƒXƒe[ƒWID‚ğŒˆ’è‚·‚é
+	// å…ˆã«æ¬¡ã®ã‚¹ãƒ†ãƒ¼ã‚¸IDã‚’æ±ºå®šã™ã‚‹
 	std::string nextStageId;
 	if(_stageManager)
 	{
 		nextStageId = _stageManager->GetNextStageId(_stageId);
 	}
 
-	// Ÿ‚ÌƒXƒe[ƒW‚ª‚È‚¢ê‡‚ÍŠù‘¶‚Ì ModeGame ‚ğíœ‚µ‚ÄƒVƒiƒŠƒIƒ‚[ƒh‚Ö
+	// æ¬¡ã®ã‚¹ãƒ†ãƒ¼ã‚¸ãŒãªã„å ´åˆã¯æ—¢å­˜ã® ModeGame ã‚’å‰Šé™¤ã—ã¦ã‚·ãƒŠãƒªã‚ªãƒ¢ãƒ¼ãƒ‰ã¸
 	if(nextStageId.empty())
 	{
 		gGlobal.UnloadMapData(_stageId);
 		gGlobal.UnloadStageData(_stageId);
 
-		// ‚à‚µŠù‚É game ƒ‚[ƒh‚ª‘¶İ‚µ‚Ä‚¢‚½‚çíœ—\–ñ‚·‚éi•\¦‚³‚ê‚È‚¢‚æ‚¤‚É‚·‚éj
+		// ã‚‚ã—æ—¢ã« game ãƒ¢ãƒ¼ãƒ‰ãŒå­˜åœ¨ã—ã¦ã„ãŸã‚‰å‰Šé™¤äºˆç´„ã™ã‚‹ï¼ˆè¡¨ç¤ºã•ã‚Œãªã„ã‚ˆã†ã«ã™ã‚‹ï¼‰
 		ModeBase* existingGame = ModeServer::GetInstance()->Get("game");
 		if(existingGame)
 		{
@@ -67,35 +74,35 @@ bool ModeGameClearLoad::Process()
 		return true;
 	}
 
-	// ModeGame‚ª‘¶İ‚·‚é‚©‚ğŠm”F
+	// ModeGameãŒå­˜åœ¨ã™ã‚‹ã‹ã‚’ç¢ºèª
 	ModeBase* gameBase = ModeServer::GetInstance()->Get("game");
 	if(gameBase == nullptr)
 	{
-		// game‚ª‚È‚¢‚È‚ç‘Ò‹@‚µ‚Ä‚©‚çV‚µ‚­’Ç‰Á‚µ‚Äƒ[ƒh’Ç‰Á
+		// gameãŒãªã„ãªã‚‰å¾…æ©Ÿã—ã¦ã‹ã‚‰æ–°ã—ãè¿½åŠ ã—ã¦ãƒ­ãƒ¼ãƒ‰è¿½åŠ 
 		if(!_spawnedGame)
 		{
-			// ‰æ‘œ‚ª“Ç‚İ‚Ü‚ê‚é‚Ü‚Å‘Ò‚Â
+			// ç”»åƒãŒèª­ã¿è¾¼ã¾ã‚Œã‚‹ã¾ã§å¾…ã¤
 			if(_handle == -1)
 			{
 				return true;
 			}
 
-			// Ÿ‚ÌƒXƒe[ƒW‚ªŠù‚ÉŠm’è‚µ‚Ä‚¢‚é‚Ì‚ÅA‚±‚±‚Å ModeGame ‚ğ‹N“®
+			// æ¬¡ã®ã‚¹ãƒ†ãƒ¼ã‚¸ãŒæ—¢ã«ç¢ºå®šã—ã¦ã„ã‚‹ã®ã§ã€ã“ã“ã§ ModeGame ã‚’èµ·å‹•
 			auto* newGame = new ModeGame();
 			newGame->SetInitialStageId(nextStageId);
 
 			ModeServer::GetInstance()->Add(newGame, 0, "game");
-			// ProcessInit() ‚ğ‚±‚±‚Å‚ÍŒÄ‚Î‚È‚¢ - Ÿ‚ÌƒtƒŒ[ƒ€‚Å‰Šú‰»‚³‚¹‚é
+			// ProcessInit() ã‚’ã“ã“ã§ã¯å‘¼ã°ãªã„ - æ¬¡ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã§åˆæœŸåŒ–ã•ã›ã‚‹
 			_spawnedGame = true;
 		}
 		return true;
 	}
 
-	// game‚ª‘¶İ‚·‚éê‡AModeGame‚ÉƒLƒƒƒXƒg‚µ‚Äƒ[ƒhŠ®—¹‚ğŠm”F
+	// gameãŒå­˜åœ¨ã™ã‚‹å ´åˆã€ModeGameã«ã‚­ãƒ£ã‚¹ãƒˆã—ã¦ãƒ­ãƒ¼ãƒ‰å®Œäº†ã‚’ç¢ºèª
 	auto* game = dynamic_cast<ModeGame*>(gameBase);
 	if(game == nullptr) return false;
 
-	// V‚µ‚­’Ç‰Á‚³‚ê‚½ ModeGame ‚Ìƒ[ƒh‚ªŠ®—¹‚µ‚½‚çƒI[ƒo[ƒŒƒC‚ğíœ‚·‚é
+	// æ–°ã—ãè¿½åŠ ã•ã‚ŒãŸ ModeGame ã®ãƒ­ãƒ¼ãƒ‰ãŒå®Œäº†ã—ãŸã‚‰ã‚ªãƒ¼ãƒãƒ¼ãƒ¬ã‚¤ã‚’å‰Šé™¤ã™ã‚‹
 	if(game->IsLoadComplete())
 	{
 		ModeServer::GetInstance()->Del(this);
@@ -114,12 +121,12 @@ bool ModeGameClearLoad::Render()
 	{
 		_frameShow++;
 
-		// ƒfƒoƒbƒO: Render ŒÄ‚Ño‚µŠm”F•\¦i‰æ–Ê¶ãj
+		// ãƒ‡ãƒãƒƒã‚°: Render å‘¼ã³å‡ºã—ç¢ºèªè¡¨ç¤ºï¼ˆç”»é¢å·¦ä¸Šï¼‰
 		DrawFormatString(10, 10, GetColor(0, 255, 255), "ModeGameClearLoad Render frame=%d handle=%d", _frameShow, _handle);
 
 		if(_handle != -1)
 		{
-			// ‰æ‘œ‚ğ‰æ–Ê’†‰›‚É•`‰æ
+			// ç”»åƒã‚’ç”»é¢ä¸­å¤®ã«æç”»
 			int screenW, screenH;
 			GetScreenState(&screenW, &screenH, nullptr);
 
@@ -133,7 +140,7 @@ bool ModeGameClearLoad::Render()
 		}
 		else
 		{
-			// ƒtƒH[ƒ‹ƒoƒbƒN•\¦iƒfƒoƒbƒO—pj
+			// ãƒ•ã‚©ãƒ¼ãƒ«ãƒãƒƒã‚¯è¡¨ç¤ºï¼ˆãƒ‡ãƒãƒƒã‚°ç”¨ï¼‰
 			DrawString(10, 50, "GameClear Loading...", GetColor(0, 255, 255));
 		}
 	}

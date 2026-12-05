@@ -1,16 +1,17 @@
-/*********************************************************************/
+ï»¿/*********************************************************************/
 // * \file   enemymove.h
-// * \brief  ƒGƒlƒ~[ƒ€[ƒuƒNƒ‰ƒX
+// * \brief  ã‚¨ãƒãƒŸãƒ¼ãƒ ãƒ¼ãƒ–ã‚¯ãƒ©ã‚¹
 // *
-// * \author s‘º‹`t
+// * \author å¸‚æ‘ç¾©æ˜¥ã€éˆ´æœ¨è£•ç¨€
 /*********************************************************************/
+
 #pragma once
 #include "enemybase.h"
 #include "appframe.h"
 #include "movepointcontroll.h"
 #include "applicationglobal.h"
 
-// ‘O•ûéŒ¾
+// å‰æ–¹å®£è¨€
 class EnemySensor;
 class PlayerBase;
 
@@ -23,67 +24,67 @@ public:
 	virtual bool Process();
 	virtual bool Render();
 
-	void OnPlayerLost();	// ƒvƒŒƒCƒ„[Œ©¸‚¢‚Ìˆ—
+	void OnPlayerLost();	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼è¦‹å¤±ã„æ™‚ã®å‡¦ç†
 
-	// „‰ñƒ‹[ƒg‚Ìİ’è
-	void SetPatrolPoint(const at::vet<vec::Vec3>& point);	// „‰ñƒ|ƒCƒ“ƒg‚ÌˆÊ’u‚ğİ’è
-	void ProcessPatrol();									// „‰ñˆ—
-	void ReturnToPatrolPoint();								// –ß‚éˆ—‚ÌXV
+	// å·¡å›ãƒ«ãƒ¼ãƒˆã®è¨­å®š
+	void SetPatrolPoint(const at::vet<vec::Vec3>& point);	// å·¡å›ãƒã‚¤ãƒ³ãƒˆã®ä½ç½®ã‚’è¨­å®š
+	void ProcessPatrol();									// å·¡å›å‡¦ç†
+	void ReturnToPatrolPoint();								// æˆ»ã‚‹å‡¦ç†ã®æ›´æ–°
 
-	// „‰ñƒ|ƒCƒ“ƒg‚É“’…‚µ‚½‚Æ‚«‚Ìˆ—
+	// å·¡å›ãƒã‚¤ãƒ³ãƒˆã«åˆ°ç€ã—ãŸã¨ãã®å‡¦ç†
 	void SetPatrolWaitDirection(int id);
 
-	// „‰ñ’†‚©‚Ç‚¤‚©‚Ì”»’è
+	// å·¡å›ä¸­ã‹ã©ã†ã‹ã®åˆ¤å®š
 	bool IsPatrolling() const {return _isPatrol;}
 
-	// ƒpƒgƒ[ƒ‹ƒ|ƒCƒ“ƒg‚Ìî•ñ‚ğİ’è
+	// ãƒ‘ãƒˆãƒ­ãƒ¼ãƒ«ãƒã‚¤ãƒ³ãƒˆã®æƒ…å ±ã‚’è¨­å®š
 	void SetPatrolPointInfo(const at::vec<ApplicationGlobal::PatrolPointInfo>& points);
 
 	void OnDamageStart()override;
 	void OnDamageEnd()override;
 
-	virtual float GetHearingRadius() const override { return 300.0f; } // ‰¹ŒŸ’m‚Ì”¼Œa‚ğƒI[ƒo[ƒ‰ƒCƒh
+	virtual float GetHearingRadius() const override { return 300.0f; } // éŸ³æ¤œçŸ¥ã®åŠå¾„ã‚’ã‚ªãƒ¼ãƒãƒ¼ãƒ©ã‚¤ãƒ‰
 	void StartMoveToSound(const vec::Vec3& soundPos, int soundLevel);
 
-	// ‰Šú„‰ñˆÊ’uŠÖ˜AiŠO•”‚©‚ç•œŒ³‚·‚é‚½‚ß‚ÌAPIj
+	// åˆæœŸå·¡å›ä½ç½®é–¢é€£ï¼ˆå¤–éƒ¨ã‹ã‚‰å¾©å…ƒã™ã‚‹ãŸã‚ã®APIï¼‰
 	bool HasInitialPatrolIndex() const { return _hasInitialPatrolIndex; }
 	int GetInitialPatrolIndex() const { return _initialPatrolIndex; }
 
-	// ‰ŠúƒCƒ“ƒfƒbƒNƒX‚Ö patrol ƒRƒ“ƒgƒ[ƒ‰‚ÆˆÊ’u‚ğ•œŒ³‚·‚éiReset Œã‚ÉŒÄ‚Ôj
+	// åˆæœŸã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã¸ patrol ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ã¨ä½ç½®ã‚’å¾©å…ƒã™ã‚‹ï¼ˆReset å¾Œã«å‘¼ã¶ï¼‰
 	void RestoreInitialPatrolPosition();
 
-	// CaptureInitialTransform ‚ÍŠî’ê‚Å virtual ‚È‚Ì‚Å override ‚µ‚Ä‰Šú„‰ñƒCƒ“ƒfƒbƒNƒX‚ğƒLƒƒƒvƒ`ƒƒ‚·‚é
+	// CaptureInitialTransform ã¯åŸºåº•ã§ virtual ãªã®ã§ override ã—ã¦åˆæœŸå·¡å›ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã‚’ã‚­ãƒ£ãƒ—ãƒãƒ£ã™ã‚‹
 	virtual void CaptureInitialTransform() override;
 
 protected:
-	// „‰ñƒ‹[ƒgŠÖ˜A
-	at::spc<MovePointControll> _patrol;// „‰ñƒ|ƒCƒ“ƒgŠÇ—ƒNƒ‰ƒX
-	bool _isPatrol;						// „‰ñ’†‚©‚Ç‚¤‚©
-	float _patrolSpeed;					// „‰ñ‘¬“x
-	int _patrolIndex;					// Œ»İ‚Ì„‰ñƒ|ƒCƒ“ƒg‚ÌƒCƒ“ƒfƒbƒNƒX
-	int _savePatrolIndex;				// –ß‚é‘O‚Ì„‰ñƒ|ƒCƒ“ƒg‚ÌƒCƒ“ƒfƒbƒNƒX
+	// å·¡å›ãƒ«ãƒ¼ãƒˆé–¢é€£
+	at::spc<MovePointControll> _patrol;// å·¡å›ãƒã‚¤ãƒ³ãƒˆç®¡ç†ã‚¯ãƒ©ã‚¹
+	bool _isPatrol;						// å·¡å›ä¸­ã‹ã©ã†ã‹
+	float _patrolSpeed;					// å·¡å›é€Ÿåº¦
+	int _patrolIndex;					// ç¾åœ¨ã®å·¡å›ãƒã‚¤ãƒ³ãƒˆã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹
+	int _savePatrolIndex;				// æˆ»ã‚‹å‰ã®å·¡å›ãƒã‚¤ãƒ³ãƒˆã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹
 
-	vec::Vec3 _savePoint;				// –ß‚é‘O‚ÌˆÊ’u‚ğ•Û‘¶
+	vec::Vec3 _savePoint;				// æˆ»ã‚‹å‰ã®ä½ç½®ã‚’ä¿å­˜
 
-	// ‰Šú„‰ñƒCƒ“ƒfƒbƒNƒX•Û‘¶
+	// åˆæœŸå·¡å›ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ä¿å­˜
 	int _initialPatrolIndex = 0;
 	bool _hasInitialPatrolIndex = false;
 
-	// ‰ŠúˆÊ’u‚É–ß‚éˆ—‚ğŠJn
+	// åˆæœŸä½ç½®ã«æˆ»ã‚‹å‡¦ç†ã‚’é–‹å§‹
 	void ReturnInitialPos();		
 
-	// ƒeƒŒƒ|[ƒgó‘Ô‚ÌƒŠƒZƒbƒg
+	// ãƒ†ãƒ¬ãƒãƒ¼ãƒˆçŠ¶æ…‹ã®ãƒªã‚»ãƒƒãƒˆ
 	void ResetTeleport();
 
-	// ‰¹ŒŸ’m‚©‚ç•Û‘¶‚µ‚½’n“_‚ª‚ ‚é‚©
+	// éŸ³æ¤œçŸ¥ã‹ã‚‰ä¿å­˜ã—ãŸåœ°ç‚¹ãŒã‚ã‚‹ã‹
 	bool _hasSavePoint;
 
-	// „‰ñƒ|ƒCƒ“ƒg“’…Œã‚Ì‘Ò‹@
-	bool _PatrolWaiting;		// “’…Œã‚Ì‘Ò‹@’†ƒtƒ‰ƒO
-	float _patrolWaitTimer;		// ‘Ò‹@ƒJƒEƒ“ƒgƒ_ƒEƒ“
-	float _patrolWaitDuration;	// ‘Ò‹@ŠÔi•bj
-	vec::Vec3 _patrolWaitDir;	// ‘Ò‹@’†‚ÉŒü‚­•ûŒü
+	// å·¡å›ãƒã‚¤ãƒ³ãƒˆåˆ°ç€å¾Œã®å¾…æ©Ÿ
+	bool _PatrolWaiting;		// åˆ°ç€å¾Œã®å¾…æ©Ÿä¸­ãƒ•ãƒ©ã‚°
+	float _patrolWaitTimer;		// å¾…æ©Ÿã‚«ã‚¦ãƒ³ãƒˆãƒ€ã‚¦ãƒ³
+	float _patrolWaitDuration;	// å¾…æ©Ÿæ™‚é–“ï¼ˆç§’ï¼‰
+	vec::Vec3 _patrolWaitDir;	// å¾…æ©Ÿä¸­ã«å‘ãæ–¹å‘
 
-	at::vet<ApplicationGlobal::PatrolPointInfo> _patrolPointInfo;	// ƒpƒgƒ[ƒ‹ƒ|ƒCƒ“ƒg‚Ìî•ñƒŠƒXƒg
+	at::vet<ApplicationGlobal::PatrolPointInfo> _patrolPointInfo;	// ãƒ‘ãƒˆãƒ­ãƒ¼ãƒ«ãƒã‚¤ãƒ³ãƒˆã®æƒ…å ±ãƒªã‚¹ãƒˆ
 };
 

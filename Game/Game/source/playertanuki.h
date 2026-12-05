@@ -1,11 +1,8 @@
-/*********************************************************************/
+ï»¿/*********************************************************************/
 // * \file   playertanuki.h
-// * \brief  ’Kó‘ÔƒNƒ‰ƒX
+// * \brief  ç‹¸ã‚¯ãƒ©ã‚¹
 // *
-// * \author —é–Ø—T‹H
-// * \date   2025/12/15
-// * \ì‹Æ“à—e: V‹Kì¬ —é–Ø—T‹H@2025/12/15
-//				vec::Vec3‚ğg—p‚·‚é‚æ‚¤‚ÉC³@—é–Ø—T‹H@2026 / 01 / 17
+// * \author éˆ´æœ¨è£•ç¨€
 /*********************************************************************/
 
 #pragma once
@@ -15,12 +12,12 @@
 
 namespace dash
 {
-	static constexpr auto DASH_MAX = 5.0f;               // Å‘åƒ_ƒbƒVƒ…‰ñ”
-	static constexpr auto DASH_COOL_DOWN_DURATION = 5.0f;// ƒ_ƒbƒVƒ…ƒN[ƒ‹ƒ_ƒEƒ“‚Ì‘±ŠÔi•bj
-	static constexpr auto DASH_RECOVER_INTERVAL = 5.0f;  // ƒ_ƒbƒVƒ…‰ñ•œ‚ÌƒCƒ“ƒ^[ƒoƒ‹i•bj
-	static constexpr auto DASH_SPEED = 5.0f;			 // ƒ_ƒbƒVƒ…’†‚ÌˆÚ“®‘¬“x
-	static constexpr auto DASH_DURATION = 0.3f;			 // ƒ_ƒbƒVƒ…ó‘Ô‚Ì‘±ŠÔ
-	static constexpr auto DASH_COOLDOWN_SPEED = 0.8f;	 // ƒN[ƒ‹ƒ_ƒEƒ“’†‚ÌˆÚ“®—Ê
+	static constexpr auto DASH_MAX = 5.0f;               // æœ€å¤§ãƒ€ãƒƒã‚·ãƒ¥å›æ•°
+	static constexpr auto DASH_COOL_DOWN_DURATION = 5.0f;// ãƒ€ãƒƒã‚·ãƒ¥ã‚¯ãƒ¼ãƒ«ãƒ€ã‚¦ãƒ³ã®æŒç¶šæ™‚é–“ï¼ˆç§’ï¼‰
+	static constexpr auto DASH_RECOVER_INTERVAL = 5.0f;  // ãƒ€ãƒƒã‚·ãƒ¥å›å¾©ã®ã‚¤ãƒ³ã‚¿ãƒ¼ãƒãƒ«ï¼ˆç§’ï¼‰
+	static constexpr auto DASH_SPEED = 5.0f;			 // ãƒ€ãƒƒã‚·ãƒ¥ä¸­ã®ç§»å‹•é€Ÿåº¦
+	static constexpr auto DASH_DURATION = 0.3f;			 // ãƒ€ãƒƒã‚·ãƒ¥çŠ¶æ…‹ã®æŒç¶šæ™‚é–“
+	static constexpr auto DASH_COOLDOWN_SPEED = 0.8f;	 // ã‚¯ãƒ¼ãƒ«ãƒ€ã‚¦ãƒ³ä¸­ã®ç§»å‹•é‡
 }
 
 class PlayerTanuki : public PlayerBase
@@ -33,34 +30,34 @@ public:
 	bool Process() override;
 	bool Render() override;
 
-	// ’Êí‚Ì©“®ƒAƒjƒ—LŒø‰»–³Œø‰»
+	// é€šå¸¸ã®è‡ªå‹•ã‚¢ãƒ‹ãƒ¡æœ‰åŠ¹åŒ–ç„¡åŠ¹åŒ–
 	void SetStatusAnimationEnabled(bool enabled) { _statusAnimationEnabled = enabled; }
 	bool IsStatusAnimationEnabled() const { return _statusAnimationEnabled; }
 
 	void SetCamera(Camera* cam)  override { _cam = cam; if(_cam) { _camOffset = vec3::VSub(_cam->GetPos(), _vPos); _camTargetOffset = vec3::VSub(_cam->GetTarget(), _vPos); } }
-	bool SoundWalk();// •às‰¹‚ÌÄ¶
+	bool SoundWalk();// æ­©è¡ŒéŸ³ã®å†ç”Ÿ
 
-	virtual bool IsDash() const override { return _dash; } // ƒ_ƒbƒVƒ…’†‚©‚Ç‚¤‚©‚ğ•Ô‚·i’K‚Íí‚Éƒ_ƒbƒVƒ…ó‘Ôj
+	virtual bool IsDash() const override { return _dash; } // ãƒ€ãƒƒã‚·ãƒ¥ä¸­ã‹ã©ã†ã‹ã‚’è¿”ã™ï¼ˆç‹¸ã¯å¸¸ã«ãƒ€ãƒƒã‚·ãƒ¥çŠ¶æ…‹ï¼‰
 	float GetDashCoolDownTime() const { return _dashCoolDownTime; }
 
-	auto GetDashCount() const { return _dashCount; } // ƒ_ƒbƒVƒ…‰ñ”‚ğæ“¾‚·‚éƒQƒbƒ^[
+	auto GetDashCount() const { return _dashCount; } // ãƒ€ãƒƒã‚·ãƒ¥å›æ•°ã‚’å–å¾—ã™ã‚‹ã‚²ãƒƒã‚¿ãƒ¼
 
-	//// “ü—Í‚ª—LŒø‚©‚Ç‚¤‚©‚ÌƒQƒbƒ^[‚ÆƒZƒbƒ^[
+	//// å…¥åŠ›ãŒæœ‰åŠ¹ã‹ã©ã†ã‹ã®ã‚²ãƒƒã‚¿ãƒ¼ã¨ã‚»ãƒƒã‚¿ãƒ¼
 	//bool GetInputEnabled() const { return _inputEnabled; }
 	//void SetInputEnabled(bool enabled) { _inputEnabled = enabled; }
 
-	// ƒNƒŠƒA‰‰o—p‚Ìƒ‚ƒfƒ‹‚ÖØ‚è‘Ö‚¦
-	bool SetGameClearHandle(const std::string& animName, bool loop); //ˆø”‚ÅƒAƒjƒ[ƒVƒ‡ƒ“–¼‚Æƒ‹[ƒv‚·‚é‚©‚Ç‚¤‚©‚ğw’è
+	// ã‚¯ãƒªã‚¢æ¼”å‡ºç”¨ã®ãƒ¢ãƒ‡ãƒ«ã¸åˆ‡ã‚Šæ›¿ãˆ
+	bool SetGameClearHandle(const std::string& animName, bool loop); //å¼•æ•°ã§ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³åã¨ãƒ«ãƒ¼ãƒ—ã™ã‚‹ã‹ã©ã†ã‹ã‚’æŒ‡å®š
 	int  PlayGameClearAnimation(std::string name, bool loop);
-	// ƒQ[ƒ€ƒI[ƒo[‰‰o—p‚Ìƒ‚ƒfƒ‹‚ÖØ‚è‘Ö‚¦
-	bool SetGameOverHandle(const std::string& animName, bool loop); //ˆø”‚ÅƒAƒjƒ[ƒVƒ‡ƒ“–¼‚Æƒ‹[ƒv‚·‚é‚©‚Ç‚¤‚©‚ğw’è
+	// ã‚²ãƒ¼ãƒ ã‚ªãƒ¼ãƒãƒ¼æ¼”å‡ºç”¨ã®ãƒ¢ãƒ‡ãƒ«ã¸åˆ‡ã‚Šæ›¿ãˆ
+	bool SetGameOverHandle(const std::string& animName, bool loop); //å¼•æ•°ã§ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³åã¨ãƒ«ãƒ¼ãƒ—ã™ã‚‹ã‹ã©ã†ã‹ã‚’æŒ‡å®š
 	int  PlayGameOverAnimation(std::string name, bool loop);
 
-	void ResetDash();// ƒ_ƒbƒVƒ…ó‘Ô‚ğƒŠƒZƒbƒg‚·‚éŠÖ”
+	void ResetDash();// ãƒ€ãƒƒã‚·ãƒ¥çŠ¶æ…‹ã‚’ãƒªã‚»ãƒƒãƒˆã™ã‚‹é–¢æ•°
 
-	void BlockDashFor(float seconds);// ˆê’èŠÔƒ_ƒbƒVƒ…‚ğ‹Ö~
+	void BlockDashFor(float seconds);// ä¸€å®šæ™‚é–“ãƒ€ãƒƒã‚·ãƒ¥ã‚’ç¦æ­¢
 
-	// ƒfƒtƒHƒ‹ƒg‚Ìƒ‚ƒfƒ‹‚É–ß‚·ŠÖ”
+	// ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã®ãƒ¢ãƒ‡ãƒ«ã«æˆ»ã™é–¢æ•°
 	bool RestoreDefaultModel(const std::string& animName, bool loop);
 
 	void PlayNoMakimonoSound();
@@ -72,40 +69,40 @@ public:
 protected:
 	Camera* _cam;
 
-	// ƒJƒƒ‰’Ç]—pƒIƒtƒZƒbƒg
+	// ã‚«ãƒ¡ãƒ©è¿½å¾“ç”¨ã‚ªãƒ•ã‚»ãƒƒãƒˆ
 	vec::Vec3 _camOffset;
 	vec::Vec3 _camTargetOffset;
 
-	bool _dash; // ƒ_ƒbƒVƒ…ó‘Ô‚©‚Ç‚¤‚©
-	float _dashTimer; // ƒ_ƒbƒVƒ…ó‘Ô‚ÌŒo‰ßŠÔ
+	bool _dash; // ãƒ€ãƒƒã‚·ãƒ¥çŠ¶æ…‹ã‹ã©ã†ã‹
+	float _dashTimer; // ãƒ€ãƒƒã‚·ãƒ¥çŠ¶æ…‹ã®çµŒéæ™‚é–“
 	
 
-	float _normalSpeed; // Œ³‚ÌˆÚ“®‘¬“x‚ğ•Û
-	int _dashCount; // ƒ_ƒbƒVƒ…‰ñ”
+	float _normalSpeed; // å…ƒã®ç§»å‹•é€Ÿåº¦ã‚’ä¿æŒ
+	int _dashCount; // ãƒ€ãƒƒã‚·ãƒ¥å›æ•°
 
-	float _dashCoolDownTime; // ƒ_ƒbƒVƒ…ƒN[ƒ‹ƒ_ƒEƒ“‚Ì‘±ŠÔ
+	float _dashCoolDownTime; // ãƒ€ãƒƒã‚·ãƒ¥ã‚¯ãƒ¼ãƒ«ãƒ€ã‚¦ãƒ³ã®æŒç¶šæ™‚é–“
 
-	float _dashRecoverTime; // ƒ_ƒbƒVƒ…‰ñ•œ‚Ìƒ^ƒCƒ}[
-	bool _dashRecoverActive; // ƒ_ƒbƒVƒ…‰ñ•œ‚ªƒAƒNƒeƒBƒu‚©‚Ç‚¤‚©
+	float _dashRecoverTime; // ãƒ€ãƒƒã‚·ãƒ¥å›å¾©ã®ã‚¿ã‚¤ãƒãƒ¼
+	bool _dashRecoverActive; // ãƒ€ãƒƒã‚·ãƒ¥å›å¾©ãŒã‚¢ã‚¯ãƒ†ã‚£ãƒ–ã‹ã©ã†ã‹
 
-	//bool _inputEnabled; // “ü—Í‚ª—LŒø‚©‚Ç‚¤‚©
+	//bool _inputEnabled; // å…¥åŠ›ãŒæœ‰åŠ¹ã‹ã©ã†ã‹
 
-	bool _transformPlayerButtonDown; // •Ïgƒ{ƒ^ƒ“‚ª‰Ÿ‚³‚ê‚Ä‚¢‚é‚©‚Ç‚¤‚©
-	bool _transformPlayerMove; // •Ïg’†‚ÉˆÚ“®‚µ‚Ä‚¢‚é‚©‚Ç‚¤‚©
-	bool _transformPlayerCandidate; // •Ïg‰Â”\‚Èó‘Ô‚©‚Ç‚¤‚©
-	bool _transformPlayerMonoButtonDown; // •Ïgƒ‚[ƒh‚Ìƒ{ƒ^ƒ“‚ª‰Ÿ‚³‚ê‚Ä‚¢‚é‚©‚Ç‚¤‚©
-	bool _transformPlayerMonoMove; // •Ïgƒ‚[ƒh’†‚ÉˆÚ“®‚µ‚Ä‚¢‚é‚©‚Ç‚¤‚©
-	bool _transformPlayerMonoCandidate; // •Ïgƒ‚[ƒh‰Â”\‚Èó‘Ô‚©‚Ç‚¤‚©
+	bool _transformPlayerButtonDown; // å¤‰èº«ãƒœã‚¿ãƒ³ãŒæŠ¼ã•ã‚Œã¦ã„ã‚‹ã‹ã©ã†ã‹
+	bool _transformPlayerMove; // å¤‰èº«ä¸­ã«ç§»å‹•ã—ã¦ã„ã‚‹ã‹ã©ã†ã‹
+	bool _transformPlayerCandidate; // å¤‰èº«å¯èƒ½ãªçŠ¶æ…‹ã‹ã©ã†ã‹
+	bool _transformPlayerMonoButtonDown; // å¤‰èº«ãƒ¢ãƒ¼ãƒ‰ã®ãƒœã‚¿ãƒ³ãŒæŠ¼ã•ã‚Œã¦ã„ã‚‹ã‹ã©ã†ã‹
+	bool _transformPlayerMonoMove; // å¤‰èº«ãƒ¢ãƒ¼ãƒ‰ä¸­ã«ç§»å‹•ã—ã¦ã„ã‚‹ã‹ã©ã†ã‹
+	bool _transformPlayerMonoCandidate; // å¤‰èº«ãƒ¢ãƒ¼ãƒ‰å¯èƒ½ãªçŠ¶æ…‹ã‹ã©ã†ã‹
 
 	float _target_Rotation_Y;
 
 	float _dashBlockTimer;
 
 private:
-	int _gameClearModelHandle; // ƒNƒŠƒAŒã‚Ìƒ‚ƒfƒ‹ƒnƒ“ƒhƒ‹
-	int _gameOverModelHandle; // ƒQ[ƒ€ƒI[ƒo[‚Ìƒ‚ƒfƒ‹ƒnƒ“ƒhƒ‹
+	int _gameClearModelHandle; // ã‚¯ãƒªã‚¢å¾Œã®ãƒ¢ãƒ‡ãƒ«ãƒãƒ³ãƒ‰ãƒ«
+	int _gameOverModelHandle; // ã‚²ãƒ¼ãƒ ã‚ªãƒ¼ãƒãƒ¼æ™‚ã®ãƒ¢ãƒ‡ãƒ«ãƒãƒ³ãƒ‰ãƒ«
 
-	// ’Êí‚Ìó‘ÔƒAƒjƒXV
+	// é€šå¸¸ã®çŠ¶æ…‹ã‚¢ãƒ‹ãƒ¡æ›´æ–°
 	bool _statusAnimationEnabled = true;
 };
 

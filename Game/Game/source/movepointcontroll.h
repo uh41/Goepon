@@ -1,3 +1,10 @@
+ï»¿/*********************************************************************/
+// * \file   movepointcontroll.h
+// * \brief  ç§»å‹•ãƒã‚¤ãƒ³ãƒˆåˆ¶å¾¡ã‚¯ãƒ©ã‚¹
+// *
+// * \author éˆ´æœ¨è£•ç¨€
+/*********************************************************************/
+
 #pragma once
 #include "appframe.h"
 
@@ -7,35 +14,35 @@ public:
 	MovePointControll();
 	~MovePointControll() = default;
 
-	// ƒ|ƒCƒ“ƒg‚ğİ’è(Å’á‚Å‚à2“_‚Í•K—v)
+	// ãƒã‚¤ãƒ³ãƒˆã‚’è¨­å®š(æœ€ä½ã§ã‚‚2ç‚¹ã¯å¿…è¦)
 	void SetMovePoint(const at::vet<vec::Vec3>& point);
 
-	// Ÿ‚Ì–Ú•W‚ğæ“¾
+	// æ¬¡ã®ç›®æ¨™ã‚’å–å¾—
 	vec::Vec3 GetTargetPoint() const;
 
-	// –Ú•W‚É“’B‚µ‚½‚©‚Ç‚¤‚©
+	// ç›®æ¨™ã«åˆ°é”ã—ãŸã‹ã©ã†ã‹
 	bool IsReachTarget(const vec::Vec3& pos, float threshold = 10.0f) const;
 
-	// Ÿ‚Ì–Ú•Wƒ|ƒCƒ“ƒg‚Öi‚Ş
+	// æ¬¡ã®ç›®æ¨™ãƒã‚¤ãƒ³ãƒˆã¸é€²ã‚€
 	void MoveToNextPoint();
 
-	// Œ»İ‚Ì–Ú•Wƒ|ƒCƒ“ƒg‚ÌƒCƒ“ƒfƒbƒNƒX‚ğæ“¾
+	// ç¾åœ¨ã®ç›®æ¨™ãƒã‚¤ãƒ³ãƒˆã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã‚’å–å¾—
 	int GetMovePointIndex() const { return _index; }
 
-	// ƒCƒ“ƒfƒbƒNƒX‚ğİ’è
+	// ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã‚’è¨­å®š
 	void SetMovePointIndex(int index);
 
 	int FindNearPointIndex(const vec::Vec3& pos) const;
 
-	// ƒ|ƒCƒ“ƒg‘”
+	// ãƒã‚¤ãƒ³ãƒˆç·æ•°
 	int GetMovePointCount() const { return StCas<int>(_movePoints.size()); }
 
-	// —LŒø‚©‚Ç‚¤‚©(Ù’è‚Å‚à2“_ˆÈã•K—v)
+	// æœ‰åŠ¹ã‹ã©ã†ã‹(è£å®šã§ã‚‚2ç‚¹ä»¥ä¸Šå¿…è¦)
 	bool IsValid() const { return _movePoints.size() >= 2; }
 
 private:
-	at::vet<vec::Vec3> _movePoints;	// ˆÚ“®ƒ|ƒCƒ“ƒg‚ÌƒŠƒXƒg
-	int _index;                     // Œ»İ‚Ì–Ú•Wƒ|ƒCƒ“ƒg‚ÌƒCƒ“ƒfƒbƒNƒX
+	at::vet<vec::Vec3> _movePoints;	// ç§»å‹•ãƒã‚¤ãƒ³ãƒˆã®ãƒªã‚¹ãƒˆ
+	int _index;                     // ç¾åœ¨ã®ç›®æ¨™ãƒã‚¤ãƒ³ãƒˆã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹
 
 };
 

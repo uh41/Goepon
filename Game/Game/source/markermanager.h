@@ -1,8 +1,8 @@
-/*********************************************************************/
+ï»¿/*********************************************************************/
 // * \file   markermanager.h
-// * \brief  ƒ}[ƒJ[iƒXƒ|[ƒ“ˆÊ’u‚È‚ÇjŠÇ—ƒNƒ‰ƒX
+// * \brief  ãƒãƒ¼ã‚«ãƒ¼ï¼ˆã‚¹ãƒãƒ¼ãƒ³ä½ç½®ãªã©ï¼‰ç®¡ç†ã‚¯ãƒ©ã‚¹
 // *
-// * \author —é–Ø—T‹H
+// * \author éˆ´æœ¨è£•ç¨€
 /*********************************************************************/
 
 #pragma once
@@ -13,37 +13,37 @@ class MarkerManager
 public:
 	enum class MarkerType
 	{
-		PLAYER_SPAWN,	// ƒvƒŒƒCƒ„[ƒXƒ|[ƒ“ˆÊ’u
-		ENEMY_STATIC,	// “G‚ÌÃ~ˆÊ’u
-		ENEMY_MOVE,		// “G‚ÌˆÚ“®ˆÊ’u
-		ENEMY_DOG,		// “G‚ÌŒ¢ˆÊ’u
-		UNKNOWN,		// •s–¾‚Èƒ}[ƒJ[ƒ^ƒCƒv
+		PLAYER_SPAWN,	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚¹ãƒãƒ¼ãƒ³ä½ç½®
+		ENEMY_STATIC,	// æ•µã®é™æ­¢ä½ç½®
+		ENEMY_MOVE,		// æ•µã®ç§»å‹•ä½ç½®
+		ENEMY_DOG,		// æ•µã®çŠ¬ä½ç½®
+		UNKNOWN,		// ä¸æ˜ãªãƒãƒ¼ã‚«ãƒ¼ã‚¿ã‚¤ãƒ—
 	};
 
 	struct MarkerData
 	{
-		MarkerType type;	// ƒ}[ƒJ[‚Ìí—Ş
-		std::string objectName;// ƒIƒuƒWƒFƒNƒg–¼
-		std::string customId; // ƒJƒXƒ^ƒ€ID
-		nlohmann::json jsonData; // JSONƒf[ƒ^
-		vec::Vec3 pos;	// ƒ}[ƒJ[‚ÌˆÊ’u
-		float rotation; // ƒ}[ƒJ[‚Ì‰ñ“]
-		MarkerData() : type(MarkerType::UNKNOWN), rotation(0.0f) {} // ƒfƒtƒHƒ‹ƒgƒRƒ“ƒXƒgƒ‰ƒNƒ^
+		MarkerType type;	// ãƒãƒ¼ã‚«ãƒ¼ã®ç¨®é¡
+		std::string objectName;// ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆå
+		std::string customId; // ã‚«ã‚¹ã‚¿ãƒ ID
+		nlohmann::json jsonData; // JSONãƒ‡ãƒ¼ã‚¿
+		vec::Vec3 pos;	// ãƒãƒ¼ã‚«ãƒ¼ã®ä½ç½®
+		float rotation; // ãƒãƒ¼ã‚«ãƒ¼ã®å›è»¢
+		MarkerData() : type(MarkerType::UNKNOWN), rotation(0.0f) {} // ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	};
 
-	static bool Initialize(); // ‰Šú‰»
-	static MarkerType GetMarkerType(const std::string& objectName); // ƒIƒuƒWƒFƒNƒg–¼‚©‚çƒ}[ƒJ[ƒ^ƒCƒv‚ğæ“¾‚·‚éŠÖ”
-	static MarkerData ParseMarkerFromJson(const nlohmann::json& object); // JSONƒIƒuƒWƒFƒNƒg‚©‚çƒ}[ƒJ[ƒf[ƒ^‚ğ‰ğÍ‚·‚éŠÖ”
+	static bool Initialize(); // åˆæœŸåŒ–
+	static MarkerType GetMarkerType(const std::string& objectName); // ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆåã‹ã‚‰ãƒãƒ¼ã‚«ãƒ¼ã‚¿ã‚¤ãƒ—ã‚’å–å¾—ã™ã‚‹é–¢æ•°
+	static MarkerData ParseMarkerFromJson(const nlohmann::json& object); // JSONã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‹ã‚‰ãƒãƒ¼ã‚«ãƒ¼ãƒ‡ãƒ¼ã‚¿ã‚’è§£æã™ã‚‹é–¢æ•°
 
-	static const MarkerData* GetMarkerData(const std::string& customId); // ƒJƒXƒ^ƒ€ID‚©‚çƒ}[ƒJ[ƒf[ƒ^‚ğæ“¾‚·‚éŠÖ”
-	static void RegisterMarkerData(const MarkerData& data); // ƒ}[ƒJ[ƒf[ƒ^‚ğ“o˜^‚·‚éŠÖ”
-	static void ClearAllMarker(); // ‘S‚Ä‚Ìƒ}[ƒJ[ƒf[ƒ^‚ğƒNƒŠƒA‚·‚éŠÖ”
-	static at::vec<MarkerData> GetMarkerType(MarkerType type); // ƒ}[ƒJ[ƒ^ƒCƒv‚©‚çƒ}[ƒJ[ƒf[ƒ^‚ÌƒŠƒXƒg‚ğæ“¾‚·‚éŠÖ”
-	static vec::Vec3 GetPlayerSpawnPosition(); // ƒvƒŒƒCƒ„[ƒXƒ|[ƒ“ˆÊ’u‚ğæ“¾‚·‚éŠÖ”
-	static float GetPlayerSpawnRotation(); // ƒvƒŒƒCƒ„[ƒXƒ|[ƒ“‚Ì‰ñ“]‚ğæ“¾‚·‚éŠÖ”
+	static const MarkerData* GetMarkerData(const std::string& customId); // ã‚«ã‚¹ã‚¿ãƒ IDã‹ã‚‰ãƒãƒ¼ã‚«ãƒ¼ãƒ‡ãƒ¼ã‚¿ã‚’å–å¾—ã™ã‚‹é–¢æ•°
+	static void RegisterMarkerData(const MarkerData& data); // ãƒãƒ¼ã‚«ãƒ¼ãƒ‡ãƒ¼ã‚¿ã‚’ç™»éŒ²ã™ã‚‹é–¢æ•°
+	static void ClearAllMarker(); // å…¨ã¦ã®ãƒãƒ¼ã‚«ãƒ¼ãƒ‡ãƒ¼ã‚¿ã‚’ã‚¯ãƒªã‚¢ã™ã‚‹é–¢æ•°
+	static at::vec<MarkerData> GetMarkerType(MarkerType type); // ãƒãƒ¼ã‚«ãƒ¼ã‚¿ã‚¤ãƒ—ã‹ã‚‰ãƒãƒ¼ã‚«ãƒ¼ãƒ‡ãƒ¼ã‚¿ã®ãƒªã‚¹ãƒˆã‚’å–å¾—ã™ã‚‹é–¢æ•°
+	static vec::Vec3 GetPlayerSpawnPosition(); // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚¹ãƒãƒ¼ãƒ³ä½ç½®ã‚’å–å¾—ã™ã‚‹é–¢æ•°
+	static float GetPlayerSpawnRotation(); // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚¹ãƒãƒ¼ãƒ³ã®å›è»¢ã‚’å–å¾—ã™ã‚‹é–¢æ•°
 
 private:
-	static at::umtc<std::string, MarkerData> _marker; // ƒJƒXƒ^ƒ€ID‚Æƒ}[ƒJ[‚Ìƒ}ƒbƒv
-	static at::umtc<MarkerType, at::vec<MarkerData>> _markerType; // ƒ}[ƒJ[ƒ^ƒCƒv‚Æƒ}[ƒJ[ƒf[ƒ^‚ÌƒŠƒXƒg‚Ìƒ}ƒbƒv
+	static at::umtc<std::string, MarkerData> _marker; // ã‚«ã‚¹ã‚¿ãƒ IDã¨ãƒãƒ¼ã‚«ãƒ¼ã®ãƒãƒƒãƒ—
+	static at::umtc<MarkerType, at::vec<MarkerData>> _markerType; // ãƒãƒ¼ã‚«ãƒ¼ã‚¿ã‚¤ãƒ—ã¨ãƒãƒ¼ã‚«ãƒ¼ãƒ‡ãƒ¼ã‚¿ã®ãƒªã‚¹ãƒˆã®ãƒãƒƒãƒ—
 };
 

@@ -1,3 +1,10 @@
+ï»¿/*********************************************************************/
+// * \file   savepointeffect.h
+// * \brief  ã‚»ãƒ¼ãƒ–ãƒã‚¤ãƒ³ãƒˆã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚¯ãƒ©ã‚¹
+// *
+// * \author éˆ´æœ¨è£•ç¨€
+/*********************************************************************/
+
 #pragma once
 #include "effectbase.h"
 
@@ -19,9 +26,9 @@ public:
 protected:
 
 	at::vspc<SavePoint> _savePoint;
-	at::umtc<SavePoint*, int> _savePointEffectHandle; // ŠeƒZ[ƒuƒ|ƒCƒ“ƒg‚É‘Î‰‚·‚éƒGƒtƒFƒNƒg‚Ìƒnƒ“ƒhƒ‹
-	at::umtc<SavePoint*, bool> _savePointEffectIsKirakira; // ŠeƒZ[ƒuƒ|ƒCƒ“ƒg‚É‘Î‰‚·‚éÄ¶’†‚ÌƒGƒtƒFƒNƒg‚Ìƒnƒ“ƒhƒ‹
-	int _efSaveHandle; // ƒGƒtƒFƒNƒg‚ÌƒŠƒ\[ƒXƒnƒ“ƒhƒ‹
-	int _efKirakiraHandle; // ƒLƒ‰ƒLƒ‰ƒGƒtƒFƒNƒg‚ÌƒŠƒ\[ƒXƒnƒ“ƒhƒ‹
+	at::umtc<SavePoint*, int> _savePointEffectHandle; // å„ã‚»ãƒ¼ãƒ–ãƒã‚¤ãƒ³ãƒˆã«å¯¾å¿œã™ã‚‹ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®ãƒãƒ³ãƒ‰ãƒ«
+	at::umtc<SavePoint*, bool> _savePointEffectIsKirakira; // å„ã‚»ãƒ¼ãƒ–ãƒã‚¤ãƒ³ãƒˆã«å¯¾å¿œã™ã‚‹å†ç”Ÿä¸­ã®ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®ãƒãƒ³ãƒ‰ãƒ«
+	int _efSaveHandle; // ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®ãƒªã‚½ãƒ¼ã‚¹ãƒãƒ³ãƒ‰ãƒ«
+	int _efKirakiraHandle; // ã‚­ãƒ©ã‚­ãƒ©ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®ãƒªã‚½ãƒ¼ã‚¹ãƒãƒ³ãƒ‰ãƒ«
 };
 

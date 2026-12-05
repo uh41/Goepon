@@ -1,8 +1,8 @@
-/*********************************************************************/
+ï»¿/*********************************************************************/
 // * \file   fade.cpp
-// * \brief  ƒtƒF[ƒhƒNƒ‰ƒX
+// * \brief  ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¯ãƒ©ã‚¹
 // *
-// * \author —é–Ø—T‹H
+// * \author éˆ´æœ¨è£•ç¨€
 /*********************************************************************/
 
 #include "fade.h"
@@ -18,14 +18,14 @@ Fade::Fade()
 bool Fade::Initialize()
 {
 
-	_fadeColor = { 0, 0, 0, 0 }; // ƒtƒF[ƒh—pƒJƒ‰[”z—ñ(RGBA)
+	_fadeColor = { 0, 0, 0, 0 }; // ãƒ•ã‚§ãƒ¼ãƒ‰ç”¨ã‚«ãƒ©ãƒ¼é…åˆ—(RGBA)
 
-	_fadeStColor = { 0, 0, 0, 0 }; // ƒtƒF[ƒhƒCƒ“—pŠJnƒJƒ‰[”z—ñ(RGBA)
+	_fadeStColor = { 0, 0, 0, 0 }; // ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¤ãƒ³ç”¨é–‹å§‹ã‚«ãƒ©ãƒ¼é…åˆ—(RGBA)
 
-	_fadeEdColor = { 0, 0, 0, 0 }; // ƒtƒF[ƒhƒAƒEƒg—pI—¹ƒJƒ‰[”z—ñ(RGBA)
+	_fadeEdColor = { 0, 0, 0, 0 }; // ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¢ã‚¦ãƒˆç”¨çµ‚äº†ã‚«ãƒ©ãƒ¼é…åˆ—(RGBA)
 
-	_iFadeFrames = 0.0f;	// ƒtƒF[ƒh‚ÌƒtƒŒ[ƒ€”
-	_iFadeCnt = 0.0f;		// ƒtƒF[ƒh‚ÌƒJƒEƒ“ƒg
+	_iFadeFrames = 0.0f;	// ãƒ•ã‚§ãƒ¼ãƒ‰ã®ãƒ•ãƒ¬ãƒ¼ãƒ æ•°
+	_iFadeCnt = 0.0f;		// ãƒ•ã‚§ãƒ¼ãƒ‰ã®ã‚«ã‚¦ãƒ³ãƒˆ
 	return true;
 }
 
@@ -45,70 +45,70 @@ void Fade::ColorMask(int R, int G, int B, int alpha)
 	_fadeColor = { R, G, B, alpha };
 }
 
-// Œ»İ‚ÌƒJƒ‰[ƒ}ƒXƒN‚©‚çƒtƒF[ƒhƒCƒ“
+// ç¾åœ¨ã®ã‚«ãƒ©ãƒ¼ãƒã‚¹ã‚¯ã‹ã‚‰ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¤ãƒ³
 void Fade::FadeIn(float frame)
 {
 
-	_fadeStColor = _fadeColor;// ƒtƒF[ƒhƒCƒ“—pŠJnƒJƒ‰[”z—ñ(RGBA)
+	_fadeStColor = _fadeColor;// ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¤ãƒ³ç”¨é–‹å§‹ã‚«ãƒ©ãƒ¼é…åˆ—(RGBA)
 
-	_fadeEdColor = { _fadeColor[0], _fadeColor[1], _fadeColor[2], 0 };// ƒtƒF[ƒhƒAƒEƒg—pI—¹ƒJƒ‰[”z—ñ(RGBA)
+	_fadeEdColor = { _fadeColor[0], _fadeColor[1], _fadeColor[2], 0 };// ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¢ã‚¦ãƒˆç”¨çµ‚äº†ã‚«ãƒ©ãƒ¼é…åˆ—(RGBA)
 
-	_iFadeFrames = frame;	// ƒtƒF[ƒh‚ÌƒtƒŒ[ƒ€”
-	_iFadeCnt = 0.0f;			// ƒtƒF[ƒh‚ÌƒJƒEƒ“ƒg
+	_iFadeFrames = frame;	// ãƒ•ã‚§ãƒ¼ãƒ‰ã®ãƒ•ãƒ¬ãƒ¼ãƒ æ•°
+	_iFadeCnt = 0.0f;			// ãƒ•ã‚§ãƒ¼ãƒ‰ã®ã‚«ã‚¦ãƒ³ãƒˆ
 }
 
-// w’è‚ÌF‚ÉƒtƒF[ƒhƒAƒEƒg
+// æŒ‡å®šã®è‰²ã«ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¢ã‚¦ãƒˆ
 void Fade::FadeOut(int R, int G, int B, float frame)
 {
 
-	_fadeStColor = _fadeColor;// ƒtƒF[ƒhƒCƒ“—pŠJnƒJƒ‰[”z—ñ(RGBA)
+	_fadeStColor = _fadeColor;// ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¤ãƒ³ç”¨é–‹å§‹ã‚«ãƒ©ãƒ¼é…åˆ—(RGBA)
 
-	_fadeEdColor = { R, G, B, 255 };// ƒtƒF[ƒhƒAƒEƒg—pI—¹ƒJƒ‰[”z—ñ(RGBA)
+	_fadeEdColor = { R, G, B, 255 };// ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¢ã‚¦ãƒˆç”¨çµ‚äº†ã‚«ãƒ©ãƒ¼é…åˆ—(RGBA)
 
-	_iFadeFrames = frame;	// ƒtƒF[ƒh‚ÌƒtƒŒ[ƒ€”
-	_iFadeCnt = 0.0f;			// ƒtƒF[ƒh‚ÌƒJƒEƒ“ƒg
+	_iFadeFrames = frame;	// ãƒ•ã‚§ãƒ¼ãƒ‰ã®ãƒ•ãƒ¬ãƒ¼ãƒ æ•°
+	_iFadeCnt = 0.0f;			// ãƒ•ã‚§ãƒ¼ãƒ‰ã®ã‚«ã‚¦ãƒ³ãƒˆ
 }
 
-// ƒtƒF[ƒhƒCƒ“ƒAƒEƒg‚ÍI—¹‚µ‚½‚©H
-//–ß‚è’l: 1 = ƒtƒF[ƒh’†, 0 = ƒtƒF[ƒhI—¹(‚à‚µ‚­‚ÍŠJn‘O)
+// ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¤ãƒ³ã‚¢ã‚¦ãƒˆã¯çµ‚äº†ã—ãŸã‹ï¼Ÿ
+//æˆ»ã‚Šå€¤: 1 = ãƒ•ã‚§ãƒ¼ãƒ‰ä¸­, 0 = ãƒ•ã‚§ãƒ¼ãƒ‰çµ‚äº†(ã‚‚ã—ãã¯é–‹å§‹å‰)
 bool Fade::IsFade()
 {
 	if (_iFadeCnt < _iFadeFrames)
 	{
-		return true; // ƒtƒF[ƒh’†
+		return true; // ãƒ•ã‚§ãƒ¼ãƒ‰ä¸­
 	}
-	return false; // ƒtƒF[ƒhI—¹
+	return false; // ãƒ•ã‚§ãƒ¼ãƒ‰çµ‚äº†
 }
 
-// ƒtƒŒ[ƒ€ˆ—
+// ãƒ•ãƒ¬ãƒ¼ãƒ å‡¦ç†
 bool Fade::Process()
 {
 	if(IsFade() != 0)
 	{
-		_iFadeCnt++; // ƒtƒF[ƒh‚ÌƒJƒEƒ“ƒ^‚ği‚ß‚é
+		_iFadeCnt++; // ãƒ•ã‚§ãƒ¼ãƒ‰ã®ã‚«ã‚¦ãƒ³ã‚¿ã‚’é€²ã‚ã‚‹
 		for(int i = 0; i < 4; i++)
 		{
 			_fadeColor[i] = StCas<int>(
 				mymath::EasingLinear(
-					StCas<float>(_iFadeCnt),// ƒJƒEƒ“ƒg
-					StCas<float>(_fadeStColor[i]),// ŠJnƒJƒ‰[
-					StCas<float>(_fadeEdColor[i]),// I—¹ƒJƒ‰[
-					StCas<float>(_iFadeFrames))); // ƒJƒ‰[‚Ì•âŠÔ
+					StCas<float>(_iFadeCnt),// ã‚«ã‚¦ãƒ³ãƒˆ
+					StCas<float>(_fadeStColor[i]),// é–‹å§‹ã‚«ãƒ©ãƒ¼
+					StCas<float>(_fadeEdColor[i]),// çµ‚äº†ã‚«ãƒ©ãƒ¼
+					StCas<float>(_iFadeFrames))); // ã‚«ãƒ©ãƒ¼ã®è£œé–“
 		}
 	}
 	return true;
 }
 
-// •`‰æˆ—
+// æç”»å‡¦ç†
 bool Fade::Render()
 {
 	ApplicationBase* app = ApplicationBase::GetInstance();
 	int alpha = _fadeColor[3];
 	if(alpha)
 	{
-		SetDrawBlendMode(DX_BLENDMODE_ALPHA, alpha);		// ”¼“§–¾ƒ‚[ƒh‚Éİ’è
-		DrawBox(0, 0, app->DispSizeW(), app->DispSizeH(), GetColor(_fadeColor[0], _fadeColor[1], _fadeColor[2]), TRUE); // ƒJƒ‰[ƒ}ƒXƒN‚Ì•`‰æ
-		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, alpha);	// ƒuƒŒƒ“ƒhƒ‚[ƒh‚ğŒ³‚É–ß‚·
+		SetDrawBlendMode(DX_BLENDMODE_ALPHA, alpha);		// åŠé€æ˜ãƒ¢ãƒ¼ãƒ‰ã«è¨­å®š
+		DrawBox(0, 0, app->DispSizeW(), app->DispSizeH(), GetColor(_fadeColor[0], _fadeColor[1], _fadeColor[2]), TRUE); // ã‚«ãƒ©ãƒ¼ãƒã‚¹ã‚¯ã®æç”»
+		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, alpha);	// ãƒ–ãƒ¬ãƒ³ãƒ‰ãƒ¢ãƒ¼ãƒ‰ã‚’å…ƒã«æˆ»ã™
 	}
 	return true;
 }

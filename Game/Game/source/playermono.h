@@ -1,3 +1,10 @@
+ï»¿/*********************************************************************/
+// * \file   playermono.h
+// * \brief  ãƒ¢ãƒã‚¯ãƒ©ã‚¹
+// *
+// * \author éˆ´æœ¨è£•ç¨€
+/*********************************************************************/
+
 #pragma once
 #include "playerbase.h"
 #include "camera.h"
@@ -22,7 +29,7 @@ protected:
 
 	Camera* _cam;
 
-	// ƒJƒƒ‰’Ç]—pƒIƒtƒZƒbƒg
+	// ã‚«ãƒ¡ãƒ©è¿½å¾“ç”¨ã‚ªãƒ•ã‚»ãƒƒãƒˆ
 	vec::Vec3 _camOffset;
 	vec::Vec3 _camTargetOffset;
 

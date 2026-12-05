@@ -1,8 +1,8 @@
-/*********************************************************************/
+ï»¿/*********************************************************************/
 // * \file   vectorconverter.h
-// * \brief  ƒxƒNƒ^[•ÏŠ·ƒNƒ‰ƒX
+// * \brief  ãƒ™ã‚¯ã‚¿ãƒ¼å¤‰æ›ã‚¯ãƒ©ã‚¹
 // *
-// * \author —é–Ø—T‹H
+// * \author éˆ´æœ¨è£•ç¨€
 /*********************************************************************/
 
 #pragma once
@@ -12,19 +12,19 @@
 class DxlibConverter
 {
 public:
-	// DxLib‚©‚çVector3‚Ö•ÏŠ·
+	// DxLibã‹ã‚‰Vector3ã¸å¤‰æ›
 	static VECTOR VecToDxLib(vec::Vec3 v1)
 	{
 		return VGet(v1.x, v1.y, v1.z);
 	}
 
-	// Vector3‚©‚çDxLib‚Ö•ÏŠ·
+	// Vector3ã‹ã‚‰DxLibã¸å¤‰æ›
 	static vec::Vec3 DxLibToVec(VECTOR v1)
 	{
 		return vec3::VGet(v1.x, v1.y, v1.z);
 	}
 
-	// ƒ‚ƒfƒ‹‚Ì“Á’èƒtƒŒ[ƒ€‚É‘Î‚µ‚Äü•ª‚Æ“–‚½‚è”»’è‚ğs‚¤
+	// ãƒ¢ãƒ‡ãƒ«ã®ç‰¹å®šãƒ•ãƒ¬ãƒ¼ãƒ ã«å¯¾ã—ã¦ç·šåˆ†ã¨å½“ãŸã‚Šåˆ¤å®šã‚’è¡Œã†
 	static MV1_COLL_RESULT_POLY MV1CollCheckLine(int handle, int frame, vec::Vec3 v1, vec::Vec3 v2)
 	{
 		return MV1CollCheck_Line(
@@ -35,7 +35,7 @@ public:
 		);
 	}
 
-	// ƒJƒvƒZƒ‹“¯m‚Ì“–‚½‚è”»’è
+	// ã‚«ãƒ—ã‚»ãƒ«åŒå£«ã®å½“ãŸã‚Šåˆ¤å®š
 	static int HitCheckCapsuleToCapsule(vec::Vec3 t1, vec::Vec3 b1, float r1, vec::Vec3 t2, vec::Vec3 b2, float r2)
 	{
 		return HitCheck_Capsule_Capsule(
@@ -48,7 +48,7 @@ public:
 		);
 	}
 
-	// 3“_‚Å\¬‚³‚ê‚éOŠpŒ`‚Æü•ª‚Ì“–‚½‚è”»’è
+	// 3ç‚¹ã§æ§‹æˆã•ã‚Œã‚‹ä¸‰è§’å½¢ã¨ç·šåˆ†ã®å½“ãŸã‚Šåˆ¤å®š
 	static HITRESULT_LINE HitCheckLineToTriangle(vec::Vec3 linepos1, vec::Vec3 linepos2, vec::Vec3 triV1, vec::Vec3 triV2, vec::Vec3 triV3)
 	{
 		return HitCheck_Line_Triangle(

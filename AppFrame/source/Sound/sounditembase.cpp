@@ -1,15 +1,15 @@
-/*********************************************************************/
+ï»¿/*********************************************************************/
 // * \file   sounditembase.cpp
-// * \brief  ƒTƒEƒ“ƒhƒx[ƒXƒNƒ‰ƒX
+// * \brief  ã‚µã‚¦ãƒ³ãƒ‰ãƒ™ãƒ¼ã‚¹ã‚¯ãƒ©ã‚¹
 // *
-// * \author —é–Ø—T‹H
+// * \author æˆæ¥­ã€éˆ´æœ¨è£•ç¨€
 /*********************************************************************/
 
 
 #include "SoundItemBase.h"
 #include "SoundServer.h"
 
-// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 soundserver::SoundItemBase::SoundItemBase(std::string filename, int flag)
 {
 	_sFileName = filename;
@@ -17,11 +17,11 @@ soundserver::SoundItemBase::SoundItemBase(std::string filename, int flag)
 	_iSoundHandle = -1;
 	_iVolume = 160;
 	_iPan = 0;
-	_iFrequency = 0;		// ƒtƒ@ƒCƒ‹‚É‚æ‚Á‚Ä•W€‚ªˆá‚¤‚Ì‚Å
+	_iFrequency = 0;		// ãƒ•ã‚¡ã‚¤ãƒ«ã«ã‚ˆã£ã¦æ¨™æº–ãŒé•ã†ã®ã§
 	_soundServer = nullptr;
 }
 
-// ƒfƒXƒgƒ‰ƒNƒ^
+// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 soundserver::SoundItemBase::~SoundItemBase()
 {
 	Unload();
@@ -101,7 +101,7 @@ void soundserver::SoundItemBase::ResetFrequency()
 
 void soundserver::SoundItemBase::PlayMem(int flag)
 {
-	// Ä¶‘O‚É‰¹—Ê“™‚ğİ’è
+	// å†ç”Ÿå‰ã«éŸ³é‡ç­‰ã‚’è¨­å®š
 	SetVolume(_iVolume);
 	SetPan(_iPan);
 	SetFrequency(_iFrequency);

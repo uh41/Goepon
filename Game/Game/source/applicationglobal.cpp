@@ -2,7 +2,7 @@
 // * \file   applicationblocal.cpp
 // * \brief  アプリケーショングローバルクラス
 // *
-// * \author 鈴木裕稀
+// * \author 授業、鈴木裕稀、石森虹大
 /*********************************************************************/
 
 #include "applicationglobal.h"

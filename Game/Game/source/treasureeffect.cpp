@@ -1,3 +1,10 @@
+ï»¿/*********************************************************************/
+// * \file   treasureeffect.cpp
+// * \brief  ãŠå®ã®ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚¯ãƒ©ã‚¹
+// *
+// * \author éˆ´æœ¨è£•ç¨€
+/*********************************************************************/
+
 #include "treasureeffect.h"
 #include "Treasure.h"
 
@@ -44,23 +51,23 @@ bool TreasureEffect::Process()
 	auto em = EffekseerManager::GetInstance();
 	if(!em) { return true; }
 
-	// Še•ó” ‚²‚Æ‚Éˆ—
+	// å„å®ç®±ã”ã¨ã«å‡¦ç†
 	for(const auto& t : _treasureBase)
 	{
 		TreasureBase* treasure = t.get();
 		if(!treasure) { continue; }
 
-		// ‘¶İ‚µ‚È‚¯‚ê‚Î-1‚Å‰Šú‰»
+		// å­˜åœ¨ã—ãªã‘ã‚Œã°-1ã§åˆæœŸåŒ–
 		auto it = _playHandles.find(treasure);
 		if(it == _playHandles.end())
 		{
-			// V‹K’Ç‰ÁŒã‚ÌƒCƒeƒŒ[ƒ^æ“¾
-			// emplace = ƒRƒ“ƒeƒi“à‚É—v‘f‚ğ’¼Ú\’z‚·‚é
+			// æ–°è¦è¿½åŠ å¾Œã®ã‚¤ãƒ†ãƒ¬ãƒ¼ã‚¿å–å¾—
+			// emplace = ã‚³ãƒ³ãƒ†ãƒŠå†…ã«è¦ç´ ã‚’ç›´æ¥æ§‹ç¯‰ã™ã‚‹
 			it = _playHandles.emplace(treasure, -1).first; 
 		}
-		int& playHandle = it->second; // Ä¶ƒnƒ“ƒhƒ‹QÆ
+		int& playHandle = it->second; // å†ç”Ÿãƒãƒ³ãƒ‰ãƒ«å‚ç…§
 
-		// •ó” ‚ª‹ó‚¢‚Ä‚¢‚é‚È‚ç~‚ß‚é
+		// å®ç®±ãŒç©ºã„ã¦ã„ã‚‹ãªã‚‰æ­¢ã‚ã‚‹
 		if(treasure->IsOpen())
 		{
 			if(playHandle != -1)
@@ -71,34 +78,34 @@ bool TreasureEffect::Process()
 			continue;
 		}
 
-		// •ó” ‚ª•\¦‚³‚ê‚Ä‚¢‚é‚È‚çƒGƒtƒFƒNƒgÄ¶
+		// å®ç®±ãŒè¡¨ç¤ºã•ã‚Œã¦ã„ã‚‹ãªã‚‰ã‚¨ãƒ•ã‚§ã‚¯ãƒˆå†ç”Ÿ
 		if(treasure->IsVisible())
 		{
 			if(_handle != -1 && playHandle == -1)
 			{
-				playHandle = em->PlayEffect3DPos(_handle, treasure->GetPos());	// ˆÊ’uw’è‚ÅÄ¶
+				playHandle = em->PlayEffect3DPos(_handle, treasure->GetPos());	// ä½ç½®æŒ‡å®šã§å†ç”Ÿ
 			}
 			else if(playHandle != -1)
 			{
-				em->SetPosEffect(playHandle, treasure->GetPos()); // ˆÊ’uXV
+				em->SetPosEffect(playHandle, treasure->GetPos()); // ä½ç½®æ›´æ–°
 			}
 		}
 		else
 		{
 			if(playHandle != -1)
 			{
-				em->StopEffect(playHandle);	 // ”ñ•\¦‚È‚ç~‚ß‚é
+				em->StopEffect(playHandle);	 // éè¡¨ç¤ºãªã‚‰æ­¢ã‚ã‚‹
 				playHandle = -1;
 			}
 		}
 	}
 
-	// _treasure ‚É‘¶İ‚µ‚È‚¢•ó” ‚Ìƒnƒ“ƒhƒ‹‚ğíœ
+	// _treasure ã«å­˜åœ¨ã—ãªã„å®ç®±ã®ãƒãƒ³ãƒ‰ãƒ«ã‚’å‰Šé™¤
 	for(auto it = _playHandles.begin(); it != _playHandles.end();)
 	{
 		TreasureBase* key = it->first;
 
-		bool isInTreasureList = false; // _treasure ‚É‘¶İ‚·‚é‚©
+		bool isInTreasureList = false; // _treasure ã«å­˜åœ¨ã™ã‚‹ã‹
 		for(const auto& t : _treasureBase)
 		{
 			if(t.get() == key)
@@ -107,7 +114,7 @@ bool TreasureEffect::Process()
 				break;
 			}
 		}
-		// ‘¶İ‚µ‚È‚¢‚È‚çíœ
+		// å­˜åœ¨ã—ãªã„ãªã‚‰å‰Šé™¤
 		if(!isInTreasureList)
 		{
 			const int playHandle = it->second;
@@ -115,7 +122,7 @@ bool TreasureEffect::Process()
 			{
 				em->StopEffect(playHandle);
 			}
-			it = _playHandles.erase(it); // ‘¶İ‚µ‚È‚¢‚È‚çíœ
+			it = _playHandles.erase(it); // å­˜åœ¨ã—ãªã„ãªã‚‰å‰Šé™¤
 		}
 		else
 		{
@@ -141,7 +148,7 @@ void TreasureEffect::StopEffect(TreasureBase* treasure)
 		em->StopEffect(playHandle);
 		playHandle = -1;
 	}
-	// ƒ}ƒbƒv‚©‚çÁ‚·iˆÀ‘Sôj
+	// ãƒãƒƒãƒ—ã‹ã‚‰æ¶ˆã™ï¼ˆå®‰å…¨ç­–ï¼‰
 	_playHandles.erase(it);
 }
 

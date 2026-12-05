@@ -1,8 +1,8 @@
-/*********************************************************************/
+ï»¿/*********************************************************************/
 // * \file   soundserver.h
-// * \brief  ƒTƒEƒ“ƒhƒT[ƒo[ƒNƒ‰ƒX
+// * \brief  ã‚µã‚¦ãƒ³ãƒ‰ã‚µãƒ¼ãƒãƒ¼ã‚¯ãƒ©ã‚¹
 // *
-// * \author —é–Ø—T‹H
+// * \author æˆæ¥­
 /*********************************************************************/
 
 #pragma once
@@ -10,13 +10,13 @@
 #include "../aliastemplate.h"
 #include "sounditembase.h"
 
-// ‘O•ûéŒ¾
+// å‰æ–¹å®£è¨€
 namespace soundserver 
 {
 	class SoundItemOneShot;
 }
 
-// ƒTƒEƒ“ƒhƒT[ƒo[ƒNƒ‰ƒX
+// ã‚µã‚¦ãƒ³ãƒ‰ã‚µãƒ¼ãƒãƒ¼ã‚¯ãƒ©ã‚¹
 namespace soundserver
 {
 	class SoundServer
@@ -25,26 +25,26 @@ namespace soundserver
 		SoundServer();
 		virtual ~SoundServer();
 
-		void Clear();													// ƒNƒŠƒA
-		void Add(SoundItemOneShot* oneshot);							// OneShotê—p‚Ì’Ç‰Á
-		void Add(std::string name, at::spc<SoundItemBase> sound);		// –¼‘O•t‚«‚Å’Ç‰Á
-		bool Del(std::string name);										// –¼‘O•t‚«‚Åíœ
-		bool Del(SoundItemBase* sound);									// ƒTƒEƒ“ƒh‚ğíœ
-		SoundItemBase* Get(std::string name);							// –¼‘O•t‚«‚Åæ“¾
+		void Clear();													// ã‚¯ãƒªã‚¢
+		void Add(SoundItemOneShot* oneshot);							// OneShotå°‚ç”¨ã®è¿½åŠ 
+		void Add(std::string name, at::spc<SoundItemBase> sound);		// åå‰ä»˜ãã§è¿½åŠ 
+		bool Del(std::string name);										// åå‰ä»˜ãã§å‰Šé™¤
+		bool Del(SoundItemBase* sound);									// ã‚µã‚¦ãƒ³ãƒ‰ã‚’å‰Šé™¤
+		SoundItemBase* Get(std::string name);							// åå‰ä»˜ãã§å–å¾—
 
-		at::msc<at::spc<SoundItemBase>> GetVector() { return _v; }		// ƒTƒEƒ“ƒh‚ğæ“¾
+		at::msc<at::spc<SoundItemBase>> GetVector() { return _v; }		// ã‚µã‚¦ãƒ³ãƒ‰ã‚’å–å¾—
 
-		void StopType(SoundItemBase::TYPE type);						// w’è‚Ìƒ^ƒCƒv‚ÌƒTƒEƒ“ƒh‚ğ’â~‚·‚é
+		void StopType(SoundItemBase::TYPE type);						// æŒ‡å®šã®ã‚¿ã‚¤ãƒ—ã®ã‚µã‚¦ãƒ³ãƒ‰ã‚’åœæ­¢ã™ã‚‹
 
-		void Update();													// ƒTƒEƒ“ƒh‚ÌXV
+		void Update();													// ã‚µã‚¦ãƒ³ãƒ‰ã®æ›´æ–°
 
 	protected:
-		bool _bIsUpdate;						// XV’†ƒtƒ‰ƒO
-		at::msc<at::spc<SoundItemBase>> _v;		// ƒTƒEƒ“ƒhƒAƒCƒeƒ€ƒRƒ“ƒeƒi
-		at::msc<at::spc<SoundItemBase>> _vAdd;	// ’Ç‰Á—pƒRƒ“ƒeƒi
-		at::msc<at::spc<SoundItemBase>> _vDel;	// íœ—pƒRƒ“ƒeƒi
+		bool _bIsUpdate;						// æ›´æ–°ä¸­ãƒ•ãƒ©ã‚°
+		at::msc<at::spc<SoundItemBase>> _v;		// ã‚µã‚¦ãƒ³ãƒ‰ã‚¢ã‚¤ãƒ†ãƒ ã‚³ãƒ³ãƒ†ãƒŠ
+		at::msc<at::spc<SoundItemBase>> _vAdd;	// è¿½åŠ ç”¨ã‚³ãƒ³ãƒ†ãƒŠ
+		at::msc<at::spc<SoundItemBase>> _vDel;	// å‰Šé™¤ç”¨ã‚³ãƒ³ãƒ†ãƒŠ
 
-		int _iCntOneShot;						// OneShot—pƒJƒEƒ“ƒg
+		int _iCntOneShot;						// OneShotç”¨ã‚«ã‚¦ãƒ³ãƒˆ
 	};
 }
 

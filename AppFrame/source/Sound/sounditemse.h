@@ -1,8 +1,8 @@
-/*********************************************************************/
+﻿/*********************************************************************/
 // * \file   sounditemse.h
-// * \brief  SE�Đ��N���X
+// * \brief  SE再生クラス
 // *
-// * \author ��ؗT�H
+// * \author 授業、鈴木裕稀
 /*********************************************************************/
 
 #pragma once
@@ -21,11 +21,11 @@ namespace soundserver
 
 		virtual void Play()override
 		{
-			// �����[�h�Ȃ烍�[�h���Ă���Đ�����i�������[�h�j
+			// 未ロードならロードしてから再生する（同期ロード）
 			if(_iSoundHandle == -1)
 			{
 				_iSoundHandle = LoadMem(_sFileName);
-				// ���[�h���s�Ȃ牽�����Ȃ�
+				// ロード失敗なら何もしない
 				if(_iSoundHandle == -1)
 				{
 					return;
@@ -34,7 +34,7 @@ namespace soundserver
 
 			this->Stop();
 			int playType;
-			// ���[�v�t���O�������Ă��邩�ōĐ��^�C�v��؂�ւ���
+			// ループフラグが立っているかで再生タイプを切り替える
 			if(_iFlag & FLG_LOOP)
 			{
 				playType = DX_PLAYTYPE_LOOP;

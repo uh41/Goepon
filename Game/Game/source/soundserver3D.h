@@ -1,8 +1,8 @@
-/*********************************************************************/
+ï»¿/*********************************************************************/
 // * \file   soundserver3D.h
-// * \brief  3D‰¹Œ¹ŠÇ—ƒNƒ‰ƒX
+// * \brief  3DéŸ³æºç®¡ç†ã‚¯ãƒ©ã‚¹
 // *
-// * \author —é–Ø—T‹H
+// * \author éˆ´æœ¨è£•ç¨€
 /*********************************************************************/
 
 #pragma once
@@ -19,7 +19,7 @@ class CharaBase;
 
 namespace sound
 {
-	static constexpr float DEFAULT_RADIUS = 768.0f;	// ƒfƒtƒHƒ‹ƒg‚Ì3D‰¹Œ¹‚Ì”¼Œa
+	static constexpr float DEFAULT_RADIUS = 768.0f;	// ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã®3DéŸ³æºã®åŠå¾„
 }
 
 class SoundServer3D
@@ -36,25 +36,25 @@ public:
 	SoundServer3D(at::spc<soundserver::SoundServer> soundServer);
 	~SoundServer3D() = default;
 
-	// 3D‰¹Œ¹‚Ì”¼Œaİ’è
+	// 3DéŸ³æºã®åŠå¾„è¨­å®š
 	void SetRadius(float rad);
 
-	// 3D‰¹Œ¹‚ÌˆÊ’uXV
+	// 3DéŸ³æºã®ä½ç½®æ›´æ–°
 	void PlayLoopSound3D(void* key, const std::string& soundId, const vec::Vec3& pos);
 
-	// 3D‰¹Œ¹‚ğ’â~
+	// 3DéŸ³æºã‚’åœæ­¢
 	void StopSound3D(void* key);
 
-	// 3D‰¹Œ¹‚ğ‘S‚Ä’â~
+	// 3DéŸ³æºã‚’å…¨ã¦åœæ­¢
 	void StopAll();
 
 private:
 	
-	void Apply3D(VoiceInstance& instance, const vec::Vec3& pos) const;// 3D‰¹Œ¹‚Ì“K—p
+	void Apply3D(VoiceInstance& instance, const vec::Vec3& pos) const;// 3DéŸ³æºã®é©ç”¨
 
 	at::spc<soundserver::SoundServer> _soundServer;
 	float _radius;
 
-	at::umtt<void*, VoiceInstance> _instance;// 3D‰¹Œ¹‚ÌƒCƒ“ƒXƒ^ƒ“ƒXŠÇ—
+	at::umtt<void*, VoiceInstance> _instance;// 3DéŸ³æºã®ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ç®¡ç†
 };
 

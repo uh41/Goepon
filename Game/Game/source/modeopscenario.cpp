@@ -1,4 +1,4 @@
-#include "modeopscenario.h"
+﻿#include "modeopscenario.h"
 #include "modegame.h"
 #include "modegameload.h"
 #include "mymath.h"

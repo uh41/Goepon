@@ -1,8 +1,8 @@
-/*********************************************************************/
+ï»¿/*********************************************************************/
 // * \file   moviemanager.h
-// * \brief  ƒ€[ƒr[ŠÇ—ƒNƒ‰ƒX
+// * \brief  ãƒ ãƒ¼ãƒ“ãƒ¼ç®¡ç†ã‚¯ãƒ©ã‚¹
 // *
-// * \author —é–Ø—T‹H
+// * \author éˆ´æœ¨è£•ç¨€
 /*********************************************************************/
 
 #pragma once
@@ -22,28 +22,28 @@ public:
 	bool Initialize();
 	bool Terminate();
 
-	// “®‰æ‚Ì“Ç‚İ‚Ş
+	// å‹•ç”»ã®èª­ã¿è¾¼ã‚€
 	int LoadMovie(const std::string& path);
 
-	// “®‰æ‚ÌÄ¶
+	// å‹•ç”»ã®å†ç”Ÿ
 	bool PlayMovie(int handle, bool loop = false);
 
-	// “®‰æ‚Ì’â~
+	// å‹•ç”»ã®åœæ­¢
 	bool StopMovie(int handle);
 
-	// “®‰æ‚Ì‰ğ•ú
+	// å‹•ç”»ã®è§£æ”¾
 	void UnloadMovie(int handle);
 
-	// “®‰æ‚ªÄ¶’†‚©‚Ç‚¤‚©‚ğŠm”F
+	// å‹•ç”»ãŒå†ç”Ÿä¸­ã‹ã©ã†ã‹ã‚’ç¢ºèª
 	bool IsMoviePlaying(int handle);
 
 private:
 	MovieManager();
 	~MovieManager() = default;
 
-	at::ust<int> _handle;// “®‰æƒnƒ“ƒhƒ‹‚ÌƒZƒbƒg
+	at::ust<int> _handle;// å‹•ç”»ãƒãƒ³ãƒ‰ãƒ«ã®ã‚»ãƒƒãƒˆ
 
-	bool _initialized; // ‰Šú‰»ƒtƒ‰ƒO
+	bool _initialized; // åˆæœŸåŒ–ãƒ•ãƒ©ã‚°
 
 };
 

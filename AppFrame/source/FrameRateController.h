@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #include "container.h"
 class FrameRateController
 {
@@ -6,29 +6,29 @@ public:
 	FrameRateController(double targetFps = 60.0);
 	~FrameRateController();
 
-	void Initialize();					// ‰Šú‰»
-	void BeginFrame();					// ƒtƒŒ[ƒ€ŠJn
-	void EndFrame();					// ƒtƒŒ[ƒ€I—¹
-	void SetTargetFps(double fps);		// –Ú•WFPS‚Ìİ’è
-	int GetCurrentFps() const;			// Œ»İ‚ÌFPS‚ğæ“¾(‚È‚ª‚­‚È‚é‚½‚ßcpp‚É’†g‚ğì¬)
-	double GetDeltaTime() const;		// ƒfƒ‹ƒ^ƒ^ƒCƒ€‚ğæ“¾
-	void EnableFpsDisplay(bool enable);	// FPS•\¦‚Ì—LŒø‰»/–³Œø‰»
-	void ResetFrameCounter();			// ƒtƒŒ[ƒ€ƒJƒEƒ“ƒ^‚ÌƒŠƒZƒbƒg
+	void Initialize();					// åˆæœŸåŒ–
+	void BeginFrame();					// ãƒ•ãƒ¬ãƒ¼ãƒ é–‹å§‹
+	void EndFrame();					// ãƒ•ãƒ¬ãƒ¼ãƒ çµ‚äº†
+	void SetTargetFps(double fps);		// ç›®æ¨™FPSã®è¨­å®š
+	int GetCurrentFps() const;			// ç¾åœ¨ã®FPSã‚’å–å¾—(ãªãŒããªã‚‹ãŸã‚cppã«ä¸­èº«ã‚’ä½œæˆ)
+	double GetDeltaTime() const;		// ãƒ‡ãƒ«ã‚¿ã‚¿ã‚¤ãƒ ã‚’å–å¾—
+	void EnableFpsDisplay(bool enable);	// FPSè¡¨ç¤ºã®æœ‰åŠ¹åŒ–/ç„¡åŠ¹åŒ–
+	void ResetFrameCounter();			// ãƒ•ãƒ¬ãƒ¼ãƒ ã‚«ã‚¦ãƒ³ã‚¿ã®ãƒªã‚»ãƒƒãƒˆ
 
 private:
 	double _targetFps;
-	std::chrono::duration<double> _frameDuration;			  // 1ƒtƒŒ[ƒ€‚Ì—‘z“I‚ÈŠÔ
-	std::chrono::steady_clock::time_point _nextFrameTime;	  // Ÿ‚ÌƒtƒŒ[ƒ€ŠJn—\’è
-	std::chrono::steady_clock::time_point _lastFrameTime;	  // ÅŒã‚ÌƒtƒŒ[ƒ€ŠJn
-	std::chrono::steady_clock::time_point _fpsLastUpdateTime; // ÅŒã‚ÉFPS‚ğXV‚µ‚½
+	std::chrono::duration<double> _frameDuration;			  // 1ãƒ•ãƒ¬ãƒ¼ãƒ ã®ç†æƒ³çš„ãªæ™‚é–“
+	std::chrono::steady_clock::time_point _nextFrameTime;	  // æ¬¡ã®ãƒ•ãƒ¬ãƒ¼ãƒ é–‹å§‹äºˆå®šæ™‚åˆ»
+	std::chrono::steady_clock::time_point _lastFrameTime;	  // æœ€å¾Œã®ãƒ•ãƒ¬ãƒ¼ãƒ é–‹å§‹æ™‚åˆ»
+	std::chrono::steady_clock::time_point _fpsLastUpdateTime; // æœ€å¾Œã«FPSã‚’æ›´æ–°ã—ãŸæ™‚åˆ»
 
-	int _frameCount;       // ƒtƒŒ[ƒ€ƒJƒEƒ“ƒg
-	int _currentFps;       // Œ»İ‚ÌFPS
-	double _deltaTime;     // ƒfƒ‹ƒ^ƒ^ƒCƒ€i•bj
-	bool _initialized;     // ‰Šú‰»ƒtƒ‰ƒO
-	bool _showFpsDisplay;  // FPS•\¦ƒtƒ‰ƒO
+	int _frameCount;       // ãƒ•ãƒ¬ãƒ¼ãƒ ã‚«ã‚¦ãƒ³ãƒˆ
+	int _currentFps;       // ç¾åœ¨ã®FPS
+	double _deltaTime;     // ãƒ‡ãƒ«ã‚¿ã‚¿ã‚¤ãƒ ï¼ˆç§’ï¼‰
+	bool _initialized;     // åˆæœŸåŒ–ãƒ•ãƒ©ã‚°
+	bool _showFpsDisplay;  // FPSè¡¨ç¤ºãƒ•ãƒ©ã‚°
 
-	void UpdateFpsCounter(); // FPSƒJƒEƒ“ƒ^‚ÌXV
-	void WaitForNextFrame(); // Ÿ‚ÌƒtƒŒ[ƒ€ŠJn‚Ü‚Å‘Ò‹@
-	void RenderFpsDisplay(); // FPS•\¦‚Ì•`‰æ
+	void UpdateFpsCounter(); // FPSã‚«ã‚¦ãƒ³ã‚¿ã®æ›´æ–°
+	void WaitForNextFrame(); // æ¬¡ã®ãƒ•ãƒ¬ãƒ¼ãƒ é–‹å§‹ã¾ã§å¾…æ©Ÿ
+	void RenderFpsDisplay(); // FPSè¡¨ç¤ºã®æç”»
 };

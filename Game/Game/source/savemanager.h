@@ -1,3 +1,10 @@
+ï»¿/*********************************************************************/
+// * \file   savemanager.h
+// * \brief  ã‚»ãƒ¼ãƒ–ç®¡ç†ã‚¯ãƒ©ã‚¹
+// *
+// * \author éˆ´æœ¨è£•ç¨€
+/*********************************************************************/
+
 #pragma once
 #include "appframe.h"
 
@@ -5,35 +12,35 @@ struct SaveData
 {
 	int version = 1;
 
-	std::string stageId; // ƒXƒe[ƒWID
+	std::string stageId; // ã‚¹ãƒ†ãƒ¼ã‚¸ID
 
-	// ƒvƒŒƒCƒ„[‚Ìó‘Ô
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®çŠ¶æ…‹
 	vec::Vec3 playerPos;
 	vec::Vec3 playerDir;
 
-	int makimonoCount; // Šª•¨‚ÌŠ”
+	int makimonoCount; // å·»ç‰©ã®æ‰€æŒæ•°
 
-	at::vet<int> openTreasureIds; // ŠJ‚¯‚½•ó” ‚ÌIDƒŠƒXƒg
+	at::vet<int> openTreasureIds; // é–‹ã‘ãŸå®ç®±ã®IDãƒªã‚¹ãƒˆ
 
 	at::vet<int> takenMakimonoIds;
 
 	struct EnemyInitial
 	{
-		uint32_t enemyId; // “G‚ÌID
-		std::string type;    // “G‚Ìí—Ş
-		vec::Vec3 pos;    // “G‚Ì‰ŠúˆÊ’u
-		vec::Vec3 dir;    // “G‚Ì‰ŠúŒü‚«
+		uint32_t enemyId; // æ•µã®ID
+		std::string type;    // æ•µã®ç¨®é¡
+		vec::Vec3 pos;    // æ•µã®åˆæœŸä½ç½®
+		vec::Vec3 dir;    // æ•µã®åˆæœŸå‘ã
 	};
 
 	struct PatrolPoint
 	{
-		vec::Vec3 pos; // „‰ñ“_‚ÌˆÊ’u
-		int id;       // „‰ñ“_‚ÌIDi“G‚ÌŒü‚«‚È‚Ç‚Ég‚¤j
-		float waitTime; // „‰ñ“_‚Å‚Ì‘Ò‹@ŠÔ
+		vec::Vec3 pos; // å·¡å›ç‚¹ã®ä½ç½®
+		int id;       // å·¡å›ç‚¹ã®IDï¼ˆæ•µã®å‘ããªã©ã«ä½¿ã†ï¼‰
+		float waitTime; // å·¡å›ç‚¹ã§ã®å¾…æ©Ÿæ™‚é–“
 	};
 
-	at::vet<EnemyInitial> enemies; // “G‚Ì‰Šúó‘ÔƒŠƒXƒg
-	at::umtt<std::string, at::vet<PatrolPoint>> patrolGroups; // „‰ñƒOƒ‹[ƒv‚²‚Æ‚Ì„‰ñ“_ƒŠƒXƒg
+	at::vet<EnemyInitial> enemies; // æ•µã®åˆæœŸçŠ¶æ…‹ãƒªã‚¹ãƒˆ
+	at::umtt<std::string, at::vet<PatrolPoint>> patrolGroups; // å·¡å›ã‚°ãƒ«ãƒ¼ãƒ—ã”ã¨ã®å·¡å›ç‚¹ãƒªã‚¹ãƒˆ
 };
 
 

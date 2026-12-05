@@ -1,3 +1,10 @@
+﻿/*********************************************************************/
+// * \file   treasureeffect.h
+// * \brief  お宝のエフェクトクラス
+// *
+// * \author 鈴木裕稀
+/*********************************************************************/
+
 #pragma once
 #include "effectbase.h"
 
@@ -22,7 +29,7 @@ public:
 protected:
 	at::vspc<TreasureBase> _treasureBase;
 
-	// �󔠂��Ƃ̍Đ��n���h���Ǘ�
+	// 宝箱ごとの再生ハンドル管理
 	at::umtc<TreasureBase*, int> _playHandles;
 };
 

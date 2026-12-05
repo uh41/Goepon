@@ -1,5 +1,13 @@
+ï»¿/*********************************************************************/
+// * \file   savepoint.h
+// * \brief  ã‚»ãƒ¼ãƒ–ãƒã‚¤ãƒ³ãƒˆã‚¯ãƒ©ã‚¹
+// *
+// * \author éˆ´æœ¨è£•ç¨€
+/*********************************************************************/
+
 #pragma once
 #include "objectBase.h"
+
 class SavePoint : public ObjectBase
 {
 	typedef ObjectBase base;
@@ -17,8 +25,8 @@ public:
 	MATRIX MakeModelMatrix() const;
 
 protected:
-	int _savePointCollisionFrame; // “–‚½‚è”»’è—pƒtƒŒ[ƒ€
-	int _attachIndex;             // ƒ‚ƒfƒ‹‚Ì“–‚½‚è”»’è—pƒtƒŒ[ƒ€‚ÌƒAƒ^ƒbƒ`”Ô†
-	bool _isVisible;              // •\¦ƒtƒ‰ƒO
+	int _savePointCollisionFrame; // å½“ãŸã‚Šåˆ¤å®šç”¨ãƒ•ãƒ¬ãƒ¼ãƒ 
+	int _attachIndex;             // ãƒ¢ãƒ‡ãƒ«ã®å½“ãŸã‚Šåˆ¤å®šç”¨ãƒ•ãƒ¬ãƒ¼ãƒ ã®ã‚¢ã‚¿ãƒƒãƒç•ªå·
+	bool _isVisible;              // è¡¨ç¤ºãƒ•ãƒ©ã‚°
 };
 

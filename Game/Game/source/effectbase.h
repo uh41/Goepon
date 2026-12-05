@@ -1,3 +1,10 @@
+ï»¿/*********************************************************************/
+// * \file   effectbase.h
+// * \brief  ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®åŸºåº•ã‚¯ãƒ©ã‚¹
+// *
+// * \author éˆ´æœ¨è£•ç¨€
+/*********************************************************************/
+
 #pragma once
 #include "charabase.h"
 #include "appframe.h"
@@ -23,15 +30,15 @@ public:
 
 	void SetTargetPlayer(PlayerBase* player) { _targetPlayer = player; }
 
-	virtual bool PlayeMultiEffect(const at::vet<vec::Vec3>& pos);// •¡”‚ÌˆÊ’u‚ÅƒGƒtƒFƒNƒg‚ğÄ¶‚·‚é
-	virtual bool StopMultiEffect(); // •¡”‚ÌƒGƒtƒFƒNƒg‚ğ’â~‚·‚é
-	bool IsMultiEffectPlaying() const; // •¡”‚ÌƒGƒtƒFƒNƒg‚ªÄ¶’†‚©‚Ç‚¤‚©‚ğŠm”F‚·‚é
+	virtual bool PlayeMultiEffect(const at::vet<vec::Vec3>& pos);// è¤‡æ•°ã®ä½ç½®ã§ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’å†ç”Ÿã™ã‚‹
+	virtual bool StopMultiEffect(); // è¤‡æ•°ã®ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’åœæ­¢ã™ã‚‹
+	bool IsMultiEffectPlaying() const; // è¤‡æ•°ã®ã‚¨ãƒ•ã‚§ã‚¯ãƒˆãŒå†ç”Ÿä¸­ã‹ã©ã†ã‹ã‚’ç¢ºèªã™ã‚‹
 
 protected:
 	bool _effekseerLaunche;
 	int _playHandle;
-	at::vet<int> _playHandles; // •¡”Ä¶—p‚Ìƒnƒ“ƒhƒ‹ƒŠƒXƒg
+	at::vet<int> _playHandles; // è¤‡æ•°å†ç”Ÿç”¨ã®ãƒãƒ³ãƒ‰ãƒ«ãƒªã‚¹ãƒˆ
 
-	PlayerBase* _targetPlayer; // ƒGƒtƒFƒNƒg‚Ì‘ÎÛ‚Æ‚È‚éƒvƒŒƒCƒ„[
+	PlayerBase* _targetPlayer; // ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®å¯¾è±¡ã¨ãªã‚‹ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
 };
 

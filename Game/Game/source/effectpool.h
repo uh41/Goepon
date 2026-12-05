@@ -1,8 +1,8 @@
-/*********************************************************************/
+ï»¿/*********************************************************************/
 // * \file   effectpool.h
-// * \brief  ƒGƒtƒFƒNƒg‚ÌÄ—˜—pƒNƒ‰ƒX
+// * \brief  ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®å†åˆ©ç”¨ã‚¯ãƒ©ã‚¹
 // *
-// * \author —é–Ø—T‹H
+// * \author éˆ´æœ¨è£•ç¨€
 /*********************************************************************/
 
 #pragma once
@@ -12,7 +12,7 @@ template<typename T>
 class EffectPool
 {
 public:
-	EffectPool(size_t initialSize = 10)		// ƒRƒ“ƒXƒgƒ‰ƒNƒ^‚Å‰ŠúƒTƒCƒY‚ğw’è‰Â”\
+	EffectPool(size_t initialSize = 10)		// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã§åˆæœŸã‚µã‚¤ã‚ºã‚’æŒ‡å®šå¯èƒ½
 	{
 		_initialSize = initialSize;
 		Initialize();
@@ -27,9 +27,9 @@ public:
 			auto effect = std::make_unique<T>();
 			if(!effect->Initialize())
 			{
-				return false; // ƒGƒtƒFƒNƒg‚Ì‰Šú‰»‚É¸”s‚µ‚½ê‡‚Ífalse‚ğ•Ô‚·
+				return false; // ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®åˆæœŸåŒ–ã«å¤±æ•—ã—ãŸå ´åˆã¯falseã‚’è¿”ã™
 			}
-			_availableEffect.push(std::move(effect)); // ‰ŠúƒGƒtƒFƒNƒg‚ğ—˜—p‰Â”\‚Èƒv[ƒ‹‚É’Ç‰Á
+			_availableEffect.push(std::move(effect)); // åˆæœŸã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’åˆ©ç”¨å¯èƒ½ãªãƒ—ãƒ¼ãƒ«ã«è¿½åŠ 
 		}
 		return true;
 	}
@@ -38,8 +38,8 @@ public:
 		while (!_availableEffect.empty())
 		{
 			auto effect = std::move(_availableEffect.front());
-			_availableEffect.pop(); // ƒv[ƒ‹‚©‚çíœ
-			effect->Terminate(); // ƒGƒtƒFƒNƒg‚ÌI—¹ˆ—
+			_availableEffect.pop(); // ãƒ—ãƒ¼ãƒ«ã‹ã‚‰å‰Šé™¤
+			effect->Terminate(); // ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®çµ‚äº†å‡¦ç†
 		}
 
 		for(auto& effect : _activeEffect)
@@ -54,28 +54,28 @@ public:
 		return true;
 	}
 
-	// ƒGƒtƒFƒNƒg‚ğæ“¾‚·‚éŠÖ”
+	// ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’å–å¾—ã™ã‚‹é–¢æ•°
 	T* Acquire()
 	{
 		T* effect = nullptr;
 		if(!_availableEffect.empty())
 		{
-			effect = _availableEffect.front().get(); // —˜—p‰Â”\‚ÈƒGƒtƒFƒNƒg‚ğæ“¾
-			_activeEffect.push_back(std::move(_availableEffect.front())); // g—p’†‚ÌƒGƒtƒFƒNƒg‚ÉˆÚ“®
-			_availableEffect.pop(); // ƒv[ƒ‹‚©‚çíœ
+			effect = _availableEffect.front().get(); // åˆ©ç”¨å¯èƒ½ãªã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’å–å¾—
+			_activeEffect.push_back(std::move(_availableEffect.front())); // ä½¿ç”¨ä¸­ã®ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã«ç§»å‹•
+			_availableEffect.pop(); // ãƒ—ãƒ¼ãƒ«ã‹ã‚‰å‰Šé™¤
 		}
 		else
 		{
-			auto newEffect = std::make_unique<T>(); // V‚µ‚¢ƒGƒtƒFƒNƒg‚ğì¬
-			newEffect->Initialize(); // ƒGƒtƒFƒNƒg‚Ì‰Šú‰»
-			effect = newEffect.get(); // ƒ|ƒCƒ“ƒ^‚ğæ“¾
-			_activeEffect.push_back(std::move(newEffect)); // g—p’†‚ÌƒGƒtƒFƒNƒg‚É’Ç‰Á
+			auto newEffect = std::make_unique<T>(); // æ–°ã—ã„ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’ä½œæˆ
+			newEffect->Initialize(); // ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®åˆæœŸåŒ–
+			effect = newEffect.get(); // ãƒã‚¤ãƒ³ã‚¿ã‚’å–å¾—
+			_activeEffect.push_back(std::move(newEffect)); // ä½¿ç”¨ä¸­ã®ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã«è¿½åŠ 
 		}
 
-		return effect; // ƒGƒtƒFƒNƒg‚Ìƒ|ƒCƒ“ƒ^‚ğ•Ô‚·
+		return effect; // ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®ãƒã‚¤ãƒ³ã‚¿ã‚’è¿”ã™
 	}
 
-	// ƒGƒtƒFƒNƒg‚ğ‰ğ•ú‚·‚éŠÖ”
+	// ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’è§£æ”¾ã™ã‚‹é–¢æ•°
 	void Release(T* effect)
 	{
 		if(!effect)
@@ -83,19 +83,19 @@ public:
 			return;
 		}
 
-		// g—p’†‚ÌƒGƒtƒFƒNƒg‚©‚ç‰ğ•ú‚·‚éƒGƒtƒFƒNƒg‚ğŒŸõ
+		// ä½¿ç”¨ä¸­ã®ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‹ã‚‰è§£æ”¾ã™ã‚‹ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’æ¤œç´¢
 		auto it = std::find_if(_activeEffect.begin(), _activeEffect.end(),
 			[effect](const at::upt<T>& e) { return e.get() == effect; });
 
 		if(it != _activeEffect.end())
 		{
-			effect->StopPlaying(); // ƒGƒtƒFƒNƒg‚ÌÄ¶‚ğ’â~
-			_availableEffect.push(std::move(*it)); // —˜—p‰Â”\‚ÈƒGƒtƒFƒNƒg‚ÉˆÚ“®
-			_activeEffect.erase(it); // g—p’†‚ÌƒGƒtƒFƒNƒg‚©‚çíœ
+			effect->StopPlaying(); // ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®å†ç”Ÿã‚’åœæ­¢
+			_availableEffect.push(std::move(*it)); // åˆ©ç”¨å¯èƒ½ãªã‚¨ãƒ•ã‚§ã‚¯ãƒˆã«ç§»å‹•
+			_activeEffect.erase(it); // ä½¿ç”¨ä¸­ã®ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‹ã‚‰å‰Šé™¤
 		}
 	}
 
-	// g—p’†‚ÌƒGƒtƒFƒNƒg‚ğˆ—‚·‚éŠÖ”
+	// ä½¿ç”¨ä¸­ã®ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’å‡¦ç†ã™ã‚‹é–¢æ•°
 	void ProcessActive()
 	{
 		auto it = _activeEffect.begin();
@@ -103,14 +103,14 @@ public:
 		{
 			if(!(*it)->IsPlaying())
 			{
-				(*it)->StopPlaying(); // ƒGƒtƒFƒNƒg‚ÌÄ¶‚ğ’â~
-				_availableEffect.push(std::move(*it)); // —˜—p‰Â”\‚ÈƒGƒtƒFƒNƒg‚ÉˆÚ“®
-				it = _activeEffect.erase(it); // g—p’†‚ÌƒGƒtƒFƒNƒg‚©‚çíœ
+				(*it)->StopPlaying(); // ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®å†ç”Ÿã‚’åœæ­¢
+				_availableEffect.push(std::move(*it)); // åˆ©ç”¨å¯èƒ½ãªã‚¨ãƒ•ã‚§ã‚¯ãƒˆã«ç§»å‹•
+				it = _activeEffect.erase(it); // ä½¿ç”¨ä¸­ã®ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‹ã‚‰å‰Šé™¤
 			}
 			else
 			{
-				(*it)->Process(); // ƒGƒtƒFƒNƒg‚ÌXVˆ—
-				++it; // Ÿ‚ÌƒGƒtƒFƒNƒg‚Ö
+				(*it)->Process(); // ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®æ›´æ–°å‡¦ç†
+				++it; // æ¬¡ã®ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã¸
 			}
 
 		}
@@ -126,8 +126,8 @@ public:
 	size_t GetTotalCount() const { return GetAvailableCount() + GetActiveCount(); }
 
 private:
-	size_t _initialSize; // ‰ŠúƒTƒCƒY
-	at::qupt<T> _availableEffect; // —˜—p‰Â”\‚ÈƒGƒtƒFƒNƒg‚ÌƒLƒ…[
-	at::vupt<T> _activeEffect; // g—p’†‚ÌƒGƒtƒFƒNƒg‚ÌƒxƒNƒ^[
+	size_t _initialSize; // åˆæœŸã‚µã‚¤ã‚º
+	at::qupt<T> _availableEffect; // åˆ©ç”¨å¯èƒ½ãªã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®ã‚­ãƒ¥ãƒ¼
+	at::vupt<T> _activeEffect; // ä½¿ç”¨ä¸­ã®ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®ãƒ™ã‚¯ã‚¿ãƒ¼
 };
 

@@ -1,8 +1,8 @@
-/*********************************************************************/
+ï»¿/*********************************************************************/
 // * \file   playermanager.h
-// * \brief  ƒvƒŒƒCƒ„[ó‘ÔŠÇ—ƒNƒ‰ƒX
+// * \brief  ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼çŠ¶æ…‹ç®¡ç†ã‚¯ãƒ©ã‚¹
 // *
-// * \author —é–Ø—T‹H
+// * \author éˆ´æœ¨è£•ç¨€
 /*********************************************************************/
 
 #pragma once
@@ -10,13 +10,13 @@
 
 namespace PlayerConstant
 {
-	static constexpr auto TRANSORM_TIME_LIMIT = 17.0f;		// •Ïg‚ÌŠÔ§ŒÀi•bj
+	static constexpr auto TRANSORM_TIME_LIMIT = 17.0f;		// å¤‰èº«ã®æ™‚é–“åˆ¶é™ï¼ˆç§’ï¼‰
 
-	static constexpr auto BLINK_INTERVAL = 0.1f;			// “_–Å‚ÌŠî–{ŠÔŠui•bj
-	static constexpr auto BLINK_SPEED_THRESHOLD_1 = 3.0f;	// 3•bˆÈ‰º‚Å2”{‘¬
-	static constexpr auto BLINK_SPEED_THRESHOLD_2 = 1.0f;	// 1•bˆÈ‰º‚Å4”{‘¬
-	static constexpr auto BLINK_SPEED_2X = 0.5f;			// 2”{‘¬‚ÌŠÔŠui•bj
-	static constexpr auto BLINK_SPEED_4X = 0.25f;			// 4”{‘¬‚ÌŠÔŠui•bj
+	static constexpr auto BLINK_INTERVAL = 0.1f;			// ç‚¹æ»…ã®åŸºæœ¬é–“éš”ï¼ˆç§’ï¼‰
+	static constexpr auto BLINK_SPEED_THRESHOLD_1 = 3.0f;	// 3ç§’ä»¥ä¸‹ã§2å€é€Ÿ
+	static constexpr auto BLINK_SPEED_THRESHOLD_2 = 1.0f;	// 1ç§’ä»¥ä¸‹ã§4å€é€Ÿ
+	static constexpr auto BLINK_SPEED_2X = 0.5f;			// 2å€é€Ÿã®é–“éš”ï¼ˆç§’ï¼‰
+	static constexpr auto BLINK_SPEED_4X = 0.25f;			// 4å€é€Ÿã®é–“éš”ï¼ˆç§’ï¼‰
 }
 
 class PlayerManager
@@ -29,17 +29,17 @@ public:
 		MONO
 	};
 
-	static PlayerManager* GetInstance(); // ƒVƒ“ƒOƒ‹ƒgƒ“ƒCƒ“ƒXƒ^ƒ“ƒX‚Ìæ“¾
+	static PlayerManager* GetInstance(); // ã‚·ãƒ³ã‚°ãƒ«ãƒˆãƒ³ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã®å–å¾—
 
-	bool Initialize(); // ‰Šú‰»
-	bool Terminate();  // I—¹ˆ—
+	bool Initialize(); // åˆæœŸåŒ–
+	bool Terminate();  // çµ‚äº†å‡¦ç†
 
-	// ó‘Ô‘JˆÚŠÖ”
-	void TransformToTanuki(); // ƒ^ƒkƒL‚É•Ïg‚·‚éŠÖ”
-	void TransformToHuman(); // lŠÔ‚É•Ïg‚·‚éŠÖ”
-	void TransformToMono(); // ƒ‚ƒm‚É•Ïg‚·‚éŠÖ”
+	// çŠ¶æ…‹é·ç§»é–¢æ•°
+	void TransformToTanuki(); // ã‚¿ãƒŒã‚­ã«å¤‰èº«ã™ã‚‹é–¢æ•°
+	void TransformToHuman(); // äººé–“ã«å¤‰èº«ã™ã‚‹é–¢æ•°
+	void TransformToMono(); // ãƒ¢ãƒã«å¤‰èº«ã™ã‚‹é–¢æ•°
 
-	// ó‘Ô‚Ìæ“¾ŠÖ”
+	// çŠ¶æ…‹ã®å–å¾—é–¢æ•°
 	PlayerState GetPlayerState();
 	bool IsShowTanuki();
 	bool IsShowHuman();
@@ -47,66 +47,66 @@ public:
 	bool IsTransforming();
 	bool IsTransformRequest();
 
-	// •ÏgŠÔ§ŒÀ‚ÌŠÇ—ŠÖ”
-	void SetTransformTimeLimit(float second);// •ÏgŠÔ§ŒÀ‚ğİ’è‚·‚éŠÖ”
-	float GetTransformTimeLimit(); // •ÏgŠÔ§ŒÀ‚ğæ“¾‚·‚éŠÖ”
-	void UpdateTransformTimer(float dt); // •ÏgŠÔ§ŒÀ‚Ìƒ^ƒCƒ}[‚ğXV‚·‚éŠÖ”
-	bool IsTransformTimeLimitActive(); // •ÏgŠÔ§ŒÀ‚ªƒAƒNƒeƒBƒu‚©‚Ç‚¤‚©‚ğæ“¾‚·‚éŠÖ”
+	// å¤‰èº«æ™‚é–“åˆ¶é™ã®ç®¡ç†é–¢æ•°
+	void SetTransformTimeLimit(float second);// å¤‰èº«æ™‚é–“åˆ¶é™ã‚’è¨­å®šã™ã‚‹é–¢æ•°
+	float GetTransformTimeLimit(); // å¤‰èº«æ™‚é–“åˆ¶é™ã‚’å–å¾—ã™ã‚‹é–¢æ•°
+	void UpdateTransformTimer(float dt); // å¤‰èº«æ™‚é–“åˆ¶é™ã®ã‚¿ã‚¤ãƒãƒ¼ã‚’æ›´æ–°ã™ã‚‹é–¢æ•°
+	bool IsTransformTimeLimitActive(); // å¤‰èº«æ™‚é–“åˆ¶é™ãŒã‚¢ã‚¯ãƒ†ã‚£ãƒ–ã‹ã©ã†ã‹ã‚’å–å¾—ã™ã‚‹é–¢æ•°
 
-	// •Ïg‚Ì—v‹
-	void RequestTransformToTanuki(); // ƒ^ƒkƒL‚Ö‚Ì•Ïg‚ğ—v‹‚·‚éŠÖ”
-	void RequestTransformToHuman();// lŠÔ‚Ö‚Ì•Ïg‚ğ—v‹‚·‚éŠÖ”
-	void RequestTransformToMono(); // ƒ‚ƒm‚Ö‚Ì•Ïg‚ğ—v‹‚·‚éŠÖ”
-	void CancelTransformRequest(); // •Ïg—v‹‚ğƒLƒƒƒ“ƒZƒ‹‚·‚éŠÖ”
-	void ProcessTransformRequest(); // •Ïg—v‹‚ğˆ—‚·‚éŠÖ”
+	// å¤‰èº«ã®è¦æ±‚
+	void RequestTransformToTanuki(); // ã‚¿ãƒŒã‚­ã¸ã®å¤‰èº«ã‚’è¦æ±‚ã™ã‚‹é–¢æ•°
+	void RequestTransformToHuman();// äººé–“ã¸ã®å¤‰èº«ã‚’è¦æ±‚ã™ã‚‹é–¢æ•°
+	void RequestTransformToMono(); // ãƒ¢ãƒã¸ã®å¤‰èº«ã‚’è¦æ±‚ã™ã‚‹é–¢æ•°
+	void CancelTransformRequest(); // å¤‰èº«è¦æ±‚ã‚’ã‚­ãƒ£ãƒ³ã‚»ãƒ«ã™ã‚‹é–¢æ•°
+	void ProcessTransformRequest(); // å¤‰èº«è¦æ±‚ã‚’å‡¦ç†ã™ã‚‹é–¢æ•°
 
-	// •ÏgƒAƒjƒ[ƒVƒ‡ƒ“‚ÌŠÇ—
-	void StartTransformAnimation(); // •ÏgƒAƒjƒ[ƒVƒ‡ƒ“‚ğŠJn‚·‚éŠÖ”
-	void CompleteTransform(); // •Ïg‚ğŠ®—¹‚³‚¹‚éŠÖ”
+	// å¤‰èº«ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®ç®¡ç†
+	void StartTransformAnimation(); // å¤‰èº«ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’é–‹å§‹ã™ã‚‹é–¢æ•°
+	void CompleteTransform(); // å¤‰èº«ã‚’å®Œäº†ã•ã›ã‚‹é–¢æ•°
 
-	// “_–Å§Œä
-	bool GetBlinkVisible(); // “_–Å‚ªŒ»İ•\¦ó‘Ô‚©‚Ç‚¤‚©‚ğæ“¾‚·‚éŠÖ”
-	void UpdateBlinkTimer(float dt); // “_–Åƒ^ƒCƒ}[‚ğXV‚·‚éŠÖ”
+	// ç‚¹æ»…åˆ¶å¾¡
+	bool GetBlinkVisible(); // ç‚¹æ»…ãŒç¾åœ¨è¡¨ç¤ºçŠ¶æ…‹ã‹ã©ã†ã‹ã‚’å–å¾—ã™ã‚‹é–¢æ•°
+	void UpdateBlinkTimer(float dt); // ç‚¹æ»…ã‚¿ã‚¤ãƒãƒ¼ã‚’æ›´æ–°ã™ã‚‹é–¢æ•°
 
-	// ‰Šú‰»
-	void SetInitialPlayerState(PlayerState state); // ‰ŠúƒvƒŒƒCƒ„[ó‘Ô‚ğİ’è‚·‚éŠÖ”
+	// åˆæœŸåŒ–
+	void SetInitialPlayerState(PlayerState state); // åˆæœŸãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼çŠ¶æ…‹ã‚’è¨­å®šã™ã‚‹é–¢æ•°
 
-	// ƒAƒjƒ[ƒVƒ‡ƒ“§Œä
-	void SetTransformAnimation(int animId); // •ÏgƒAƒjƒ[ƒVƒ‡ƒ“‚ğİ’è‚·‚éŠÖ”
-	int GetTransformAnimation(); // •ÏgƒAƒjƒ[ƒVƒ‡ƒ“‚ğæ“¾‚·‚éŠÖ”
-	bool IsTransformAnimationPlaying(); // •ÏgƒAƒjƒ[ƒVƒ‡ƒ“‚ªÄ¶’†‚©‚Ç‚¤‚©‚ğæ“¾‚·‚éŠÖ”
-	void TransformToTanukiImmediate(); // ƒ^ƒkƒL‚Ö‚Ì•Ïg‚ğ‘¦À‚És‚¤ŠÖ”
+	// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³åˆ¶å¾¡
+	void SetTransformAnimation(int animId); // å¤‰èº«ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’è¨­å®šã™ã‚‹é–¢æ•°
+	int GetTransformAnimation(); // å¤‰èº«ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’å–å¾—ã™ã‚‹é–¢æ•°
+	bool IsTransformAnimationPlaying(); // å¤‰èº«ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ãŒå†ç”Ÿä¸­ã‹ã©ã†ã‹ã‚’å–å¾—ã™ã‚‹é–¢æ•°
+	void TransformToTanukiImmediate(); // ã‚¿ãƒŒã‚­ã¸ã®å¤‰èº«ã‚’å³åº§ã«è¡Œã†é–¢æ•°
 
 private:
 	PlayerManager() = default;
 	~PlayerManager() = default;
 
-	// ƒRƒs[Eƒ€[ƒu‹Ö~
+	// ã‚³ãƒ”ãƒ¼ãƒ»ãƒ ãƒ¼ãƒ–ç¦æ­¢
 	PlayerManager(const PlayerManager&) = delete;
 	PlayerManager& operator=(const PlayerManager&) = delete;
 	PlayerManager(PlayerManager&&) = delete;
 	PlayerManager& operator=(PlayerManager&&) = delete;
 
-	PlayerState _playerState; // Œ»İ‚ÌƒvƒŒƒCƒ„[ó‘Ô
+	PlayerState _playerState; // ç¾åœ¨ã®ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼çŠ¶æ…‹
 
-	// •Ïg—v‹‚Ìƒtƒ‰ƒO
+	// å¤‰èº«è¦æ±‚ã®ãƒ•ãƒ©ã‚°
 	bool _requestedTransformToHuman;
 	bool _requestedTransformToMono;
 	bool _requestedTransformToTanuki;
 
-	// •ÏgŠÔ§ŒÀ‚ÌŠÇ—
+	// å¤‰èº«æ™‚é–“åˆ¶é™ã®ç®¡ç†
 	bool _transformTimeActive;
 	float _transformTimeLimit;
 	float _transformTimer;
 
-	// “_–Å§Œä‚ÌŠÇ—
+	// ç‚¹æ»…åˆ¶å¾¡ã®ç®¡ç†
 	bool _blinkVisible;
 	float _blinkTimer;
 	float _blinkInterval;
 
-	// •ÏgƒAƒjƒ[ƒVƒ‡ƒ“‚ÌŠÇ—
+	// å¤‰èº«ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®ç®¡ç†
 	int _transformAnimId;
 
-	void ApplyTransition(PlayerState newState);// ó‘Ô‘JˆÚ‚ğ“K—p‚·‚éŠÖ”
+	void ApplyTransition(PlayerState newState);// çŠ¶æ…‹é·ç§»ã‚’é©ç”¨ã™ã‚‹é–¢æ•°
 };
 

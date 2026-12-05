@@ -1,8 +1,8 @@
-/*********************************************************************/
+ï»¿/*********************************************************************/
 // * \file   soundserver3D.cpp
-// * \brief  3D‰¹Œ¹ŠÇ—ƒNƒ‰ƒX
+// * \brief  3DéŸ³æºç®¡ç†ã‚¯ãƒ©ã‚¹
 // *
-// * \author —é–Ø—T‹H
+// * \author éˆ´æœ¨è£•ç¨€
 /*********************************************************************/
 
 #include "soundserver3D.h"
@@ -27,7 +27,7 @@ void SoundServer3D::PlayLoopSound3D(void* key, const std::string& soundId, const
 
 	auto& instance = _instance[key];
 
-	// ‰‰ñ‚¾‚¯SoundItemBase‚ğæ“¾‚µ‚Äƒtƒ@ƒCƒ‹–¼‚ğ•Û‘¶
+	// åˆå›ã ã‘SoundItemBaseã‚’å–å¾—ã—ã¦ãƒ•ã‚¡ã‚¤ãƒ«åã‚’ä¿å­˜
 	if(instance.sound == nullptr)
 	{
 		instance.sound = _soundServer->Get(soundId);
@@ -38,19 +38,19 @@ void SoundServer3D::PlayLoopSound3D(void* key, const std::string& soundId, const
 			return;
 		}
 
-		// ƒtƒ@ƒCƒ‹–¼‚ğæ“¾
+		// ãƒ•ã‚¡ã‚¤ãƒ«åã‚’å–å¾—
 		std::string filename = instance.sound->GetFileName();
 
-		// 3DƒTƒEƒ“ƒhƒtƒ‰ƒO‚ğİ’è
+		// 3Dã‚µã‚¦ãƒ³ãƒ‰ãƒ•ãƒ©ã‚°ã‚’è¨­å®š
 		SetCreate3DSoundFlag(TRUE);
 
-		// “G‚²‚Æ‚ÉŒÂ•Ê‚Ìƒnƒ“ƒhƒ‹‚ğì¬iƒƒ‚ƒŠ“Ç‚İ‚İƒ‚[ƒhj
+		// æ•µã”ã¨ã«å€‹åˆ¥ã®ãƒãƒ³ãƒ‰ãƒ«ã‚’ä½œæˆï¼ˆãƒ¡ãƒ¢ãƒªèª­ã¿è¾¼ã¿ãƒ¢ãƒ¼ãƒ‰ï¼‰
 		instance.handle = LoadSoundMem(filename.c_str());
 
-		SetCreate3DSoundFlag(FALSE);// 3DƒTƒEƒ“ƒhƒtƒ‰ƒO‚ğŒ³‚É–ß‚·
+		SetCreate3DSoundFlag(FALSE);// 3Dã‚µã‚¦ãƒ³ãƒ‰ãƒ•ãƒ©ã‚°ã‚’å…ƒã«æˆ»ã™
 	}
 
-	// •¡»ƒnƒ“ƒhƒ‹‚ğg‚Á‚ÄÄ¶ƒ`ƒFƒbƒN
+	// è¤‡è£½ãƒãƒ³ãƒ‰ãƒ«ã‚’ä½¿ã£ã¦å†ç”Ÿãƒã‚§ãƒƒã‚¯
 	if(CheckSoundMem(instance.handle) == 0)
 	{
 		PlaySoundMem(instance.handle, DX_PLAYTYPE_LOOP);
@@ -67,7 +67,7 @@ void SoundServer3D::StopSound3D(void* key)
 		return;
 	}
 
-	// ƒnƒ“ƒhƒ‹‚ğ’â~Eíœ
+	// ãƒãƒ³ãƒ‰ãƒ«ã‚’åœæ­¢ãƒ»å‰Šé™¤
 	if(it->second.handle != -1)
 	{
 		StopSoundMem(it->second.handle);
@@ -98,6 +98,6 @@ void SoundServer3D::Apply3D(VoiceInstance& instance, const vec::Vec3& pos) const
 		return;
 	}
 
-	Set3DRadiusSoundMem(instance.radius, instance.handle);// 3D‰¹Œ¹‚Ì”¼Œa‚ğİ’è
-	Set3DPositionSoundMem(DxlibConverter::VecToDxLib(pos), instance.handle);// 3D‰¹Œ¹‚ÌˆÊ’u‚ğİ’è
+	Set3DRadiusSoundMem(instance.radius, instance.handle);// 3DéŸ³æºã®åŠå¾„ã‚’è¨­å®š
+	Set3DPositionSoundMem(DxlibConverter::VecToDxLib(pos), instance.handle);// 3DéŸ³æºã®ä½ç½®ã‚’è¨­å®š
 }

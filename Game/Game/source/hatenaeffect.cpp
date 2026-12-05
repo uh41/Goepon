@@ -1,8 +1,8 @@
-/*********************************************************************/
+ï»¿/*********************************************************************/
 // * \file   hatenaeffect.cpp
-// * \brief  ƒnƒeƒiƒGƒtƒFƒNƒgƒNƒ‰ƒX
+// * \brief  ãƒãƒ†ãƒŠã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚¯ãƒ©ã‚¹
 // *
-// * \author —é–Ø—T‹H
+// * \author éˆ´æœ¨è£•ç¨€
 /*********************************************************************/
 
 #include "hatenaeffect.h"
@@ -46,7 +46,7 @@ void HatenaEffect::PlayOnce(EnemyBase* enemy)
 		return;
 	}
 
-	// ‚·‚Å‚ÉÄ¶’†‚È‚ç‰½‚à‚µ‚È‚¢
+	// ã™ã§ã«å†ç”Ÿä¸­ãªã‚‰ä½•ã‚‚ã—ãªã„
 	if(_playHandleMap.find(enemy) != _playHandleMap.end() && _playHandleMap[enemy])
 	{
 		return;
@@ -54,7 +54,7 @@ void HatenaEffect::PlayOnce(EnemyBase* enemy)
 
 	EffekseerManager::GetInstance()->PlayEffect3DPos(_handle, enemy->GetPos());
 
-	// Ä¶’†ƒtƒ‰ƒO‚ğ—§‚Ä‚é
+	// å†ç”Ÿä¸­ãƒ•ãƒ©ã‚°ã‚’ç«‹ã¦ã‚‹
 	_playHandleMap[enemy] = true;
 }
 
@@ -64,7 +64,7 @@ void HatenaEffect::ResetEnemyEffect(EnemyBase* enemy)
 	{
 		return;
 	}
-	// Ä¶’†ƒtƒ‰ƒO‚ğƒNƒŠƒA‚·‚é
+	// å†ç”Ÿä¸­ãƒ•ãƒ©ã‚°ã‚’ã‚¯ãƒªã‚¢ã™ã‚‹
 	_playHandleMap[enemy] = false;
 }
 

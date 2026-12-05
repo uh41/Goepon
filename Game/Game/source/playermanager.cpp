@@ -1,8 +1,8 @@
-/*********************************************************************/
+ï»¿/*********************************************************************/
 // * \file   playermanager.cpp
-// * \brief  ƒvƒŒƒCƒ„[ó‘ÔŠÇ—ƒNƒ‰ƒX
+// * \brief  ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼çŠ¶æ…‹ç®¡ç†ã‚¯ãƒ©ã‚¹
 // *
-// * \author —é–Ø—T‹H
+// * \author éˆ´æœ¨è£•ç¨€
 /*********************************************************************/
 
 #include "playermanager.h"
@@ -21,7 +21,7 @@ PlayerManager* PlayerManager::GetInstance()
 
 bool PlayerManager::Initialize()
 {
-	_playerState = PlayerState::TANUKI; // ‰Šúó‘Ô‚ğƒ^ƒkƒL‚Éİ’è
+	_playerState = PlayerState::TANUKI; // åˆæœŸçŠ¶æ…‹ã‚’ã‚¿ãƒŒã‚­ã«è¨­å®š
 	_requestedTransformToHuman = false;
 	_requestedTransformToMono = false;
 	_requestedTransformToTanuki = false;
@@ -38,7 +38,7 @@ bool PlayerManager::Initialize()
 
 bool PlayerManager::Terminate()
 {
-	// ‰½‚à‚µ‚È‚¢
+	// ä½•ã‚‚ã—ãªã„
 	return true;
 }
 
@@ -75,7 +75,7 @@ void PlayerManager::TransformToTanuki()
 		return;
 	}
 
-	// Œ»İ‚Ìó‘Ô‚©‚çó‘Ô‚ğ•Û‘¶
+	// ç¾åœ¨ã®çŠ¶æ…‹ã‹ã‚‰çŠ¶æ…‹ã‚’ä¿å­˜
 	if(human && _playerState == PlayerState::HUMAN)
 	{
 		tanuki->CopyStateFrom(human);
@@ -168,7 +168,7 @@ void PlayerManager::UpdateTransformTimer(float dt)
 	_transformTimer += dt;
 	_transformTimeLimit -= dt;
 
-	// ƒ^ƒCƒ€ƒŠƒ~ƒbƒg‚ª0ˆÈ‰º‚É‚È‚Á‚½‚çƒ^ƒkƒL‚É•Ïg‚·‚é
+	// ã‚¿ã‚¤ãƒ ãƒªãƒŸãƒƒãƒˆãŒ0ä»¥ä¸‹ã«ãªã£ãŸã‚‰ã‚¿ãƒŒã‚­ã«å¤‰èº«ã™ã‚‹
 	if(_transformTimeLimit <= 0.0f)
 	{
 		_transformTimeActive = false;
@@ -231,7 +231,7 @@ void PlayerManager::StartTransformAnimation()
 	int animId = tanuki->PlayAnimation("henge", false);
 	SetTransformAnimation(animId);
 
-	// •Ïg‰¹‚ğÄ¶
+	// å¤‰èº«éŸ³ã‚’å†ç”Ÿ
 	auto henshinSound = gGlobal._soundServer->Get("2");
 	if(henshinSound && !henshinSound->IsPlay())
 	{
@@ -241,10 +241,10 @@ void PlayerManager::StartTransformAnimation()
 
 void PlayerManager::CompleteTransform()
 {
-	// ƒAƒjƒ[ƒVƒ‡ƒ“ID‚ğƒŠƒZƒbƒg
+	// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³IDã‚’ãƒªã‚»ãƒƒãƒˆ
 	_transformAnimId = -1;
 
-	// ƒŠƒNƒGƒXƒg‚ÉŠî‚Ã‚¢‚Ä•Ïg‚ğŠ®—¹
+	// ãƒªã‚¯ã‚¨ã‚¹ãƒˆã«åŸºã¥ã„ã¦å¤‰èº«ã‚’å®Œäº†
 	if(_requestedTransformToMono)
 	{
 		_requestedTransformToMono = false;
@@ -269,19 +269,19 @@ void PlayerManager::CompleteTransform()
 
 void PlayerManager::ProcessTransformRequest()
 {
-	// •ÏgƒAƒjƒ[ƒVƒ‡ƒ“Ä¶’†‚Íˆ—‚µ‚È‚¢
+	// å¤‰èº«ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³å†ç”Ÿä¸­ã¯å‡¦ç†ã—ãªã„
 	if(IsTransforming())
 	{
 		return;
 	}
 
-	// ƒŠƒNƒGƒXƒg‚ª‚È‚¢ê‡‚Íˆ—‚µ‚È‚¢
+	// ãƒªã‚¯ã‚¨ã‚¹ãƒˆãŒãªã„å ´åˆã¯å‡¦ç†ã—ãªã„
 	if(!IsTransformRequest())
 	{
 		return;
 	}
 
-	// ƒ‚ƒm‚Ö‚Ì•ÏgƒŠƒNƒGƒXƒg
+	// ãƒ¢ãƒã¸ã®å¤‰èº«ãƒªã‚¯ã‚¨ã‚¹ãƒˆ
 	if(_requestedTransformToMono)
 	{
 		_requestedTransformToMono = false;
@@ -289,7 +289,7 @@ void PlayerManager::ProcessTransformRequest()
 		return;
 	}
 
-	// lŠÔ‚Ö‚Ì•ÏgƒŠƒNƒGƒXƒg
+	// äººé–“ã¸ã®å¤‰èº«ãƒªã‚¯ã‚¨ã‚¹ãƒˆ
 	if(_requestedTransformToHuman)
 	{
 		_requestedTransformToHuman = false;
@@ -297,7 +297,7 @@ void PlayerManager::ProcessTransformRequest()
 		return;
 	}
 
-	// ƒ^ƒkƒL‚Ö‚Ì•ÏgƒŠƒNƒGƒXƒg
+	// ã‚¿ãƒŒã‚­ã¸ã®å¤‰èº«ãƒªã‚¯ã‚¨ã‚¹ãƒˆ
 	if(_requestedTransformToTanuki)
 	{
 		_requestedTransformToTanuki = false;
@@ -377,7 +377,7 @@ void PlayerManager::TransformToTanukiImmediate()
 		return;
 	}
 
-	// Œ»İ‚Ìó‘Ô‚©‚çó‘Ô‚ğ•Û‘¶
+	// ç¾åœ¨ã®çŠ¶æ…‹ã‹ã‚‰çŠ¶æ…‹ã‚’ä¿å­˜
 	if(human && _playerState == PlayerState::HUMAN)
 	{
 		tanuki->CopyStateFrom(human);

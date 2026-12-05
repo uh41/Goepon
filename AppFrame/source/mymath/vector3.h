@@ -1,8 +1,8 @@
-/*********************************************************************/
+ï»¿/*********************************************************************/
 // * \file   vector3.h
-// * \brief  ƒxƒNƒ^[3ƒNƒ‰ƒX
+// * \brief  ãƒ™ã‚¯ã‚¿ãƒ¼3ã‚¯ãƒ©ã‚¹
 // *
-// * \author —é–Ø—T‹H
+// * \author éˆ´æœ¨è£•ç¨€
 /*********************************************************************/
 
 #pragma once
@@ -23,19 +23,19 @@ public:
 		this->y = y;
 		this->z = z;
 	}
-	Vector3(const Vector3<T>&) = default;		// ƒRƒs[ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	Vector3(const Vector3<T>&) = default;		// ã‚³ãƒ”ãƒ¼ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	
 	template <typename U>
-	Vector3(const Vector3<U>& v)				// Œ^•ÏŠ·—p‚ÌƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	Vector3(const Vector3<U>& v)				// å‹å¤‰æ›ç”¨ã®ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	{ 
 		this->x = StCas<T>(v.x);
 		this->y = StCas<T>(v.y);
 		this->z = StCas<T>(v.z);
 	}
 
-	~Vector3() = default ;						// ƒfƒXƒgƒ‰ƒNƒ^
+	~Vector3() = default ;						// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
-	// ’l‚Ì‘ã“ü
+	// å€¤ã®ä»£å…¥
 	const Vector3<T>& operator = (const Vector3<T>& other)
 	{
 		this->x = other.x;
@@ -44,7 +44,7 @@ public:
 		return *this;
 	}
 
-	// ƒxƒNƒgƒ‹‚Ì‰ÁZ‘ã“ü
+	// ãƒ™ã‚¯ãƒˆãƒ«ã®åŠ ç®—ä»£å…¥
 	const Vector3<T>& operator += (const Vector3<T>& add)
 	{
 		this->x += add.x;
@@ -53,7 +53,7 @@ public:
 		return *this;
 	}
 
-	// ƒxƒNƒgƒ‹‚ÌŒ¸Z‘ã“ü
+	// ãƒ™ã‚¯ãƒˆãƒ«ã®æ¸›ç®—ä»£å…¥
 	const Vector3<T>& operator -= (const Vector3<T>& sub)
 	{
 		this->x -= sub.x;
@@ -62,7 +62,7 @@ public:
 		return *this;
 	}
 
-	// ƒxƒNƒgƒ‹‚ÌæZ‘ã“ü
+	// ãƒ™ã‚¯ãƒˆãƒ«ã®ä¹—ç®—ä»£å…¥
 	const Vector3<T>& operator *= (const T mul)
 	{
 		this->x *= mul;
@@ -71,7 +71,7 @@ public:
 		return *this;
 	}
 
-	// ƒxƒNƒgƒ‹‚ÌœZ‘ã“ü
+	// ãƒ™ã‚¯ãƒˆãƒ«ã®é™¤ç®—ä»£å…¥
 	const Vector3<T>& operator /= (const T div)
 	{
 		this->x /= div;
@@ -80,31 +80,31 @@ public:
 		return *this;
 	}
 
-	// ƒxƒNƒgƒ‹‚Ì‰ÁZ
+	// ãƒ™ã‚¯ãƒˆãƒ«ã®åŠ ç®—
 	friend Vector3<T> operator + (const Vector3<T>& left, const Vector3<T>& right)
 	{
 		return Vector3<T>(left.x + right.x, left.y + right.y, left.z + right.z);
 	}
 
-	// ƒxƒNƒgƒ‹‚ÌŒ¸Z
+	// ãƒ™ã‚¯ãƒˆãƒ«ã®æ¸›ç®—
 	friend Vector3<T> operator - (const Vector3<T>& left, const Vector3<T>& right)
 	{
 		return Vector3<T>(left.x - right.x, left.y - right.y, left.z - right.z);
 	}
 
-	// ƒxƒNƒgƒ‹‚ÌæZ
+	// ãƒ™ã‚¯ãƒˆãƒ«ã®ä¹—ç®—
 	friend Vector3<T> operator * (const Vector3<T>& left, const T right)
 	{
 		return Vector3<T>(left.x * right, left.y * right, left.z * right);
 	}
 
-	// ƒxƒNƒgƒ‹‚ÌœZ
+	// ãƒ™ã‚¯ãƒˆãƒ«ã®é™¤ç®—
 	friend Vector3<T> operator / (const Vector3<T>& left, const T right)
 	{
 		return Vector3<T>(left.x / right, left.y / right, left.z / right);
 	}
 
-	// “ñ‚Â‚ÌƒxƒNƒgƒ‹‚ª“™‚µ‚¢‚©‚Ç‚¤‚©
+	// äºŒã¤ã®ãƒ™ã‚¯ãƒˆãƒ«ãŒç­‰ã—ã„ã‹ã©ã†ã‹
 	bool operator == (const Vector3<T>& other) const
 	{
 		if(std::abs(this->x - other.x) > StCas<T>(0.01)) { return false; }
@@ -113,7 +113,7 @@ public:
 		return true;
 	}
 
-	// “ñ‚Â‚ÌƒxƒNƒgƒ‹‚ª“™‚µ‚­‚È‚¢‚©‚Ç‚¤‚©
+	// äºŒã¤ã®ãƒ™ã‚¯ãƒˆãƒ«ãŒç­‰ã—ããªã„ã‹ã©ã†ã‹
 	bool operator != (const Vector3<T>& other) const
 	{
 		if(std::abs(this->x - other.x) > StCas<T>(0.0)) { return true; }
@@ -122,7 +122,7 @@ public:
 		return false;
 	}
 
-	// ‚Ç‚¿‚ç‚©‚ÌƒxƒNƒgƒ‹‚Ì•û‚ª‘å‚«‚¢‚©‚Ç‚¤‚©(Œ´“_‚©‚ç)
+	// ã©ã¡ã‚‰ã‹ã®ãƒ™ã‚¯ãƒˆãƒ«ã®æ–¹ãŒå¤§ãã„ã‹ã©ã†ã‹(åŸç‚¹ã‹ã‚‰)
 	bool operator > (const Vector3<T>&other) const
 	{
 		return this->LengthSquare() > LengthSquare(Vector3<T>(), other);
@@ -132,20 +132,20 @@ public:
 		return this->LengthSquare() < LengthSquare(Vector3<T>(), other);
 	}
 
-	// “àÏ
-	// ‚Q‚Â‚ÌƒxƒNƒgƒ‹‚Ì“àÏ
+	// å†…ç©
+	// ï¼’ã¤ã®ãƒ™ã‚¯ãƒˆãƒ«ã®å†…ç©
 	static const T Dot(const Vector3<T>&v1, const Vector3<T>&v2)
 	{
 		return v1.x * v2.x + v1.y * v2.y + v1.z * v2.z;
 	}
-	// ƒxƒNƒgƒ‹©g‚Æ‚Ì“àÏ
+	// ãƒ™ã‚¯ãƒˆãƒ«è‡ªèº«ã¨ã®å†…ç©
 	const T Dot(const Vector3<T>&v) const
 	{
 		return Dot(*this, v);
 	}
 
-	// ŠOÏ
-	// ‚Q‚Â‚ÌƒxƒNƒgƒ‹‚ÌŠOÏ
+	// å¤–ç©
+	// ï¼’ã¤ã®ãƒ™ã‚¯ãƒˆãƒ«ã®å¤–ç©
 	static const Vector3<T> Cross(const Vector3<T>&v1, const Vector3<T>&v2)
 	{
 		Vector3 result;
@@ -154,61 +154,61 @@ public:
 		result.z = v1.x * v2.y - v1.y * v2.x;
 		return result;
 	}
-	// ƒxƒNƒgƒ‹©g‚Æ‚ÌŠOÏ
+	// ãƒ™ã‚¯ãƒˆãƒ«è‡ªèº«ã¨ã®å¤–ç©
 	const Vector3<T> Cross(const Vector3<T>&v) const
 	{
 		return Cross(*this, v);
 	}
 
-	// ƒxƒNƒgƒ‹‚Ì’·‚³
-	// ƒxƒNƒgƒ‹©g‚Ì’·‚³
+	// ãƒ™ã‚¯ãƒˆãƒ«ã®é•·ã•
+	// ãƒ™ã‚¯ãƒˆãƒ«è‡ªèº«ã®é•·ã•
 	const T Length() const
 	{
 		return sqrt(Dot(*this, *this));
 	}
-	// ‚Q“_ŠÔ‚Ì‹——£
+	// ï¼’ç‚¹é–“ã®è·é›¢
 	static T Length(const Vector3<T>& v1, const Vector3<T>& v2)
 	{
 		return Vector3<T>(v1 - v2).Length();
 	}
 
-	// ƒxƒNƒgƒ‹‚Ì’·‚³‚Ì“ñæ
-	// ƒxƒNƒgƒ‹©g‚Ì’·‚³‚Ì“ñæ
+	// ãƒ™ã‚¯ãƒˆãƒ«ã®é•·ã•ã®äºŒä¹—
+	// ãƒ™ã‚¯ãƒˆãƒ«è‡ªèº«ã®é•·ã•ã®äºŒä¹—
 	const T LengthSquare() const
 	{
 		return Dot(*this, *this);
 	}
-	// ‚Q“_ŠÔ‚Ì‹——£‚Ì“ñæ
+	// ï¼’ç‚¹é–“ã®è·é›¢ã®äºŒä¹—
 	static T LengthSquare(const Vector3<T>& v1, const Vector3<T>& v2)
 	{
 		return Vector3<T>(v1 - v2).LengthSquare();
 	}
 
-	// ³‹K‰»
-	// ³‹K‰»‚³‚ê‚½ƒxƒNƒgƒ‹‚ğ•Ô‚·
+	// æ­£è¦åŒ–
+	// æ­£è¦åŒ–ã•ã‚ŒãŸãƒ™ã‚¯ãƒˆãƒ«ã‚’è¿”ã™
 	Vector3<T> Normalized() const
 	{
 		return *this / Length();
 	}
-	// ©g‚ğ³‹K‰»‚·‚é
+	// è‡ªèº«ã‚’æ­£è¦åŒ–ã™ã‚‹
 	void Normalize()
 	{
 		*this /= Length();
 	}
 
-	// d“_
+	// é‡ç‚¹
 	static Vector3<T> Emphasis(const Vector3<T> ver1, const Vector3<T> ver2, const Vector3<T> ver3)
 	{
 		return (ver1 + ver2 + ver3) / T(3);
 	}
 
-	// üŒ`•âŠÔ
+	// ç·šå½¢è£œé–“
 	static Vector3<T> Lerp(const Vector3<T>& start, const Vector3<T>& end, T t)
 	{
 		return start + (end - start) * t;
 	}
 
-	// ƒxƒNƒgƒ‹‚Ì“™’l”»’è
+	// ãƒ™ã‚¯ãƒˆãƒ«ã®ç­‰å€¤åˆ¤å®š
 	static T Equal(const Vector3<T>& left, const Vector3<T>& right, T dist)
 	{
 		return LengthSquare(left, right) < (dist * dist);
@@ -217,7 +217,7 @@ public:
 
 namespace vec
 {
-	using Vec3 = Vector3<float>;		// Vector3‚ÌfloatŒ^
-	using Vec3i = Vector3<int>;			// Vector3‚ÌintŒ^
-	using Vec3d = Vector3<double>;		// Vector3‚ÌdoubleŒ^
+	using Vec3 = Vector3<float>;		// Vector3ã®floatå‹
+	using Vec3i = Vector3<int>;			// Vector3ã®intå‹
+	using Vec3d = Vector3<double>;		// Vector3ã®doubleå‹
 }

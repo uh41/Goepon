@@ -56,7 +56,6 @@
     <ClCompile Include="source\treasureeffect.cpp" />
     <ClCompile Include="source\uihp.cpp" />
     <ClCompile Include="source\walkeffect.cpp" />
-    <ClCompile Include="source\ModeGameClearLoad.cpp" />
     <ClCompile Include="source\enemysoundmanager.cpp" />
     <ClCompile Include="source\modegameload.cpp" />
     <ClCompile Include="source\CinematicCamera.cpp">
@@ -247,18 +246,10 @@
     <ClCompile Include="source\Map3.cpp" />
     <ClCompile Include="source\TreasureBase.cpp" />
     <ClCompile Include="source\treasureopenui.cpp" />
-    <ClCompile Include="source\shirimochieffect.cpp" />
-    <ClCompile Include="source\tutorial.cpp" />
     <ClCompile Include="source\TreasureRapidFire.cpp">
       <Filter>ソースファイル</Filter>
     </ClCompile>
-    <ClCompile Include="source\modecredit.cpp" />
     <ClCompile Include="source\ModeGameCinematicCamera.cpp" />
-    <ClCompile Include="source\savepoint.cpp" />
-    <ClCompile Include="source\savemanager.cpp" />
-    <ClCompile Include="source\savepointeffect.cpp" />
-    <ClCompile Include="source\makimonogeteffect.cpp" />
-    <ClCompile Include="source\goaleffect.cpp" />
     <ClCompile Include="source\modeGameCinematic.cpp" />
     <ClCompile Include="source\UiMakimonoCnt.cpp">
       <Filter>ソースファイル\UI関連\巻物の所持数</Filter>
@@ -288,16 +279,53 @@
       <Filter>ソースファイル\UI関連\お宝状況</Filter>
     </ClCompile>
     <ClCompile Include="source\uibase.cpp" />
-    <ClCompile Include="source\PlayerFactory.cpp" />
-    <ClCompile Include="source\effectmanager.cpp" />
-    <ClCompile Include="source\markermanager.cpp" />
-    <ClCompile Include="source\playermanager.cpp" />
-    <ClCompile Include="source\playerform.cpp" />
     <ClCompile Include="source\stuneffect.cpp">
       <Filter>ソースファイル\モードゲーム\エフェクトベース\スタンエフェクト</Filter>
     </ClCompile>
     <ClCompile Include="source\treasureopen.cpp">
       <Filter>ソースファイル\モードゲーム\エフェクトベース\お宝開きエフェクト</Filter>
+    </ClCompile>
+    <ClCompile Include="source\effectmanager.cpp">
+      <Filter>ソースファイル\モードゲーム\エフェクトベース\エフェクト管理</Filter>
+    </ClCompile>
+    <ClCompile Include="source\goaleffect.cpp">
+      <Filter>ソースファイル\モードゲーム\エフェクトベース\ゴールエフェクト</Filter>
+    </ClCompile>
+    <ClCompile Include="source\makimonogeteffect.cpp">
+      <Filter>ソースファイル\モードゲーム\エフェクトベース\巻物取得エフェクト</Filter>
+    </ClCompile>
+    <ClCompile Include="source\savepointeffect.cpp">
+      <Filter>ソースファイル\モードゲーム\エフェクトベース\セーブポイントエフェクト</Filter>
+    </ClCompile>
+    <ClCompile Include="source\shirimochieffect.cpp">
+      <Filter>ソースファイル\モードゲーム\エフェクトベース\尻もちエフェクト</Filter>
+    </ClCompile>
+    <ClCompile Include="source\markermanager.cpp">
+      <Filter>ソースファイル\マーカー管理</Filter>
+    </ClCompile>
+    <ClCompile Include="source\modecredit.cpp">
+      <Filter>ソースファイル\スタッフロール</Filter>
+    </ClCompile>
+    <ClCompile Include="source\ModeGameClearLoad.cpp">
+      <Filter>ソースファイル\モードゲーム\クリア時のロード</Filter>
+    </ClCompile>
+    <ClCompile Include="source\PlayerFactory.cpp">
+      <Filter>ソースファイル\モードゲーム\プレイヤーベース\プレイヤーファクトリー</Filter>
+    </ClCompile>
+    <ClCompile Include="source\playerform.cpp">
+      <Filter>ソースファイル\モードゲーム\プレイヤーベース\プレイヤー状態変化</Filter>
+    </ClCompile>
+    <ClCompile Include="source\playermanager.cpp">
+      <Filter>ソースファイル\モードゲーム\プレイヤーベース\プレイヤー管理</Filter>
+    </ClCompile>
+    <ClCompile Include="source\savemanager.cpp">
+      <Filter>ソースファイル\セーブ管理</Filter>
+    </ClCompile>
+    <ClCompile Include="source\savepoint.cpp">
+      <Filter>ソースファイル\モードゲーム\セーブポイント</Filter>
+    </ClCompile>
+    <ClCompile Include="source\tutorial.cpp">
+      <Filter>ソースファイル\モードゲーム\チュートリアル</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -346,8 +374,6 @@
     <ClInclude Include="source\enemymove.h" />
     <ClInclude Include="source\movepointcontroll.h" />
     <ClInclude Include="source\nakieffect.h" />
-    <ClInclude Include="source\objectbase.h" />
-    <ClInclude Include="source\ObjectServer.h" />
     <ClInclude Include="source\player.h" />
     <ClInclude Include="source\playerbase.h" />
     <ClInclude Include="source\playermono.h" />
@@ -359,7 +385,6 @@
     <ClInclude Include="source\treasureeffect.h" />
     <ClInclude Include="source\uihp.h" />
     <ClInclude Include="source\walkeffect.h" />
-    <ClInclude Include="source\ModeGameClearLoad.h" />
     <ClInclude Include="source\Map2.h">
       <Filter>ヘッダーファイル\モードゲーム\マップベース\マップ2</Filter>
     </ClInclude>
@@ -369,18 +394,7 @@
     <ClInclude Include="source\Map3.h" />
     <ClInclude Include="source\TreasureBase.h" />
     <ClInclude Include="source\treasureopenui.h" />
-    <ClInclude Include="source\shirimochieffect.h" />
-    <ClInclude Include="source\tutorial.h" />
     <ClInclude Include="source\TreasureRapidFire.h">
-      <Filter>ヘッダーファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="source\modecredit.h" />
-    <ClInclude Include="source\savepoint.h" />
-    <ClInclude Include="source\savemanager.h" />
-    <ClInclude Include="source\savepointeffect.h" />
-    <ClInclude Include="source\makimonogeteffect.h" />
-    <ClInclude Include="source\goaleffect.h" />
-    <ClInclude Include="source\treasureopen.h">
       <Filter>ヘッダーファイル</Filter>
     </ClInclude>
     <ClInclude Include="source\UiMakimonoCnt.h">
@@ -413,14 +427,62 @@
     <ClInclude Include="source\TitleTanuki.h">
       <Filter>ヘッダーファイル\タイトル\ゴエポン_タイトル用</Filter>
     </ClInclude>
-    <ClInclude Include="source\PlayerFactory.h" />
-    <ClInclude Include="source\effectmanager.h" />
-    <ClInclude Include="source\effectpool.h" />
-    <ClInclude Include="source\markermanager.h" />
-    <ClInclude Include="source\playermanager.h" />
-    <ClInclude Include="source\playerform.h" />
     <ClInclude Include="source\stuneffect.h">
       <Filter>ヘッダーファイル\モードゲーム\エフェクトベース\スタンエフェクト</Filter>
+    </ClInclude>
+    <ClInclude Include="source\treasureopen.h">
+      <Filter>ヘッダーファイル\モードゲーム\エフェクトベース\お宝開きエフェクト</Filter>
+    </ClInclude>
+    <ClInclude Include="source\effectmanager.h">
+      <Filter>ヘッダーファイル\モードゲーム\エフェクトベース\エフェクト管理</Filter>
+    </ClInclude>
+    <ClInclude Include="source\effectpool.h">
+      <Filter>ヘッダーファイル\モードゲーム\エフェクトベース\エフェクトプール</Filter>
+    </ClInclude>
+    <ClInclude Include="source\goaleffect.h">
+      <Filter>ヘッダーファイル\モードゲーム\エフェクトベース\ゴールエフェクト</Filter>
+    </ClInclude>
+    <ClInclude Include="source\makimonogeteffect.h">
+      <Filter>ヘッダーファイル\モードゲーム\エフェクトベース\巻物取得エフェクト</Filter>
+    </ClInclude>
+    <ClInclude Include="source\savepointeffect.h">
+      <Filter>ヘッダーファイル\モードゲーム\エフェクトベース\セーブポイント</Filter>
+    </ClInclude>
+    <ClInclude Include="source\shirimochieffect.h">
+      <Filter>ヘッダーファイル\モードゲーム\エフェクトベース\尻もちエフェクト</Filter>
+    </ClInclude>
+    <ClInclude Include="source\markermanager.h">
+      <Filter>ヘッダーファイル\マーカー管理</Filter>
+    </ClInclude>
+    <ClInclude Include="source\modecredit.h">
+      <Filter>ヘッダーファイル\スタッフロール</Filter>
+    </ClInclude>
+    <ClInclude Include="source\ModeGameClearLoad.h">
+      <Filter>ヘッダーファイル\モードゲーム\クリア時のロード</Filter>
+    </ClInclude>
+    <ClInclude Include="source\objectbase.h">
+      <Filter>ヘッダーファイル\オブジェクトベース</Filter>
+    </ClInclude>
+    <ClInclude Include="source\ObjectServer.h">
+      <Filter>ヘッダーファイル\オブジェクトベース\オブジェクトサーバー</Filter>
+    </ClInclude>
+    <ClInclude Include="source\PlayerFactory.h">
+      <Filter>ヘッダーファイル\モードゲーム\プレイヤーベース\プレイヤーファクトリー</Filter>
+    </ClInclude>
+    <ClInclude Include="source\playerform.h">
+      <Filter>ヘッダーファイル\モードゲーム\プレイヤーベース\プレイヤー状態変化</Filter>
+    </ClInclude>
+    <ClInclude Include="source\playermanager.h">
+      <Filter>ヘッダーファイル\モードゲーム\プレイヤーベース\プレイヤー管理</Filter>
+    </ClInclude>
+    <ClInclude Include="source\savemanager.h">
+      <Filter>ヘッダーファイル\セーブ管理</Filter>
+    </ClInclude>
+    <ClInclude Include="source\savepoint.h">
+      <Filter>ヘッダーファイル\モードゲーム\セーブポイント</Filter>
+    </ClInclude>
+    <ClInclude Include="source\tutorial.h">
+      <Filter>ヘッダーファイル\モードゲーム\チュートリアル</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -628,9 +690,6 @@
     <Filter Include="ソースファイル\モードゲーム\キャラベース">
       <UniqueIdentifier>{c8eb3654-0123-4fcb-9083-832fbf5cf9d8}</UniqueIdentifier>
     </Filter>
-    <Filter Include="ソースファイル\モードゲーム\影">
-      <UniqueIdentifier>{102997b9-9228-4c78-a51b-38fd3d040911}</UniqueIdentifier>
-    </Filter>
     <Filter Include="ソースファイル\モードゲーム\敵ベース">
       <UniqueIdentifier>{00a31369-a44b-4919-bf34-0397372eaae4}</UniqueIdentifier>
     </Filter>
@@ -648,9 +707,6 @@
     </Filter>
     <Filter Include="ソースファイル\モードゲーム\敵ベース\音検知管理">
       <UniqueIdentifier>{12765782-8986-47b7-b9df-7dd89a202289}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="ソースファイル\モードゲーム\敵ベース\音検知センサー">
-      <UniqueIdentifier>{8e65d835-8994-4cc6-a517-3d0a984a49b4}</UniqueIdentifier>
     </Filter>
     <Filter Include="ソースファイル\モードゲーム\ゴール">
       <UniqueIdentifier>{eebc1f32-3334-43fb-b52a-d44ce2dbfb8b}</UniqueIdentifier>
@@ -772,17 +828,11 @@
     <Filter Include="ヘッダーファイル\モードゲーム\エフェクトベース">
       <UniqueIdentifier>{1f4e4a52-554b-4a8d-b006-0d49dca80211}</UniqueIdentifier>
     </Filter>
-    <Filter Include="ヘッダーファイル\モードゲーム\エフェクトベース\汗エフェクト">
-      <UniqueIdentifier>{36a59092-7674-4fd7-8f61-3d0c7dbf5e56}</UniqueIdentifier>
-    </Filter>
     <Filter Include="ヘッダーファイル\モードゲーム\カメラ">
       <UniqueIdentifier>{27443f31-9cf3-41ca-9ce1-a7c3fda248de}</UniqueIdentifier>
     </Filter>
     <Filter Include="ヘッダーファイル\モードゲーム\キャラベース">
       <UniqueIdentifier>{e6749612-5d4a-43ec-adea-645c06231d4c}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="ヘッダーファイル\モードゲーム\影">
-      <UniqueIdentifier>{dbdc785d-b3fb-40bf-b193-8727ab292077}</UniqueIdentifier>
     </Filter>
     <Filter Include="ヘッダーファイル\モードゲーム\エフェクトベース\ドヤエフェクト">
       <UniqueIdentifier>{400e080a-4fc0-43b3-b64f-b0d7431452a6}</UniqueIdentifier>
@@ -1014,6 +1064,102 @@
     </Filter>
     <Filter Include="ソースファイル\モードゲーム\エフェクトベース\お宝開きエフェクト">
       <UniqueIdentifier>{6312f554-8bbb-4d22-a4e2-165c2766c9bf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダーファイル\モードゲーム\エフェクトベース\お宝開きエフェクト">
+      <UniqueIdentifier>{9db836a4-9f2a-4819-bcd8-d6c2c1063f2f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダーファイル\モードゲーム\エフェクトベース\エフェクト管理">
+      <UniqueIdentifier>{4f8ba637-eb93-4f07-9592-fc044443f23b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソースファイル\モードゲーム\エフェクトベース\エフェクト管理">
+      <UniqueIdentifier>{9860d980-1662-4c0a-8bce-8174bfa7bb0e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダーファイル\モードゲーム\エフェクトベース\エフェクトプール">
+      <UniqueIdentifier>{44d70fee-c6aa-41a8-a6dc-167ee3653c2b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダーファイル\モードゲーム\エフェクトベース\ゴールエフェクト">
+      <UniqueIdentifier>{89118a09-cb61-465a-a4f1-f8494db7ca7f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソースファイル\モードゲーム\エフェクトベース\ゴールエフェクト">
+      <UniqueIdentifier>{cb5ccbc5-afba-40fc-8fd9-b45151c991d0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソースファイル\モードゲーム\エフェクトベース\巻物取得エフェクト">
+      <UniqueIdentifier>{8fb99e8b-018a-4de8-a8df-ec5b23701cb3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダーファイル\モードゲーム\エフェクトベース\巻物取得エフェクト">
+      <UniqueIdentifier>{2dea375d-d73c-40ae-a514-63b8718df7f2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソースファイル\モードゲーム\エフェクトベース\セーブポイントエフェクト">
+      <UniqueIdentifier>{aeed8d02-a0e7-42ee-a2bb-27940e1851c5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダーファイル\モードゲーム\エフェクトベース\セーブポイント">
+      <UniqueIdentifier>{ddcc6293-be95-4faf-9253-da911f239a7f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソースファイル\モードゲーム\エフェクトベース\尻もちエフェクト">
+      <UniqueIdentifier>{70a6c5f5-2dd9-4f44-a00c-c057a1d9dbc7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダーファイル\モードゲーム\エフェクトベース\尻もちエフェクト">
+      <UniqueIdentifier>{5f7c3cbe-65a4-4d86-b171-a215ecb7313c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダーファイル\マーカー管理">
+      <UniqueIdentifier>{9c615a02-5bb3-41fa-ab2a-4c7a516bfdcd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソースファイル\マーカー管理">
+      <UniqueIdentifier>{9ef2c64e-e6a3-4c56-bb24-154a3a1ac79f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダーファイル\スタッフロール">
+      <UniqueIdentifier>{ad6285a3-c34e-4284-bd95-ad95d781803b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソースファイル\スタッフロール">
+      <UniqueIdentifier>{abf13d80-6ed9-4c8f-af51-c8f2cac0c593}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダーファイル\モードゲーム\クリア時のロード">
+      <UniqueIdentifier>{4c37347e-2acb-4f27-8a9b-714f395ca396}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソースファイル\モードゲーム\クリア時のロード">
+      <UniqueIdentifier>{07bc554a-873b-471b-9e82-edb2072d2a4e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダーファイル\オブジェクトベース">
+      <UniqueIdentifier>{05aacc77-c1d8-4319-b17e-9cdb5276e228}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダーファイル\オブジェクトベース\オブジェクトサーバー">
+      <UniqueIdentifier>{be9c036a-d94b-48ca-9dbe-b334cae47045}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダーファイル\モードゲーム\プレイヤーベース\プレイヤーファクトリー">
+      <UniqueIdentifier>{af0065a7-6955-4050-8754-6b511767c6bb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソースファイル\モードゲーム\プレイヤーベース\プレイヤーファクトリー">
+      <UniqueIdentifier>{e9fb6597-b65f-4c20-ba27-62e159ce532d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダーファイル\モードゲーム\プレイヤーベース\プレイヤー状態変化">
+      <UniqueIdentifier>{88235c1b-7fad-4a30-a5c3-4d623e42a5ac}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソースファイル\モードゲーム\プレイヤーベース\プレイヤー状態変化">
+      <UniqueIdentifier>{687504f5-a0ec-4aa3-afc8-e610a0099b9f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダーファイル\モードゲーム\プレイヤーベース\プレイヤー管理">
+      <UniqueIdentifier>{655907ea-9c58-4e36-afcb-287bb86b4fab}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソースファイル\モードゲーム\プレイヤーベース\プレイヤー管理">
+      <UniqueIdentifier>{4d491ac6-8018-46ce-995d-d492c6d2f0de}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダーファイル\セーブ管理">
+      <UniqueIdentifier>{7c3ca659-19ff-4ec2-9b82-3e48240814fe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソースファイル\セーブ管理">
+      <UniqueIdentifier>{2e4939a7-8f1d-49d7-b5da-18d003544894}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダーファイル\モードゲーム\セーブポイント">
+      <UniqueIdentifier>{b5bd9fa4-4c79-44ae-9ce1-7736f51fb522}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソースファイル\モードゲーム\セーブポイント">
+      <UniqueIdentifier>{4eecb80e-a36d-41ba-97fc-38bb9624755f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダーファイル\モードゲーム\チュートリアル">
+      <UniqueIdentifier>{92f54975-6eb4-4abb-9404-f77ee743d523}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソースファイル\モードゲーム\チュートリアル">
+      <UniqueIdentifier>{ae38c78a-1b2f-4be0-aaa3-e6a5378e0600}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>

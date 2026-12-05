@@ -1,8 +1,8 @@
-/*********************************************************************/
+ï»¿/*********************************************************************/
 // * \file   findeffect.h
-// * \brief  Œ©‚Â‚¯‚½ŠçƒGƒtƒFƒNƒgƒNƒ‰ƒX
+// * \brief  è¦‹ã¤ã‘ãŸé¡”ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚¯ãƒ©ã‚¹
 // *
-// * \author —é–Ø—T‹H
+// * \author éˆ´æœ¨è£•ç¨€
 /*********************************************************************/
 
 #pragma once
@@ -21,15 +21,15 @@ public:
 	virtual bool Process() override;
 	virtual bool Render() override;
 
-	virtual bool StopPlaying() override;// ƒGƒtƒFƒNƒg’â~
+	virtual bool StopPlaying() override;// ã‚¨ãƒ•ã‚§ã‚¯ãƒˆåœæ­¢
 
-	// “G‚ÌƒŠƒXƒg‚ğİ’è
+	// æ•µã®ãƒªã‚¹ãƒˆã‚’è¨­å®š
 	void SetEnemy(at::vspc<EnemyBase> enemy) { _enemy = enemy; }
 
-	void PlayOnce(EnemyBase* enemy); // “G‚²‚Æ‚ÉƒGƒtƒFƒNƒg‚ğÄ¶‚·‚é
+	void PlayOnce(EnemyBase* enemy); // æ•µã”ã¨ã«ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’å†ç”Ÿã™ã‚‹
 
 protected:
 	at::vspc<EnemyBase> _enemy;
-	at::umtc<EnemyBase*, int> _playHandleMap;// “G‚²‚Æ‚ÌƒGƒtƒFƒNƒg
+	at::umtc<EnemyBase*, int> _playHandleMap;// æ•µã”ã¨ã®ã‚¨ãƒ•ã‚§ã‚¯ãƒˆ
 };
 

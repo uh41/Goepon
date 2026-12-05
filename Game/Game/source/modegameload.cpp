@@ -1,3 +1,10 @@
+ï»¿/*********************************************************************/
+// * \file   modegameload.cpp
+// * \brief  ã‚²ãƒ¼ãƒ ã‚’èª­ã¿è¾¼ã‚€ã‚¯ãƒ©ã‚¹
+// *
+// * \author éˆ´æœ¨è£•ç¨€
+/*********************************************************************/
+
 #include "modegameload.h"
 #include "modegame.h"
 
@@ -60,7 +67,7 @@ bool ModeGameLoad::Process()
 {
 	base::Process();
 
-	// ƒGƒtƒFƒNƒg‚ªƒ[ƒhÏ‚İ‚ÅAÄ¶‚ª’â~‚µ‚Ä‚¢‚éê‡‚ÍÄ“xÄ¶
+	// ã‚¨ãƒ•ã‚§ã‚¯ãƒˆãŒãƒ­ãƒ¼ãƒ‰æ¸ˆã¿ã§ã€å†ç”ŸãŒåœæ­¢ã—ã¦ã„ã‚‹å ´åˆã¯å†åº¦å†ç”Ÿ
 	auto em = EffekseerManager::GetInstance();
 	if(em && _effectHandle != -1)
 	{
@@ -73,22 +80,22 @@ bool ModeGameLoad::Process()
 		}
 	}
 
-	// ‚Ü‚¾ƒQ[ƒ€‚ª‹‚È‚¯‚ê‚Î’Ç‰Ái1‰ñ‚¾‚¯j
+	// ã¾ã ã‚²ãƒ¼ãƒ ãŒå±…ãªã‘ã‚Œã°è¿½åŠ ï¼ˆ1å›ã ã‘ï¼‰
 	ModeBase* gameBase = ModeServer::GetInstance()->Get("game");
 	if(gameBase == nullptr)
 	{
 		if(GetASyncLoadNum() == 0)
 		{
-			// ’Ç‰Á’¼Œã‚É ProcessInit ‚ğŒÄ‚ñ‚Å‘¦ Initialize ‚³‚¹‚éiModeGameOverLoad ‚Æ“¯—l‚Ìˆµ‚¢j
+			// è¿½åŠ ç›´å¾Œã« ProcessInit ã‚’å‘¼ã‚“ã§å³æ™‚ Initialize ã•ã›ã‚‹ï¼ˆModeGameOverLoad ã¨åŒæ§˜ã®æ‰±ã„ï¼‰
 			auto* newGame = new ModeGame();
 			ModeServer::GetInstance()->Add(newGame, 0, "game");
-			ModeServer::GetInstance()->Process(); // ‚±‚±‚Å Initialize ‚ğÀs‚µA“¯ƒtƒŒ[ƒ€‚ÅŠmÀ‚É“o˜^‚³‚ê‚é‚æ‚¤‚É‚·‚é
+			ModeServer::GetInstance()->Process(); // ã“ã“ã§ Initialize ã‚’å®Ÿè¡Œã—ã€åŒãƒ•ãƒ¬ãƒ¼ãƒ ã§ç¢ºå®Ÿã«ç™»éŒ²ã•ã‚Œã‚‹ã‚ˆã†ã«ã™ã‚‹
 			ModeServer::GetInstance()->Render();
 		}
 		return true;
 	}
 
-	// ƒQ[ƒ€‚ª 1 ‰ñ‚Å‚à Render Ï‚İ‚È‚çƒ[ƒh‚ğÁ‚·
+	// ã‚²ãƒ¼ãƒ ãŒ 1 å›ã§ã‚‚ Render æ¸ˆã¿ãªã‚‰ãƒ­ãƒ¼ãƒ‰ã‚’æ¶ˆã™
 	auto* game = dynamic_cast<ModeGame*>(gameBase);
 	if(game != nullptr && game->HasRenderOnce())
 	{

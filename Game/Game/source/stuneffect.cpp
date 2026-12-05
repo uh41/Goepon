@@ -1,8 +1,8 @@
-/*********************************************************************/
+ï»¿/*********************************************************************/
 // * \file   stuneffect.cpp
-// * \brief  ƒXƒ^ƒ“ƒGƒtƒFƒNƒgƒNƒ‰ƒX
+// * \brief  ã‚¹ã‚¿ãƒ³ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚¯ãƒ©ã‚¹
 // *
-// * \author —é–Ø—T‹H
+// * \author éˆ´æœ¨è£•ç¨€
 /*********************************************************************/
 
 
@@ -25,17 +25,17 @@ bool StunEffect::Terminate()
 {
 	base::Terminate();
 
-	// ƒGƒtƒFƒNƒg‚ÌƒŠƒ\[ƒX‚ğ‰ğ•ú
+	// ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®ãƒªã‚½ãƒ¼ã‚¹ã‚’è§£æ”¾
 	auto em = EffekseerManager::GetInstance();
 	if(em && _handle != -1)
 	{
-		em->DeleteEffect(_handle);   // ƒGƒtƒFƒNƒg‚ÌƒŠƒ\[ƒX‚ğ‰ğ•ú
+		em->DeleteEffect(_handle);   // ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã®ãƒªã‚½ãƒ¼ã‚¹ã‚’è§£æ”¾
 		_handle = -1;
 		_playHandle = -1;
 	}
 
-	StopPlaying(); // Ä¶’†‚ÌƒGƒtƒFƒNƒg‚ğ’â~
-	StopMultiEffect(); // •¡”Ä¶’†‚ÌƒGƒtƒFƒNƒg‚à’â~
+	StopPlaying(); // å†ç”Ÿä¸­ã®ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’åœæ­¢
+	StopMultiEffect(); // è¤‡æ•°å†ç”Ÿä¸­ã®ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚‚åœæ­¢
 	return true;
 }
 
@@ -52,14 +52,14 @@ void StunEffect::PlayEffect(const vec::Vec3& pos)
 		return;
 	}
 
-	// Ä¶’†‚È‚çuÄ¶‚µ’¼‚³‚¸vˆÊ’u‚¾‚¯’Ç]‚³‚¹‚é
+	// å†ç”Ÿä¸­ãªã‚‰ã€Œå†ç”Ÿã—ç›´ã•ãšã€ä½ç½®ã ã‘è¿½å¾“ã•ã›ã‚‹
 	if(_playHandle != -1)
 	{
 		em->SetPosEffect(_playHandle, pos);
 		return;
 	}
 
-	// –¢Ä¶‚È‚çŠJn
+	// æœªå†ç”Ÿãªã‚‰é–‹å§‹
 	_playHandle = em->PlayEffect3DPos(_handle, pos);
 }
 
@@ -76,7 +76,7 @@ bool StunEffect::PlayeMultiEffect(const at::vet<vec::Vec3>& positions)
 		return false;
 	}
 
-	StopMultiEffect(); // Šù‚ÉÄ¶’†‚ÌƒGƒtƒFƒNƒg‚ª‚ ‚ê‚Î’â~
+	StopMultiEffect(); // æ—¢ã«å†ç”Ÿä¸­ã®ã‚¨ãƒ•ã‚§ã‚¯ãƒˆãŒã‚ã‚Œã°åœæ­¢
 
 	for(auto& pos : positions)
 	{

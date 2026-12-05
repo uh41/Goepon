@@ -1,4 +1,4 @@
-#include "modescenariobase.h"
+ï»¿#include "modescenariobase.h"
 #include "mymath.h"
 
 ModeScenarioBase::ModeScenarioBase()
@@ -28,11 +28,11 @@ bool ModeScenarioBase::Terminate()
 	if (_soundServer)
 	{
 		_soundServer->Clear();
-		_soundServer = nullptr;  // nullptr‚ÉƒZƒbƒg
+		_soundServer = nullptr;  // nullptrã«ã‚»ãƒƒãƒˆ
 	}
-	_se = nullptr;  // nullptr‚ÉƒZƒbƒg
+	_se = nullptr;  // nullptrã«ã‚»ãƒƒãƒˆ
 
-	// ƒy[ƒW‚Ì‰æ‘œƒŠƒ\[ƒX‚ğ‰ğ•ú
+	// ãƒšãƒ¼ã‚¸ã®ç”»åƒãƒªã‚½ãƒ¼ã‚¹ã‚’è§£æ”¾
 	for (auto& page : _page)
 	{
 		if (page.handle != -1)
@@ -50,7 +50,7 @@ bool ModeScenarioBase::Terminate()
 
 bool ModeScenarioBase::Process()
 {
-	// ƒTƒEƒ“ƒhXV
+	// ã‚µã‚¦ãƒ³ãƒ‰æ›´æ–°
 	_soundServer->Update();
 	return true;
 }
@@ -72,7 +72,7 @@ void ModeScenarioBase::ChangePage(int pageNo)
 		0,
 		StCas<int>(_page.size()) - 1,
 		oldPageNo + pageNo
-	);// ”ÍˆÍ“à‚Éû‚ß‚é
+	);// ç¯„å›²å†…ã«åã‚ã‚‹
 
 	if(nextpage == oldPageNo)
 	{
@@ -81,17 +81,17 @@ void ModeScenarioBase::ChangePage(int pageNo)
 
 	_pageNo = nextpage;
 
-	// ƒ{ƒCƒXÄ¶
+	// ãƒœã‚¤ã‚¹å†ç”Ÿ
 	if(_soundServer)
 	{
 		_soundServer->StopType(soundserver::SoundItemBase::TYPE::VOICE);
 		_se = nullptr;
 
-		if(!_page[_pageNo].voiceFile.empty())		// ƒ{ƒCƒXƒtƒ@ƒCƒ‹‚ª‚ ‚éê‡
+		if(!_page[_pageNo].voiceFile.empty())		// ãƒœã‚¤ã‚¹ãƒ•ã‚¡ã‚¤ãƒ«ãŒã‚ã‚‹å ´åˆ
 		{
-			_se = std::make_shared<soundserver::SoundItemSE>(_page[_pageNo].voiceFile);// ƒ{ƒCƒXì¬
-			_soundServer->Add("se", _se);// ƒTƒEƒ“ƒhƒT[ƒo[‚É’Ç‰Á
-			_se->Play();// ƒ{ƒCƒXÄ¶
+			_se = std::make_shared<soundserver::SoundItemSE>(_page[_pageNo].voiceFile);// ãƒœã‚¤ã‚¹ä½œæˆ
+			_soundServer->Add("se", _se);// ã‚µã‚¦ãƒ³ãƒ‰ã‚µãƒ¼ãƒãƒ¼ã«è¿½åŠ 
+			_se->Play();// ãƒœã‚¤ã‚¹å†ç”Ÿ
 		}
 	}
 }

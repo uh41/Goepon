@@ -2,7 +2,7 @@
 // * \file   winmain.cpp
 // * \brief  DXライブラリ用 WinMain
 // *
-// * \author 鈴木裕稀
+// * \author 授業、鈴木裕稀、石森虹大
 /*********************************************************************/
 
 /*
@@ -14,7 +14,6 @@
 //
 
 #include "../appframe.h"
-//#include <pybind11/pybind11.h>
 #define _CRTDBG_MAP_ALLOC
 #include <stdlib.h>
 #include <crtdbg.h>

@@ -1,26 +1,27 @@
-/*********************************************************************/
+ï»¿/*********************************************************************/
 // * \file   enemysoundmanager.cpp
-// * \brief  ‰¹ŠÇ—ƒ}ƒl[ƒWƒƒ[ƒNƒ‰ƒX
+// * \brief  éŸ³ç®¡ç†ãƒãƒãƒ¼ã‚¸ãƒ£ãƒ¼ã‚¯ãƒ©ã‚¹
 // *
-// * \author s‘º‹`t
+// * \author å¸‚æ‘ç¾©æ˜¥
 /*********************************************************************/
+
 #include "enemysoundmanager.h"
 #include "enemybase.h"
 
-// ƒVƒ“ƒOƒ‹ƒgƒ“ƒCƒ“ƒXƒ^ƒ“ƒX‚Ìæ“¾
+// ã‚·ãƒ³ã‚°ãƒ«ãƒˆãƒ³ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã®å–å¾—
 EnemySoundManager* EnemySoundManager::GetInstance()
 {
 	static EnemySoundManager instance;
 	return &instance;
 }
 
-// ‰¹‚ğ”­¶‚³‚¹‚éŠÖ”
+// éŸ³ã‚’ç™ºç”Ÿã•ã›ã‚‹é–¢æ•°
 void EnemySoundManager::EmitSound(const vec::Vec3& pos, int soundLevel, float maxRad, float speed, uint32_t emitterId)
 {
 	Wave* wave = nullptr;
 	for(auto&& w : _wave)
 	{
-		// ”ñƒAƒNƒeƒBƒu‚È”g‚ª‚ ‚ê‚ÎÄ—˜—p
+		// éã‚¢ã‚¯ãƒ†ã‚£ãƒ–ãªæ³¢ãŒã‚ã‚Œã°å†åˆ©ç”¨
 		if(!w.isActive)
 		{
 			wave = &w;
@@ -36,7 +37,7 @@ void EnemySoundManager::EmitSound(const vec::Vec3& pos, int soundLevel, float ma
 
 	if(!wave)
 	{
-		return; // ”g‚ğ’Ç‰Á‚Å‚«‚È‚¢ê‡‚ÍI—¹
+		return; // æ³¢ã‚’è¿½åŠ ã§ããªã„å ´åˆã¯çµ‚äº†
 	}
 
 	wave->id = _nextWaveId++;
@@ -48,13 +49,13 @@ void EnemySoundManager::EmitSound(const vec::Vec3& pos, int soundLevel, float ma
 	wave->isActive = true;
 	wave->emitterId = emitterId;
 
-	_waveDetectionMap.emplace(wave->id, at::ust<uint32_t>{}); // V‚µ‚¢”g‚ÌŒŸ’mÏ‚İ“GIDƒZƒbƒg‚ğ‰Šú‰»
+	_waveDetectionMap.emplace(wave->id, at::ust<uint32_t>{}); // æ–°ã—ã„æ³¢ã®æ¤œçŸ¥æ¸ˆã¿æ•µIDã‚»ãƒƒãƒˆã‚’åˆæœŸåŒ–
 }
 
-// ‰¹”g‚ÌXVŠÖ”
+// éŸ³æ³¢ã®æ›´æ–°é–¢æ•°
 void EnemySoundManager::Update(float deltaTime)
 {
-	StCas<void>(deltaTime);// Œ»ó‚ÍŠÔŒo‰ß‚Å”g‚ªL‚ª‚é‚¾‚¯‚ÌƒVƒ“ƒvƒ‹‚ÈÀ‘•B•K—v‚É‰‚¶‚Ä”g‚Ìõ–½‚âŒ¸Š‚È‚Ç‚ğ’Ç‰Á‰Â”\B
+	StCas<void>(deltaTime);// ç¾çŠ¶ã¯æ™‚é–“çµŒéã§æ³¢ãŒåºƒãŒã‚‹ã ã‘ã®ã‚·ãƒ³ãƒ—ãƒ«ãªå®Ÿè£…ã€‚å¿…è¦ã«å¿œã˜ã¦æ³¢ã®å¯¿å‘½ã‚„æ¸›è¡°ãªã©ã‚’è¿½åŠ å¯èƒ½ã€‚
 
 	for(auto&& wave : _wave)
 	{
@@ -67,29 +68,29 @@ void EnemySoundManager::Update(float deltaTime)
 
 		if(wave.rad >= wave.maxRad)
 		{
-			wave.isActive = false;				// ”g‚ªÅ‘å‚É‚È‚Á‚½‚çI‚í‚è‚É‚·‚é
-			_waveDetectionMap.erase(wave.id);	// ”g‚ªÁ‚¦‚é‚Ì‚ÅŒŸ’mÏ‚İ“GIDƒZƒbƒg‚àíœ
+			wave.isActive = false;				// æ³¢ãŒæœ€å¤§ã«ãªã£ãŸã‚‰çµ‚ã‚ã‚Šã«ã™ã‚‹
+			_waveDetectionMap.erase(wave.id);	// æ³¢ãŒæ¶ˆãˆã‚‹ã®ã§æ¤œçŸ¥æ¸ˆã¿æ•µIDã‚»ãƒƒãƒˆã‚‚å‰Šé™¤
 		}
 	}
 }
 
-// “G‚ª‰¹‚ğŒŸ’m‚Å‚«‚é‚©‚·ŠÖ”
+// æ•µãŒéŸ³ã‚’æ¤œçŸ¥ã§ãã‚‹ã‹è©¦ã™é–¢æ•°
 bool EnemySoundManager::TryDetectForEnemy(const EnemyBase& enemy, DetectionInfo& inoutInfo)
 {
 	float hearingrad = enemy.GetHearingRadius();
 
 	if(hearingrad <= 0.0f)
 	{
-		return false; // ’®Šo”¼Œa‚ª0ˆÈ‰º‚È‚çŒŸo‚Å‚«‚È‚¢
+		return false; // è´è¦šåŠå¾„ãŒ0ä»¥ä¸‹ãªã‚‰æ¤œå‡ºã§ããªã„
 	}
 
 	uint32_t enemyId = enemy.GetEnemyId();
 	if(enemyId == 0)
 	{
-		return false; // “GID‚ª0‚È‚ç–³Œø
+		return false; // æ•µIDãŒ0ãªã‚‰ç„¡åŠ¹
 	}
 
-	// ‚·‚Å‚ÉŒŸ’m’†‚È‚çV‹KŒŸ’m‚Í‚µ‚È‚¢
+	// ã™ã§ã«æ¤œçŸ¥ä¸­ãªã‚‰æ–°è¦æ¤œçŸ¥ã¯ã—ãªã„
 	if(inoutInfo.isDetected)
 	{
 		return false;
@@ -102,7 +103,7 @@ bool EnemySoundManager::TryDetectForEnemy(const EnemyBase& enemy, DetectionInfo&
 			continue;
 		}
 
-		// ©•ª‚ª”­‚µ‚½‰¹‚ÍŒŸ’m‚µ‚È‚¢
+		// è‡ªåˆ†ãŒç™ºã—ãŸéŸ³ã¯æ¤œçŸ¥ã—ãªã„
 		if (wave.emitterId == enemyId)
 		{
 			continue;
@@ -110,16 +111,16 @@ bool EnemySoundManager::TryDetectForEnemy(const EnemyBase& enemy, DetectionInfo&
 
 		if(!IsAudible(wave, enemy))
 		{
-			continue; // ‚±‚Ì”g‚Í“G‚É•·‚±‚¦‚È‚¢
+			continue; // ã“ã®æ³¢ã¯æ•µã«èã“ãˆãªã„
 		}
 
 		auto& detectedEnemy = _waveDetectionMap[wave.id];
 		if(detectedEnemy.find(enemyId) != detectedEnemy.end())
 		{
-			continue; // ‚·‚Å‚É‚±‚Ì”g‚ğŒŸ’m‚µ‚Ä‚¢‚é
+			continue; // ã™ã§ã«ã“ã®æ³¢ã‚’æ¤œçŸ¥ã—ã¦ã„ã‚‹
 		}
 
-		// ”g‚ğŒŸ’m
+		// æ³¢ã‚’æ¤œçŸ¥
 		detectedEnemy.insert(enemyId);
 
 		inoutInfo.isDetected = true;
@@ -127,13 +128,13 @@ bool EnemySoundManager::TryDetectForEnemy(const EnemyBase& enemy, DetectionInfo&
 		inoutInfo.soundSourcePos = wave.pos;
 		inoutInfo.detectedSoundLevel = wave.soundLevel;
 
-		return true; // ”g‚ğŒŸ’m‚µ‚½‚çI—¹
+		return true; // æ³¢ã‚’æ¤œçŸ¥ã—ãŸã‚‰çµ‚äº†
 	}
 
 	return false;
 }
 
-// ”g‚ª“G‚É•·‚±‚¦‚é‚©‚Ç‚¤‚©‚Ì”»’èŠÖ”
+// æ³¢ãŒæ•µã«èã“ãˆã‚‹ã‹ã©ã†ã‹ã®åˆ¤å®šé–¢æ•°
 bool EnemySoundManager::IsAudible(const Wave& wave, const EnemyBase& enemy) const
 {
 	vec::Vec3 wavePos = vec3::VSub(wave.pos, enemy.GetPos());
@@ -145,7 +146,7 @@ bool EnemySoundManager::IsAudible(const Wave& wave, const EnemyBase& enemy) cons
 	return dist <= reach;
 }
 
-// ƒfƒoƒbƒO—p‚Ì•`‰æŠÖ”
+// ãƒ‡ãƒãƒƒã‚°ç”¨ã®æç”»é–¢æ•°
 void EnemySoundManager::RenderDebug()
 {
 	for(const auto& wave : _wave)
@@ -196,7 +197,7 @@ void EnemySoundManager::RenderDebug()
 	}
 }
 
-// “G‚Ì’®Šo”ÍˆÍ‚ğ•`‰æ‚·‚éŠÖ”
+// æ•µã®è´è¦šç¯„å›²ã‚’æç”»ã™ã‚‹é–¢æ•°
 void EnemySoundManager::RenderDebugEnemyHearing(const at::vspc<EnemyBase>& enemies) const
 {
 	for(const auto& e : enemies)
@@ -214,7 +215,7 @@ void EnemySoundManager::RenderDebugEnemyHearing(const at::vspc<EnemyBase>& enemi
 
 		const vec::Vec3 center = e->GetPos();
 
-		// ’¼‹ß‚Ì‰¹ŒŸ’m’†‚©‚ÅF‚ğ•Ï‚¦‚éiŠù‘¶ƒtƒ‰ƒO‚ğ—¬—pj
+		// ç›´è¿‘ã®éŸ³æ¤œçŸ¥ä¸­ã‹ã§è‰²ã‚’å¤‰ãˆã‚‹ï¼ˆæ—¢å­˜ãƒ•ãƒ©ã‚°ã‚’æµç”¨ï¼‰
 		const unsigned int color = e->IsMovingToSound();
 		if (color) 
 		{
@@ -239,7 +240,7 @@ void EnemySoundManager::RenderDebugEnemyHearing(const at::vspc<EnemyBase>& enemi
 			DxlibConverter::DrawLine3D(p1, p2, color);
 		}
 
-		// ŠÈˆÕƒ}[ƒJ[
+		// ç°¡æ˜“ãƒãƒ¼ã‚«ãƒ¼
 		const vec::Vec3 m1 = vec3::VAdd(center, vec3::VGet(-15.0f, 5.0f, 0.0f));
 		const vec::Vec3 m2 = vec3::VAdd(center, vec3::VGet(15.0f, 5.0f, 0.0f));
 		const vec::Vec3 m3 = vec3::VAdd(center, vec3::VGet(0.0f, 5.0f, -15.0f));

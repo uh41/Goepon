@@ -1,8 +1,8 @@
-/*********************************************************************/
+ï»¿/*********************************************************************/
 // * \file   sounditembase.h
-// * \brief  ƒTƒEƒ“ƒhƒx[ƒXƒNƒ‰ƒX
+// * \brief  ã‚µã‚¦ãƒ³ãƒ‰ãƒ™ãƒ¼ã‚¹ã‚¯ãƒ©ã‚¹
 // *
-// * \author —é–Ø—T‹H
+// * \author æˆæ¥­ã€éˆ´æœ¨è£•ç¨€
 /*********************************************************************/
 
 #pragma once
@@ -20,51 +20,51 @@ namespace soundserver
 	public:
 		enum class TYPE
 		{
-			BGM = 0,		// ƒXƒgƒŠ[ƒ~ƒ“ƒOÄ¶Bƒ‹[ƒvÄ¶
-			SE,				// 1‰ñ‚Ì‚İÄ¶
-			VOICE,			// ƒXƒgƒŠ[ƒ~ƒ“ƒOÄ¶Bƒ‹[ƒvÄ¶‚µ‚È‚¢
-			ONESHOT,		// ƒXƒgƒŠ[ƒ~ƒ“ƒOÄ¶B1‰ñ‚Ì‚İÄ¶B‘¦Ä¶‚µA’â~‚µ‚½‚çƒT[ƒo‚©‚çíœ‚³‚ê‚é
+			BGM = 0,		// ã‚¹ãƒˆãƒªãƒ¼ãƒŸãƒ³ã‚°å†ç”Ÿã€‚ãƒ«ãƒ¼ãƒ—å†ç”Ÿ
+			SE,				// 1å›ã®ã¿å†ç”Ÿ
+			VOICE,			// ã‚¹ãƒˆãƒªãƒ¼ãƒŸãƒ³ã‚°å†ç”Ÿã€‚ãƒ«ãƒ¼ãƒ—å†ç”Ÿã—ãªã„
+			ONESHOT,		// ã‚¹ãƒˆãƒªãƒ¼ãƒŸãƒ³ã‚°å†ç”Ÿã€‚1å›ã®ã¿å†ç”Ÿã€‚å³æ™‚å†ç”Ÿã—ã€åœæ­¢ã—ãŸã‚‰ã‚µãƒ¼ãƒã‹ã‚‰å‰Šé™¤ã•ã‚Œã‚‹
 		};
-		static const int FLG_3D = 0x0001;			// 3DƒTƒEƒ“ƒh‚Æ‚µ‚ÄÄ¶‚·‚é
-		static const int FLG_LOOP = 0x0002;			// ƒ‹[ƒvÄ¶‚·‚é
+		static const int FLG_3D = 0x0001;			// 3Dã‚µã‚¦ãƒ³ãƒ‰ã¨ã—ã¦å†ç”Ÿã™ã‚‹
+		static const int FLG_LOOP = 0x0002;			// ãƒ«ãƒ¼ãƒ—å†ç”Ÿã™ã‚‹
 
 		SoundItemBase(std::string filename, int flg);
 		virtual ~SoundItemBase();
 
 		void SetSoundServer(soundserver::SoundServer* soundserver) { _soundServer = soundserver; }
 
-		virtual void Unload();										// ƒTƒEƒ“ƒh‚ÌƒAƒ“ƒ[ƒh
-		virtual bool IsLoad();										// ƒTƒEƒ“ƒh‚ªƒ[ƒh‚³‚ê‚Ä‚¢‚é‚©H
-		virtual void Play() = 0;									// ƒTƒEƒ“ƒh‚ÌÄ¶
-		virtual bool IsPlay();										// ƒTƒEƒ“ƒh‚ªÄ¶’†‚©H
-		virtual void Stop();										// ƒTƒEƒ“ƒh‚Ì’â~
+		virtual void Unload();										// ã‚µã‚¦ãƒ³ãƒ‰ã®ã‚¢ãƒ³ãƒ­ãƒ¼ãƒ‰
+		virtual bool IsLoad();										// ã‚µã‚¦ãƒ³ãƒ‰ãŒãƒ­ãƒ¼ãƒ‰ã•ã‚Œã¦ã„ã‚‹ã‹ï¼Ÿ
+		virtual void Play() = 0;									// ã‚µã‚¦ãƒ³ãƒ‰ã®å†ç”Ÿ
+		virtual bool IsPlay();										// ã‚µã‚¦ãƒ³ãƒ‰ãŒå†ç”Ÿä¸­ã‹ï¼Ÿ
+		virtual void Stop();										// ã‚µã‚¦ãƒ³ãƒ‰ã®åœæ­¢
 
-		virtual int GetVolume() { return _iVolume; }				// ƒ{ƒŠƒ…[ƒ€æ“¾
-		virtual int GetPan() { return _iPan; }						// ƒpƒ“æ“¾
-		virtual int GetFrequency() { return _iFrequency; }			// ü”g”æ“¾
-		virtual void SetVolume(int volume);							// ƒ{ƒŠƒ…[ƒ€İ’è
-		virtual void SetPan(int pan);								// ƒpƒ“İ’è
-		virtual void SetFrequency(int frequency);					// ü”g”İ’è
-		virtual void ResetFrequency();								// ü”g”ƒŠƒZƒbƒg
+		virtual int GetVolume() { return _iVolume; }				// ãƒœãƒªãƒ¥ãƒ¼ãƒ å–å¾—
+		virtual int GetPan() { return _iPan; }						// ãƒ‘ãƒ³å–å¾—
+		virtual int GetFrequency() { return _iFrequency; }			// å‘¨æ³¢æ•°å–å¾—
+		virtual void SetVolume(int volume);							// ãƒœãƒªãƒ¥ãƒ¼ãƒ è¨­å®š
+		virtual void SetPan(int pan);								// ãƒ‘ãƒ³è¨­å®š
+		virtual void SetFrequency(int frequency);					// å‘¨æ³¢æ•°è¨­å®š
+		virtual void ResetFrequency();								// å‘¨æ³¢æ•°ãƒªã‚»ãƒƒãƒˆ
 
-		virtual TYPE GetType() = 0;									// ƒTƒEƒ“ƒhƒ^ƒCƒvæ“¾
-		virtual std::string GetFileName() { return _sFileName; }	// ƒtƒ@ƒCƒ‹–¼æ“¾
-		virtual int GetSoundHandle() { return _iSoundHandle; }		// ƒTƒEƒ“ƒhƒnƒ“ƒhƒ‹æ“¾
+		virtual TYPE GetType() = 0;									// ã‚µã‚¦ãƒ³ãƒ‰ã‚¿ã‚¤ãƒ—å–å¾—
+		virtual std::string GetFileName() { return _sFileName; }	// ãƒ•ã‚¡ã‚¤ãƒ«åå–å¾—
+		virtual int GetSoundHandle() { return _iSoundHandle; }		// ã‚µã‚¦ãƒ³ãƒ‰ãƒãƒ³ãƒ‰ãƒ«å–å¾—
 
-		virtual void Update() {};									// ƒTƒEƒ“ƒh‚ÌXV
+		virtual void Update() {};									// ã‚µã‚¦ãƒ³ãƒ‰ã®æ›´æ–°
 
 	protected:
-		virtual void  PlayMem(int flat);							// ƒƒ‚ƒŠ‚©‚çƒTƒEƒ“ƒhÄ¶
-		virtual int LoadMem(std::string filename);					// ƒƒ‚ƒŠ‚©‚çƒTƒEƒ“ƒhƒ[ƒh
+		virtual void  PlayMem(int flat);							// ãƒ¡ãƒ¢ãƒªã‹ã‚‰ã‚µã‚¦ãƒ³ãƒ‰å†ç”Ÿ
+		virtual int LoadMem(std::string filename);					// ãƒ¡ãƒ¢ãƒªã‹ã‚‰ã‚µã‚¦ãƒ³ãƒ‰ãƒ­ãƒ¼ãƒ‰
 
 
-		int	_iSoundHandle;							// ƒTƒEƒ“ƒhƒnƒ“ƒhƒ‹
-		std::string _sFileName;						// ƒtƒ@ƒCƒ‹–¼
-		int	_iFlag;									// ƒtƒ‰ƒO
-		int	_iVolume;								// ƒ{ƒŠƒ…[ƒ€
-		int	_iPan;									// ƒpƒ“
-		int _iFrequency;							// ü”g”
-		soundserver::SoundServer* _soundServer;		// ƒTƒEƒ“ƒhƒT[ƒo[
+		int	_iSoundHandle;							// ã‚µã‚¦ãƒ³ãƒ‰ãƒãƒ³ãƒ‰ãƒ«
+		std::string _sFileName;						// ãƒ•ã‚¡ã‚¤ãƒ«å
+		int	_iFlag;									// ãƒ•ãƒ©ã‚°
+		int	_iVolume;								// ãƒœãƒªãƒ¥ãƒ¼ãƒ 
+		int	_iPan;									// ãƒ‘ãƒ³
+		int _iFrequency;							// å‘¨æ³¢æ•°
+		soundserver::SoundServer* _soundServer;		// ã‚µã‚¦ãƒ³ãƒ‰ã‚µãƒ¼ãƒãƒ¼
 	};
 }
 

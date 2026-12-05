@@ -1,3 +1,10 @@
+﻿/*********************************************************************/
+// * \file   effectbase.cpp
+// * \brief  エフェクトの基底クラス
+// *
+// * \author 鈴木裕稀
+/*********************************************************************/
+
 #include "effectbase.h"
 
 
@@ -55,7 +62,7 @@ bool EffectBase::StopPlaying()
 		_playHandle = -1;
 		return false;
 	}
-	// EffekseerManager ���Œ�~���Ă����
+	// EffekseerManager 側で停止してくれる
 	em->StopEffect(_playHandle);
 	_playHandle = -1;
 	return true;

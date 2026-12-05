@@ -1,23 +1,23 @@
-#pragma once
+ï»¿#pragma once
 #include "container.h"
 
 /*********************************************************************/
 // * \file  ResourceServer.h
-// * \brief  ƒŠƒ\[ƒXƒT[ƒo[ƒNƒ‰ƒX
+// * \brief  ãƒªã‚½ãƒ¼ã‚¹ã‚µãƒ¼ãƒãƒ¼ã‚¯ãƒ©ã‚¹
 // *
-// * \author ÎX“ø‘å
+// * \author çŸ³æ£®è™¹å¤§
 // * \date   2025/12/28
-// * \ì‹Æ“à—e: V‹Kì¬ ÎX“ø‘å@2025/12/28
+// * \ä½œæ¥­å†…å®¹: æ–°è¦ä½œæˆ çŸ³æ£®è™¹å¤§ã€€2025/12/28
 /*********************************************************************/
 
 
-// ƒŠƒ\[ƒXŠÇ—ƒT[ƒo
-// ‚·‚×‚ÄÃ“Iƒƒ“ƒo‚Å\¬‚·‚é
+// ãƒªã‚½ãƒ¼ã‚¹ç®¡ç†ã‚µãƒ¼ãƒ
+// ã™ã¹ã¦é™çš„ãƒ¡ãƒ³ãƒã§æ§‹æˆã™ã‚‹
 class ResourceServer
 {
 public:
-	static	void	Init();    // ‰Šú‰»
-	static	void	Release(); // I—¹
+	static	void	Init();    // åˆæœŸåŒ–
+	static	void	Release(); // çµ‚äº†
 
 	static	void	ClearGraph();
 	static	int		LoadGraph(const TCHAR* FileName);

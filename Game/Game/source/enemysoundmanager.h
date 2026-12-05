@@ -1,8 +1,8 @@
-/*********************************************************************/
+ï»¿/*********************************************************************/
 // * \file   enemysoundmanager.h
-// * \brief  ‰¹ŠÇ—ƒ}ƒl[ƒWƒƒ[ƒNƒ‰ƒX
+// * \brief  éŸ³ç®¡ç†ãƒãƒãƒ¼ã‚¸ãƒ£ãƒ¼ã‚¯ãƒ©ã‚¹
 // *
-// * \author s‘º‹`t
+// * \author å¸‚æ‘ç¾©æ˜¥
 /*********************************************************************/
 #pragma once
 #include "appframe.h"
@@ -11,7 +11,7 @@ class EnemyBase;
 
 namespace wave
 {
-	static constexpr auto MAX_SOUND_WAVES = 32;	// “¯‚É‘¶İ‚Å‚«‚é‰¹”g‚ÌÅ‘å”
+	static constexpr auto MAX_SOUND_WAVES = 32;	// åŒæ™‚ã«å­˜åœ¨ã§ãã‚‹éŸ³æ³¢ã®æœ€å¤§æ•°
 }
 
 class EnemySoundManager
@@ -19,53 +19,53 @@ class EnemySoundManager
 public:
 	struct Wave
 	{
-		uint32_t id;									// ‰¹”g‚ÌID
-		vec::Vec3 pos = vec::Vec3(0.0f, 0.0f, 0.0f);	// ‰¹”g‚ÌˆÊ’u
-		float rad = 0.0f;								// ‰¹”g‚Ì”¼Œa
-		float maxRad = 0.0f;							// ‰¹”g‚ÌÅ‘å”¼Œa
-		float speed = 0.0f;								// ‰¹”g‚ÌŠgU‘¬“x
-		int soundLevel = 0;								// ‰¹‚Ì‘å‚«‚³ƒŒƒxƒ‹
-		bool isActive = false;							// ‰¹”g‚ª—LŒø‚©‚Ç‚¤‚©
+		uint32_t id;									// éŸ³æ³¢ã®ID
+		vec::Vec3 pos = vec::Vec3(0.0f, 0.0f, 0.0f);	// éŸ³æ³¢ã®ä½ç½®
+		float rad = 0.0f;								// éŸ³æ³¢ã®åŠå¾„
+		float maxRad = 0.0f;							// éŸ³æ³¢ã®æœ€å¤§åŠå¾„
+		float speed = 0.0f;								// éŸ³æ³¢ã®æ‹¡æ•£é€Ÿåº¦
+		int soundLevel = 0;								// éŸ³ã®å¤§ãã•ãƒ¬ãƒ™ãƒ«
+		bool isActive = false;							// éŸ³æ³¢ãŒæœ‰åŠ¹ã‹ã©ã†ã‹
 		uint32_t emitterId = 0;
 	};
 
 	struct DetectionInfo
 	{
-		bool isDetected = false;								// ‰¹‚ªŒŸo‚³‚ê‚½‚©‚Ç‚¤‚©
-		float timer = 0.0f;										// ŒŸoó‘Ô‚Ìƒ^ƒCƒ}[
-		vec::Vec3 soundSourcePos = vec::Vec3(0.0f, 0.0f, 0.0f);	// ‰¹Œ¹‚ÌˆÊ’u
-		int detectedSoundLevel = 0;								// ŒŸo‚³‚ê‚½‰¹‚Ì‘å‚«‚³ƒŒƒxƒ‹
+		bool isDetected = false;								// éŸ³ãŒæ¤œå‡ºã•ã‚ŒãŸã‹ã©ã†ã‹
+		float timer = 0.0f;										// æ¤œå‡ºçŠ¶æ…‹ã®ã‚¿ã‚¤ãƒãƒ¼
+		vec::Vec3 soundSourcePos = vec::Vec3(0.0f, 0.0f, 0.0f);	// éŸ³æºã®ä½ç½®
+		int detectedSoundLevel = 0;								// æ¤œå‡ºã•ã‚ŒãŸéŸ³ã®å¤§ãã•ãƒ¬ãƒ™ãƒ«
 	};
 
 	static EnemySoundManager* GetInstance();
 
 	EnemySoundManager() = default;
 
-	// ‰¹‚ğ”­¶‚³‚¹‚éŠÖ”
+	// éŸ³ã‚’ç™ºç”Ÿã•ã›ã‚‹é–¢æ•°
 	void EmitSound(const vec::Vec3& pos, int soundLevel, float maxRad, float speed, uint32_t emitterId = 0);
 
-	// ‰¹”g‚ÌXVŠÖ”
+	// éŸ³æ³¢ã®æ›´æ–°é–¢æ•°
 	void Update(float deltaTime);
 
-	// “G‚ª‰¹‚ğŒŸ’m‚Å‚«‚é‚©‚·ŠÖ”
+	// æ•µãŒéŸ³ã‚’æ¤œçŸ¥ã§ãã‚‹ã‹è©¦ã™é–¢æ•°
 	bool TryDetectForEnemy(const EnemyBase& enemy, DetectionInfo& inoutInfo);
 
-	void RenderDebug(); // ƒfƒoƒbƒO—p‚Ì•`‰æŠÖ”
-	void RenderDebugEnemyHearing(const at::vspc<EnemyBase>& enemies) const; // “G‚Ì’®Šo”ÍˆÍ‚ğ•`‰æ‚·‚éŠÖ”
+	void RenderDebug(); // ãƒ‡ãƒãƒƒã‚°ç”¨ã®æç”»é–¢æ•°
+	void RenderDebugEnemyHearing(const at::vspc<EnemyBase>& enemies) const; // æ•µã®è´è¦šç¯„å›²ã‚’æç”»ã™ã‚‹é–¢æ•°
 
 protected:
-	at::vet<Wave> _wave;					// Œ»İ‘¶İ‚·‚é‰¹”g‚ÌƒŠƒXƒg
-	std::atomic<uint32_t> _nextWaveId = 1;  // Ÿ‚É”­¶‚·‚é‰¹”g‚ÌID
+	at::vet<Wave> _wave;					// ç¾åœ¨å­˜åœ¨ã™ã‚‹éŸ³æ³¢ã®ãƒªã‚¹ãƒˆ
+	std::atomic<uint32_t> _nextWaveId = 1;  // æ¬¡ã«ç™ºç”Ÿã™ã‚‹éŸ³æ³¢ã®ID
 
-	// waveId->ŒŸ’mÏ‚İ‚Ì“GID‚ÌƒZƒbƒg
-	at::umtt<uint32_t, at::ust<uint32_t>> _waveDetectionMap;// ‰¹”gID‚ÆA‚»‚Ì‰¹”g‚ğŒŸ’m‚µ‚½“G‚ÌID‚ÌƒZƒbƒg
+	// waveId->æ¤œçŸ¥æ¸ˆã¿ã®æ•µIDã®ã‚»ãƒƒãƒˆ
+	at::umtt<uint32_t, at::ust<uint32_t>> _waveDetectionMap;// éŸ³æ³¢IDã¨ã€ãã®éŸ³æ³¢ã‚’æ¤œçŸ¥ã—ãŸæ•µã®IDã®ã‚»ãƒƒãƒˆ
 
-	// ƒfƒoƒbƒO—p‚Ìî•ñ‚ğŠÇ—‚·‚é•Ï”
+	// ãƒ‡ãƒãƒƒã‚°ç”¨ã®æƒ…å ±ã‚’ç®¡ç†ã™ã‚‹å¤‰æ•°
 	bool IsAudible(const Wave& wave, const EnemyBase& enemy) const;
 
 private:
-	uint32_t _debugLastEmitWaveId = 0;	// ƒfƒoƒbƒO—pF’¼‹ß‚Å”­¶‚³‚¹‚½‰¹”g‚ÌID
-	float _debugLastEmitTimer = 0.0f;	// ƒfƒoƒbƒO—pF’¼‹ß‚Å”­¶‚³‚¹‚½‰¹”g‚Ìƒ^ƒCƒ}[
-	static constexpr float DEBUG_LAST_EMIT_HIGHLIGHT_TIME = 0.35f;	// ƒfƒoƒbƒO—pF’¼‹ß‚Å”­¶‚³‚¹‚½‰¹”g‚ğƒnƒCƒ‰ƒCƒg‚·‚éŠÔ
+	uint32_t _debugLastEmitWaveId = 0;	// ãƒ‡ãƒãƒƒã‚°ç”¨ï¼šç›´è¿‘ã§ç™ºç”Ÿã•ã›ãŸéŸ³æ³¢ã®ID
+	float _debugLastEmitTimer = 0.0f;	// ãƒ‡ãƒãƒƒã‚°ç”¨ï¼šç›´è¿‘ã§ç™ºç”Ÿã•ã›ãŸéŸ³æ³¢ã®ã‚¿ã‚¤ãƒãƒ¼
+	static constexpr float DEBUG_LAST_EMIT_HIGHLIGHT_TIME = 0.35f;	// ãƒ‡ãƒãƒƒã‚°ç”¨ï¼šç›´è¿‘ã§ç™ºç”Ÿã•ã›ãŸéŸ³æ³¢ã‚’ãƒã‚¤ãƒ©ã‚¤ãƒˆã™ã‚‹æ™‚é–“
 };
 

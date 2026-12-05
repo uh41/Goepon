@@ -2,8 +2,9 @@
 // * \file   enemybase.cpp
 // * \brief  エネミーベースクラス（共通処理集中）
 // *
-// * \author 市村義春
+// * \author 市村義春、鈴木裕稀
 /*********************************************************************/
+
 #include "enemybase.h"
 #include "enemysensor.h"
 #include "applicationglobal.h"

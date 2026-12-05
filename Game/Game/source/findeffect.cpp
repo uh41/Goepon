@@ -1,8 +1,8 @@
-/*********************************************************************/
+ï»¿/*********************************************************************/
 // * \file   findeffect.cpp
-// * \brief  Œ©‚Â‚¯‚½ŠçƒGƒtƒFƒNƒgƒNƒ‰ƒX
+// * \brief  è¦‹ã¤ã‘ãŸé¡”ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚¯ãƒ©ã‚¹
 // *
-// * \author —é–Ø—T‹H
+// * \author éˆ´æœ¨è£•ç¨€
 /*********************************************************************/
 
 #include "findeffect.h"
@@ -17,7 +17,7 @@ FindEffect::FindEffect()
 bool FindEffect::Initialize()
 {
 	base::Initialize();
-	// ƒŠƒ\[ƒX“Ç‚Ýž‚ÝiResources.h ‚Ì ef::EF_find ‚ð‘z’èj
+	// ãƒªã‚½ãƒ¼ã‚¹èª­ã¿è¾¼ã¿ï¼ˆResources.h ã® ef::EF_find ã‚’æƒ³å®šï¼‰
 	_handle = EffekseerManager::GetInstance()->LoadEffect(ef::EF_find, 1.0f);
 	_enemy = at::vspc<EnemyBase>();
 	_playHandle = -1;
@@ -39,10 +39,10 @@ void FindEffect::PlayOnce(EnemyBase* enemy)
 	auto em = EffekseerManager::GetInstance();
 	if(!em || _handle == -1) return;
 
-	// “G‚ÌÀ•W‚ðŽæ“¾
+	// æ•µã®åº§æ¨™ã‚’å–å¾—
 	vec::Vec3 pos = enemy->GetPos();
 
-	// ‚»‚Ìê‚É1‰ñ‚¾‚¯Ä¶‚·‚é
+	// ãã®å ´ã«1å›žã ã‘å†ç”Ÿã™ã‚‹
 	em->PlayEffect3DPos(_handle, pos);
 }
 
@@ -59,7 +59,7 @@ bool FindEffect::StopPlaying()
 	auto em = EffekseerManager::GetInstance();
 	if(em)
 	{
-		// ƒ}ƒbƒv“à‚Ì‘Sƒnƒ“ƒhƒ‹‚ð’âŽ~
+		// ãƒžãƒƒãƒ—å†…ã®å…¨ãƒãƒ³ãƒ‰ãƒ«ã‚’åœæ­¢
 		for(auto&& phm : _playHandleMap)
 		{
 			if(phm.second != -1)
@@ -70,7 +70,7 @@ bool FindEffect::StopPlaying()
 	}
 	_playHandleMap.clear();
 
-	// base ƒNƒ‰ƒX‚Ì’Pˆêƒnƒ“ƒhƒ‹‚à”O‚Ì‚½‚ß’âŽ~
+	// base ã‚¯ãƒ©ã‚¹ã®å˜ä¸€ãƒãƒ³ãƒ‰ãƒ«ã‚‚å¿µã®ãŸã‚åœæ­¢
 	if(_playHandle != -1 && em)
 	{
 		em->StopEffect(_playHandle);

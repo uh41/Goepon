@@ -1,3 +1,10 @@
+﻿/*********************************************************************/
+// * \file   playerform.cpp
+// * \brief  プレイヤーの状態変化クラス
+// *
+// * \author 鈴木裕稀
+/*********************************************************************/
+
 #include "playerform.h"
 #include "PlayerFactory.h"
 #include "effectmanager.h"
@@ -40,7 +47,7 @@ void PlayerForm::ChangeState(PlayerBase::PlayerType type)
 		return;
 	}
 
-	// ��Ԃ������p��
+	// 状態を引き継ぎ
 	if(from)
 	{
 		to->CopyStateFrom(from);

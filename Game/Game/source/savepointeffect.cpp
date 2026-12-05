@@ -1,3 +1,10 @@
+ï»¿/*********************************************************************/
+// * \file   savepointeffect.cpp
+// * \brief  ã‚»ãƒ¼ãƒ–ãƒã‚¤ãƒ³ãƒˆã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚¯ãƒ©ã‚¹
+// *
+// * \author éˆ´æœ¨è£•ç¨€
+/*********************************************************************/
+
 #include "savepointeffect.h"
 #include "savepoint.h"
 #include "playerform.h"
@@ -31,7 +38,7 @@ bool SavePointEffect::Terminate()
 	auto em = EffekseerManager::GetInstance();
 	if(em)
 	{
-		// ’â~‚µ‚Ä‚©‚çƒvƒŒƒCƒ„ƒuƒ‹ƒGƒtƒFƒNƒgƒCƒ“ƒXƒ^ƒ“ƒX‚ğƒNƒŠƒA
+		// åœæ­¢ã—ã¦ã‹ã‚‰ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ–ãƒ«ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã‚’ã‚¯ãƒªã‚¢
 		for(auto& kv : _savePointEffectHandle)
 		{
 			const int playHandle = kv.second;
@@ -41,7 +48,7 @@ bool SavePointEffect::Terminate()
 			}
 		}
 
-		// ƒ[ƒhÏ‚İ‚ÌƒGƒtƒFƒNƒg‚Ííœ
+		// ãƒ­ãƒ¼ãƒ‰æ¸ˆã¿ã®ã‚¨ãƒ•ã‚§ã‚¯ãƒˆã¯å‰Šé™¤
 		if(_efSaveHandle != -1)
 		{
 			em->DeleteEffect(_efSaveHandle);
@@ -79,7 +86,7 @@ bool SavePointEffect::Process()
 		return true;
 	}
 
-	// ˆêŠ‡’â~—pƒ‰ƒ€ƒ_
+	// ä¸€æ‹¬åœæ­¢ç”¨ãƒ©ãƒ ãƒ€
 	auto stopHandle = [&](int& h) {
 		if(h != -1) {
 			em->StopEffect(h);
@@ -87,7 +94,7 @@ bool SavePointEffect::Process()
 		}
 		};
 
-	// SavePoint ‚ª–³‚¯‚ê‚Î‘S’â~
+	// SavePoint ãŒç„¡ã‘ã‚Œã°å…¨åœæ­¢
 	if(_savePoint.empty())
 	{
 		for(auto& kv : _savePointEffectHandle)
@@ -108,7 +115,7 @@ bool SavePointEffect::Process()
 		if(!sp) continue;
 		current.insert(sp);
 
-		// ƒ}ƒbƒv‚ÉƒGƒ“ƒgƒŠ‚ª–³‚¯‚ê‚Î’Ç‰Á
+		// ãƒãƒƒãƒ—ã«ã‚¨ãƒ³ãƒˆãƒªãŒç„¡ã‘ã‚Œã°è¿½åŠ 
 		auto it = _savePointEffectHandle.find(sp);
 		if(it == _savePointEffectHandle.end())
 		{
@@ -116,7 +123,7 @@ bool SavePointEffect::Process()
 		}
 		int& playHandle = it->second;
 
-		// ‰Šúí•Êƒtƒ‰ƒOifalse = Savepointj
+		// åˆæœŸç¨®åˆ¥ãƒ•ãƒ©ã‚°ï¼ˆfalse = Savepointï¼‰
 		auto itType = _savePointEffectIsKirakira.find(sp);
 		if(itType == _savePointEffectIsKirakira.end())
 		{
@@ -125,17 +132,17 @@ bool SavePointEffect::Process()
 		}
 		bool& isKirakiraPlaying = itType->second;
 
-		// ƒ‚ƒfƒ‹‚ª—LŒø‚È‚çˆÊ’uXV^“–‚½‚è”»’è
+		// ãƒ¢ãƒ‡ãƒ«ãŒæœ‰åŠ¹ãªã‚‰ä½ç½®æ›´æ–°ï¼å½“ãŸã‚Šåˆ¤å®š
 		if(sp->GetHandle() != -1)
 		{
-			// MV1s—ñ‚ğXV‚µ‚ÄƒRƒŠƒWƒ‡ƒ“î•ñ‚ğXV
+			// MV1è¡Œåˆ—ã‚’æ›´æ–°ã—ã¦ã‚³ãƒªã‚¸ãƒ§ãƒ³æƒ…å ±ã‚’æ›´æ–°
 			int h = sp->GetHandle();
 			int f = sp->GetSavePointCollisionFrame();
 			MATRIX model = sp->MakeModelMatrix();
 			MV1SetMatrix(h, model);
 			MV1RefreshCollInfo(h, f);
 
-			// ƒvƒŒƒCƒ„[‚Æ‚ÌÚG”»’èiƒ^[ƒQƒbƒgƒvƒŒƒCƒ„[‚Í EffectBase::_targetPlayer ‚ğg—pj
+			// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã¨ã®æ¥è§¦åˆ¤å®šï¼ˆã‚¿ãƒ¼ã‚²ãƒƒãƒˆãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã¯ EffectBase::_targetPlayer ã‚’ä½¿ç”¨ï¼‰
 			bool touching = false;
 			if(_targetPlayer)
 			{
@@ -152,7 +159,7 @@ bool SavePointEffect::Process()
 				}
 			}
 
-			// Ä¶‚·‚×‚«ƒGƒtƒFƒNƒg‚ğŒˆ’è
+			// å†ç”Ÿã™ã¹ãã‚¨ãƒ•ã‚§ã‚¯ãƒˆã‚’æ±ºå®š
 			int desiredEfHandle;
 			if(touching)
 			{
@@ -164,7 +171,7 @@ bool SavePointEffect::Process()
 			}
 			bool desiredIsKirakira = touching;
 
-			// ‚Ü‚¾Ä¶ƒnƒ“ƒhƒ‹‚ª–³‚¯‚ê‚ÎÄ¶AŠù‚É‚ ‚éê‡‚Íí—Ş‚ªˆê’v‚·‚é‚È‚çˆÊ’uXVAˆá‚¦‚Î·‚µ‘Ö‚¦
+			// ã¾ã å†ç”Ÿãƒãƒ³ãƒ‰ãƒ«ãŒç„¡ã‘ã‚Œã°å†ç”Ÿã€æ—¢ã«ã‚ã‚‹å ´åˆã¯ç¨®é¡ãŒä¸€è‡´ã™ã‚‹ãªã‚‰ä½ç½®æ›´æ–°ã€é•ãˆã°å·®ã—æ›¿ãˆ
 			if(playHandle == -1)
 			{
 				if(desiredEfHandle != -1)
@@ -175,7 +182,7 @@ bool SavePointEffect::Process()
 			}
 			else
 			{
-				// Šù‚ÉÄ¶’†‚¾‚ªí—Ş‚ª•Ï‚í‚Á‚Ä‚¢‚½‚ç·‚µ‘Ö‚¦
+				// æ—¢ã«å†ç”Ÿä¸­ã ãŒç¨®é¡ãŒå¤‰ã‚ã£ã¦ã„ãŸã‚‰å·®ã—æ›¿ãˆ
 				if(isKirakiraPlaying != desiredIsKirakira)
 				{
 					stopHandle(playHandle);
@@ -187,20 +194,20 @@ bool SavePointEffect::Process()
 				}
 				else
 				{
-					// “¯‚¶í—Ş‚È‚çˆÊ’uXV
+					// åŒã˜ç¨®é¡ãªã‚‰ä½ç½®æ›´æ–°
 					em->SetPosEffect(playHandle, sp->GetPos());
 				}
 			}
 		}
 		else
 		{
-			// ƒ‚ƒfƒ‹•‰‰×‚³‚ê‚Ä‚¢‚È‚¢‚È‚ç’â~
+			// ãƒ¢ãƒ‡ãƒ«è² è·ã•ã‚Œã¦ã„ãªã„ãªã‚‰åœæ­¢
 			stopHandle(playHandle);
 			_savePointEffectIsKirakira.erase(sp);
 		}
 	}
 
-	// ƒ}ƒbƒv‚É–³‚­‚È‚Á‚½‚à‚Ì‚ÌƒNƒŠ[ƒ“ƒAƒbƒv
+	// ãƒãƒƒãƒ—ã«ç„¡ããªã£ãŸã‚‚ã®ã®ã‚¯ãƒªãƒ¼ãƒ³ã‚¢ãƒƒãƒ—
 	for(auto it2 = _savePointEffectHandle.begin(); it2 != _savePointEffectHandle.end(); )
 	{
 		if(current.find(it2->first) == current.end())

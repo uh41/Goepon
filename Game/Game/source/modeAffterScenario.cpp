@@ -1,4 +1,4 @@
-#include "modeAffterScenario.h"
+ï»¿#include "modeAffterScenario.h"
 #include "modegame.h"
 #include "modecredit.h"
 #include "applicationglobal.h"
@@ -14,7 +14,7 @@ ModeAfScenario::ModeAfScenario()
 {
 	Initialize();
 
-	Fade::GetInstance()->ColorMask(0, 0, 0, 0);		// ƒJƒ‰[ƒ}ƒXƒN‚ÌÝ’è
+	Fade::GetInstance()->ColorMask(0, 0, 0, 0);		// ã‚«ãƒ©ãƒ¼ãƒžã‚¹ã‚¯ã®è¨­å®š
 	_state = ModeBase::State::WAIT;
 	_fadeTimer = 0;
 }
@@ -31,7 +31,7 @@ bool ModeAfScenario::Initialize()
 
 	_page =
 	{
-		{ LoadGraph(img::ending_completed1), mp3::UI_Henshin_pon },// ‰æ‘œ“Ç‚Ýž‚Ý, ‰¹ºƒtƒ@ƒCƒ‹
+		{ LoadGraph(img::ending_completed1), mp3::UI_Henshin_pon },// ç”»åƒèª­ã¿è¾¼ã¿, éŸ³å£°ãƒ•ã‚¡ã‚¤ãƒ«
 		{ LoadGraph(img::ending_completed2), mp3::UI_savepoint},
 		{ LoadGraph(img::ending_completed3), mp3::UI_Henshin_pon },
 	};
@@ -95,7 +95,7 @@ bool ModeAfScenario::Process()
 	ModeServer::GetInstance()->SkipProcessUnderLayer();
 	ModeServer::GetInstance()->SkipRenderUnderLayer();
 
-	// ƒTƒEƒ“ƒhXV
+	// ã‚µã‚¦ãƒ³ãƒ‰æ›´æ–°
 	_soundServer->Update();
 
 	int trg = ApplicationBase::GetInstance()->GetTrg();
@@ -104,7 +104,7 @@ bool ModeAfScenario::Process()
 	{
 		case ModeGame::State::WAIT:
 		{
-			// ŽŸ‚Ìƒy[ƒW‚Ö
+			// æ¬¡ã®ãƒšãƒ¼ã‚¸ã¸
 			if (trg & PAD_INPUT_1)
 			{
 				if(!_page[_pageNo].voiceFile.empty())
@@ -118,11 +118,11 @@ bool ModeAfScenario::Process()
 					}
 				}
 
-				// ÅIƒy[ƒW‚È‚çƒtƒF[ƒhƒAƒEƒg
+				// æœ€çµ‚ãƒšãƒ¼ã‚¸ãªã‚‰ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¢ã‚¦ãƒˆ
 				if (_pageNo >= StCas<int>(_page.size()) - 1)
 				{
 					_state = ModeGame::State::FADE_OUT;
-					Fade::GetInstance()->FadeOut(0, 0, 0, FADE_FRAME);	// ƒtƒF[ƒhƒAƒEƒgŠJŽn
+					Fade::GetInstance()->FadeOut(0, 0, 0, FADE_FRAME);	// ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¢ã‚¦ãƒˆé–‹å§‹
 				}
 				else
 				{
@@ -130,7 +130,7 @@ bool ModeAfScenario::Process()
 				}
 			}
 
-			//// ‘O‚Ìƒy[ƒW‚És‚­
+			//// å‰ã®ãƒšãƒ¼ã‚¸ã«è¡Œã
 			//if (trg & PAD_INPUT_2)
 			//{
 			//	ChangePage(-1);
@@ -149,7 +149,7 @@ bool ModeAfScenario::Process()
 		}
 		case ModeBase::State::DONE:
 		{
-			// ŽŸ‚Ìƒ‚[ƒh‚ÖˆÚs
+			// æ¬¡ã®ãƒ¢ãƒ¼ãƒ‰ã¸ç§»è¡Œ
 			ModeServer::GetInstance()->Add(NEW ModeCredit(), 2, "credit");
 			ModeServer::GetInstance()->Del(this);
 			break;
