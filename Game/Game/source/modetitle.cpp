@@ -1,4 +1,11 @@
-﻿#include "modetitle.h"
+﻿/*********************************************************************/
+// * \file   modeopscenario.h
+// * \brief  オープンシナリオモードクラス
+// *
+// * \author 石森虹大
+/*********************************************************************/
+
+#include "modetitle.h"
 //#include "modeloading.h"
 #include "mymath.h"
 #include "modeopscenario.h"

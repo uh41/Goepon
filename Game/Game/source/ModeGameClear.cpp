@@ -1,3 +1,10 @@
+/*********************************************************************/
+// * \file   ModeGameClear.cpp
+// * \brief  ゲームクリアのモード
+// *
+// * \author 石森虹大
+/*********************************************************************/
+
 #include "ModeGameClear.h"
 #include "ApplicationMain.h"
 #include "modegame.h"

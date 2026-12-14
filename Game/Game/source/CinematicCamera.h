@@ -1,3 +1,11 @@
+/*********************************************************************/
+// * \file   CinematicCamera.h
+// * \brief  演出カメラクラス	
+// *
+// * \author 石森虹大
+/*********************************************************************/
+
+
 #pragma once
 #include "camera.h"
 class CinematicCamera : public Camera
@@ -24,16 +32,44 @@ public:
 
 	// イージング関数の型定義
 	using EasingFunc = float(*)(float cnt, float start, float end, float frames);
-	// ターゲットを中心に、指定した半径で円軌道を描いて回る（ターゲットは固定）
+
+	/// <summary>
+	/// 円軌道で回る回転処理。
+	/// </summary>
+	/// <param name="target"></param>
+	/// <param name="durationSeconds"></param>
+	/// <param name="startRadius"></param>
+	/// <param name="endRadius"></param>
+	/// <param name="revolutions">回転数（例：1.0 = 1周、0.5 = 半周）</param>
 	void StartOrbit(const vec::Vec3& target, float durationSeconds, float startRadius, float endRadius, float revolutions = 1.0f);
-	// ターゲットに向かって、指定した距離を移動する（ターゲットは固定）
+
+	/// <summary>
+	/// ズーム処理
+	/// </summary>
+	/// <param name="target"></param>
+	/// <param name="durationSeconds"></param>
+	/// <param name="startDist"></param>
+	/// <param name="endDist"></param>
+	/// <param name="easing"></param>
 	void StartZoom(const vec::Vec3& target, float durationSeconds, float startDist, float endDist, EasingFunc easing = nullptr);
-	//　ターゲットを中心に、指定した半径で円軌道を描いて回る（ターゲットは固定）。回転速度は一定。
-	void StartRotateSpeed(float radiansPerSec, float durationSeconds); // 回転速度（ラジアン/秒）と継続時間を指定
-	// 揺れの強さと継続時間を指定
+
+	/// <summary>
+	///　一定速度で回転する処理
+	/// </summary>
+	/// <param name="radiansPerSec"></param>
+	/// <param name="durationSeconds"></param>
+	void StartRotateSpeed(float radiansPerSec, float durationSeconds); 
+
+	/// <summary>
+	/// 振動処理
+	/// </summary>
+	/// <param name="intensity"></param>
+	/// <param name="durationSeconds"></param>
 	void StartShake(float intensity, float durationSeconds);
 
-	// 演出をすべて停止する
+	/// <summary>
+	/// 演出を停止する
+	/// </summary>
 	void StopAll();
 
 	auto GetState() const { return _state; }

@@ -1,4 +1,11 @@
-﻿#pragma once
+﻿/*********************************************************************/
+// * \file   FrameRateController.h
+// * \brief  フレームレート制御用クラス
+// *
+// * \author 石森虹大
+/*********************************************************************/
+
+#pragma once
 #include "container.h"
 class FrameRateController
 {

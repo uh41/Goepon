@@ -1,10 +1,8 @@
 ﻿/*********************************************************************/
 // * \file   ObjectServer.cpp
-// * \brief  �I�u�W�F�N�g�T�[�o�[�N���X
+// * \brief  オブジェクトサーバーのクラス
 // *
-// * \author �ΐX����
-// * \date   2026/1/5
-// * \��Ɠ�e: �V�K�쐬 �ΐX����@2026/1/5
+// * \author 石森虹大
 /*********************************************************************/
 
 #ifdef _DEBUG
@@ -128,7 +126,7 @@ bool ObjectServer::ClearObject()
 	_addObj.clear();
 	_deleteObj.clear();
 
-	// 
+	// オブジェクトの破棄処理
 	auto destroyOne = [this](ObjectBase* obj)
 		{
 			if (!obj) return;
@@ -150,12 +148,14 @@ bool ObjectServer::ClearObject()
 	return true;
 }
 
+// <>
+//
+// <>
 bool ObjectServer::ProcessInit()
 {
 	// 追加されたオブジェクトを初期化してから _objects に移す
 	for(auto && addObj : _addObj)
 	{
-		//���ۂɒǉ�����Ă���A����������
 		addObj->Initialize();
 		_objects.emplace_back(addObj);
 	}

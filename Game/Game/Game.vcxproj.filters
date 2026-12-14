@@ -243,8 +243,6 @@
     <ClCompile Include="source\MapFactory.cpp">
       <Filter>ソースファイル\モードゲーム\マップベース\マップファクトリー</Filter>
     </ClCompile>
-    <ClCompile Include="source\Map3.cpp" />
-    <ClCompile Include="source\TreasureBase.cpp" />
     <ClCompile Include="source\treasureopenui.cpp" />
     <ClCompile Include="source\TreasureRapidFire.cpp">
       <Filter>ソースファイル</Filter>
@@ -327,6 +325,12 @@
     <ClCompile Include="source\tutorial.cpp">
       <Filter>ソースファイル\モードゲーム\チュートリアル</Filter>
     </ClCompile>
+    <ClCompile Include="source\Map3.cpp">
+      <Filter>ソースファイル\モードゲーム\マップベース\マップ3</Filter>
+    </ClCompile>
+    <ClCompile Include="source\TreasureBase.cpp">
+      <Filter>ソースファイル\モードゲーム\お宝\お宝Base</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="source\applicationglobal.h" />
@@ -391,8 +395,6 @@
     <ClInclude Include="source\MapFactory.h">
       <Filter>ヘッダーファイル\モードゲーム\マップベース\マップファクトリー</Filter>
     </ClInclude>
-    <ClInclude Include="source\Map3.h" />
-    <ClInclude Include="source\TreasureBase.h" />
     <ClInclude Include="source\treasureopenui.h" />
     <ClInclude Include="source\TreasureRapidFire.h">
       <Filter>ヘッダーファイル</Filter>
@@ -463,9 +465,6 @@
     <ClInclude Include="source\objectbase.h">
       <Filter>ヘッダーファイル\オブジェクトベース</Filter>
     </ClInclude>
-    <ClInclude Include="source\ObjectServer.h">
-      <Filter>ヘッダーファイル\オブジェクトベース\オブジェクトサーバー</Filter>
-    </ClInclude>
     <ClInclude Include="source\PlayerFactory.h">
       <Filter>ヘッダーファイル\モードゲーム\プレイヤーベース\プレイヤーファクトリー</Filter>
     </ClInclude>
@@ -483,6 +482,15 @@
     </ClInclude>
     <ClInclude Include="source\tutorial.h">
       <Filter>ヘッダーファイル\モードゲーム\チュートリアル</Filter>
+    </ClInclude>
+    <ClInclude Include="source\ObjectServer.h">
+      <Filter>ヘッダーファイル\モードゲーム\お宝\オブジェクトベース\オブジェクトサーバー</Filter>
+    </ClInclude>
+    <ClInclude Include="source\Map3.h">
+      <Filter>ヘッダーファイル\モードゲーム\マップベース\マップ3</Filter>
+    </ClInclude>
+    <ClInclude Include="source\TreasureBase.h">
+      <Filter>ヘッダーファイル\モードゲーム\お宝\お宝Base</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -1160,6 +1168,18 @@
     </Filter>
     <Filter Include="ソースファイル\モードゲーム\チュートリアル">
       <UniqueIdentifier>{ae38c78a-1b2f-4be0-aaa3-e6a5378e0600}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダーファイル\モードゲーム\マップベース\マップ3">
+      <UniqueIdentifier>{35b68606-961e-4b6d-9825-3c8188070220}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソースファイル\モードゲーム\マップベース\マップ3">
+      <UniqueIdentifier>{610a856d-c42b-4c7f-b8df-ffd172f0f591}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダーファイル\モードゲーム\お宝\お宝Base">
+      <UniqueIdentifier>{e33d7be6-c45f-4676-b404-bc2ca0085a99}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソースファイル\モードゲーム\お宝\お宝Base">
+      <UniqueIdentifier>{9f63388b-2969-48e0-9d6f-66ff9e6f985d}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>

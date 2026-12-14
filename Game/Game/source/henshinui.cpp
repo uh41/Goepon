@@ -1,3 +1,10 @@
+/*********************************************************************/
+// * \file   HenshinUi.cpp
+// * \brief  •ÏgUI‚ÌƒNƒ‰ƒX
+// *
+// * \author ÎX“ø‘å
+/*********************************************************************/
+
 #include "henshinui.h"
 #include "appframe.h"
 #include "applicationglobal.h"

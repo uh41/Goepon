@@ -1,4 +1,31 @@
+/*********************************************************************/
+// * \file   MapBase.cpp
+// * \brief  マップBaseクラス
+// *
+// * \author 石森虹大
+/*********************************************************************/
+
 #include "MapBase.h"
+namespace
+{
+	constexpr int SHADOW_MAP_SIZE = 8192; 
+
+	constexpr float LIGHT_DIR_X = 0.5f;
+	constexpr float LIGHT_DIR_Y = -1.0f;
+	constexpr float LIGHT_DIR_Z = 0.2f;
+
+	constexpr float LIGHT_AMBIENT_R = 0.02f;
+	constexpr float LIGHT_AMBIENT_G = 0.015f;
+	constexpr float LIGHT_AMBIENT_B = 0.01f;
+
+	constexpr float LIGHT_DIFFUSE_R = 0.98f;
+	constexpr float LIGHT_DIFFUSE_G = 0.74f;
+	constexpr float LIGHT_DIFFUSE_B = 0.48f;
+
+	constexpr float LIGHT_SPECULAR_R = 0.35f;
+	constexpr float LIGHT_SPECULAR_G = 0.35f;
+	constexpr float LIGHT_SPECULAR_B = 0.35f;
+}
 
 // 初期化
 bool MapBase::Initialize()
@@ -6,25 +33,12 @@ bool MapBase::Initialize()
 	if(!base::Initialize()) { return false; }
 	_mapName.clear();
 
-	// SkySphereの読み込み
 	_iHandleSkySphere = ResourceServer::MV1LoadModel("res/SkySphere/skySphere.mv1");
 
-	// ?V???h?E?}?b?v?????
-	_iHandleShadowMap = MakeShadowMap(8192, 8192);
+	_iHandleShadowMap = MakeShadowMap(SHADOW_MAP_SIZE, SHADOW_MAP_SIZE);
 
-	// ライトの方向と色味（暖かめ・控えめ）
-	_mainLight.SetDir(VGet(0.5f, -1.0f, 0.2f)); // 斜め上からの暖かい光（方向は必要に応じ調整）
+	IniializeLight();
 
-	// アンビエント
-	_mainLight.SetAmbient(VGet(0.02f, 0.015f, 0.01f), 1.0f); // 暖かい弱めの環境光
-
-	// 拡散光
-	_mainLight.SetDiffuse(VGet(0.98f, 0.74f, 0.48f), 1.0f); // 明るさを抑えつつ暖色を強調
-
-	// 鏡面反射（控えめで柔らかく）
-	_mainLight.SetSpecular(VGet(0.35f, 0.30f, 0.25f), 1.0f);
-
-	_mainLight.SetCastShadow(true);
 	return true;
 }
 
@@ -292,4 +306,14 @@ bool MapBase::LoadModel(std::string fileName, std::string attachFrameName)
 		}
 	}
 	return true;
+}
+
+void MapBase::IniializeLight()
+{
+	// メインカメラの初期化
+	_mainLight.SetDir(VGet(LIGHT_DIR_X, LIGHT_DIR_Y, LIGHT_DIR_Z));
+	_mainLight.SetAmbient(VGet(LIGHT_AMBIENT_R, LIGHT_AMBIENT_G, LIGHT_AMBIENT_B), 1.0f);
+	_mainLight.SetDiffuse(VGet(LIGHT_DIFFUSE_R, LIGHT_DIFFUSE_G, LIGHT_DIFFUSE_B), 1.0f);
+	_mainLight.SetSpecular(VGet(LIGHT_SPECULAR_R, LIGHT_SPECULAR_G, LIGHT_SPECULAR_B), 1.0f);
+	_mainLight.SetCastShadow(true);
 }

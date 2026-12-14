@@ -2,7 +2,7 @@
 // * \file   modebase.cpp
 // * \brief  モードベースクラス
 // *
-// * \author 授業、鈴木裕稀
+// * \author 授業、鈴木裕稀、石森虹大
 /*********************************************************************/
 
 #include "mymath.h"
@@ -170,10 +170,17 @@ namespace mymath
 		return StCas<float>((end - start) / 2.0 * (-pow(2.0, -10 * cnt) + 2) + start);
 	}
 
+	// ==================================================================================
+	// 石森虹大制作
+	// ==================================================================================
+
 	// 円を利用したイージング
 	float EasingInCirc(float cnt, float start, float end, float frames)
 	{
 		cnt /= frames;
+
+		// cntが1の時にsqrt(1 - cnt * cnt)が0になって、0を引くと-1になるから、-1を引くことで0にする
+		// そのため、cntが1の時にstart + (end - start) * 0 = startとなる
 		return -(end - start) * StCas<float>(sqrt(1 - cnt * cnt) - 1) + start;
 	}
 

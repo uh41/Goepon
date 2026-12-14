@@ -1,4 +1,11 @@
-﻿#include "modeAffterScenario.h"
+﻿/*********************************************************************/
+// * \file   ModeAfScenario.cpp
+// * \brief  アフターシナリオのクラス
+// *
+// * \author 石森虹大
+/*********************************************************************/
+
+#include "modeAffterScenario.h"
 #include "modegame.h"
 #include "modecredit.h"
 #include "applicationglobal.h"

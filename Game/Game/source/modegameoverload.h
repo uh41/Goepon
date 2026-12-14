@@ -1,4 +1,12 @@
-﻿#pragma once
+﻿/*********************************************************************/
+// * \file   ModeGameOverLoad.h
+// * \brief  ゲームオーバー読み込みモードクラス
+// *
+// * \author 石森虹大
+/*********************************************************************/
+
+
+#pragma once
 #include "appframe.h"
 
 class ModeGameOverLoad : public ModeBase

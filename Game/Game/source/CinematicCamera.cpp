@@ -1,5 +1,17 @@
+/*********************************************************************/
+// * \file   CinematicCamera.cpp
+// * \brief  シネマティックカメラのクラス
+// *
+// * \author 石森虹大
+/*********************************************************************/
+
 #include "CinematicCamera.h"
 #include "appframe.h"
+
+namespace
+{
+	constexpr float CAMERA_POS_OFFSET_Z = 200.0f; 
+}
 
 CinematicCamera::CinematicCamera()
 {
@@ -19,7 +31,7 @@ CinematicCamera::CinematicCamera()
 
 bool CinematicCamera::Initialize()
 {
-	base::Initialize(); // Camera の初期化も行う
+	base::Initialize(); 
 	_state = State::Idle;
 	_timer = 0.0f;
 	_duration = 0.0f;
@@ -28,7 +40,7 @@ bool CinematicCamera::Initialize()
 
 bool CinematicCamera::Terminate()
 {
-	base::Terminate(); // Camera の終了処理も行う
+	base::Terminate(); 
 	return true;
 }
 
@@ -42,41 +54,43 @@ bool CinematicCamera::Process()
 		return true;
 	}
 	_timer += dt;
-	// mymath はフレームベースの引数なので秒->フレームへ変換
+	
+	// フレーム数計算
 	const float fps = 1.0f / dt;
 	const float frames = _duration * fps;
 	const float cnt = _timer * fps;
 
-	// 状態に応じた処理
 	switch(_state)
 	{
 		// 円軌道を描いて回る
 		case State::Orbit:
 		{
-			// 半径を mymath のイージングで補間
+			// 半径をイージング化
 			float radius = mymath::EasingOutQuad(cnt, _orbitStartRadius, _orbitEndRadius, frames);
 
-			// 回転進行量もイージングしたい場合は revolutions をイージング（0->_orbitRevolutions）
+			// 回転進行量をイージング化
 			float easedRevs = mymath::EasingInOutQuad(cnt, 0.0f, _orbitRevolutions, frames);
 			float angle = _orbitStartAngle + 2.0f * DX_PI_F * easedRevs;
 
 			_vTarget = _targetPos;
 			_vPos.x = _targetPos.x + cosf(angle) * radius;
 			_vPos.z = _targetPos.z + sinf(angle) * radius;
-			_vPos.y = _targetPos.y + 200.0f;
+			_vPos.y = _targetPos.y + CAMERA_POS_OFFSET_Z;
 			break;
 		}
 		// ターゲットに向かって距離を変える
 		case State::Zoom:
 		{
 			const auto easing = (_zoomEasing != nullptr) ? _zoomEasing : &mymath::EasingOutBounce;
+
+			// イージングで距離を計算
 			float dist = easing(cnt, _zoomStartDist, _zoomEndDist, frames);
 
-			// Back等で負になるのを防ぐ
 			if(dist < 0.0f)
 			{
 				dist = 0.0f;
 			}
+
 			vec::Vec3 dir = vec3::VSub(_vPos, _targetPos);
 			float len = vec3::VSize(dir);
 			if(len > 1e-6f)
@@ -90,10 +104,11 @@ bool CinematicCamera::Process()
 		// 回転速度一定
 		case State::Rotate:
 		{
-			// そのまま一定速度回転（不要なら角度も mymath でイージング可能）
+			// そのまま一定速度回転
 			float sx = _vPos.x - _vTarget.x;
 			float sz = _vPos.z - _vTarget.z;
 			float length = sqrtf(sx * sx + sz * sz);
+
 			if (length > 1e-6f)
 			{
 				float rad = atan2f(sz, sx);
@@ -101,13 +116,14 @@ bool CinematicCamera::Process()
 				_vPos.x = _vTarget.x + cosf(rad) * length;
 				_vPos.z = _vTarget.z + sinf(rad) * length;
 			}
+
 			break;
 		}
 		// 揺れ
 		case State::Shake:
 		{
 			const float progress = (_duration > 0.0f) ? (_timer / _duration) : 1.0f; 
-			const float amp      = _shakeIntensity * (1.0f - progress); // 徐々に減衰させる
+			const float amp      = _shakeIntensity * (1.0f - progress); 
 
 			const float t = _timer; 
 			const float yOffSet = sinf(2.0f * DX_PI_F * _shakeCyclesPerSecond * t) * amp;

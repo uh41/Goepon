@@ -1,4 +1,11 @@
-﻿#include "FrameRateController.h"
+﻿/*********************************************************************/
+// * \file   FrameRateController.cpp
+// * \brief　フレームレート制御用クラス
+// *
+// * \author 石森虹大
+/*********************************************************************/
+
+#include "FrameRateController.h"
 
 FrameRateController::FrameRateController(double targetFps)
 	: _targetFps(targetFps)

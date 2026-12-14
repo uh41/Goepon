@@ -1,4 +1,16 @@
+/*********************************************************************/
+// * \file   Makimono.cpp
+// * \brief  Šª•¨‚ÌƒNƒ‰ƒX
+// *
+// * \author ÎX“ø‘å
+/*********************************************************************/
+
 #include "Makimono.h"
+
+namespace
+{
+	constexpr float DEFAULT_DRAW_SIZE = 60.0f;
+}
 
 bool Makimono::Initialize()
 {
@@ -10,11 +22,12 @@ bool Makimono::Initialize()
 		return false;
 	}
 
-	_vPos = vec::Vec3{ 0.0f, 0.0f,  0.0f };
-	_vDir = vec::Vec3{ 0.0f, 0.0f, -1.0f };
-	haveMakimono = false;
+	InitializeMakimono(
+		vec::Vec3{ 0.0f, 0.0f, 0.0f },
+		vec::Vec3{ 0.0f, 0.0f, -1.0f },
+		false,
+		DEFAULT_DRAW_SIZE);
 	_isVisible = true;
-	_drawSize = 60.0f;
 
 	ModelMatrixSetUp();
 
@@ -61,4 +74,17 @@ bool Makimono::Render()
 	MV1DrawModel(_handle);
 
 	return true;
+}
+
+void Makimono::InitializeMakimono(
+	vec::Vec3 position, 
+	vec::Vec3 direction, 
+	int haveMakimono, 
+	float drawSize)
+{
+	_vPos = position;
+	_vDir = direction;
+	_isVisible = true;
+	this->haveMakimono = haveMakimono;
+	_drawSize = drawSize;
 }

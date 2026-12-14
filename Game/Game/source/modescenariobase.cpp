@@ -1,4 +1,11 @@
-﻿#include "modescenariobase.h"
+﻿/*********************************************************************/
+// * \file   modescenariobase.cpp
+// * \brief  シナリオの基底クラス
+// *
+// * \author 新規作成　　鈴木裕稀 
+// 　　　　　Pageの管理　石森虹大
+/*********************************************************************/
+#include "modescenariobase.h"
 #include "mymath.h"
 
 ModeScenarioBase::ModeScenarioBase()

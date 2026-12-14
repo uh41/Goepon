@@ -5,6 +5,14 @@
 #include "playertanuki.h"
 #include "playerform.h"
 
+/*********************************************************************/
+// * \file   ModeGameCinematicCamera.cpp
+// * \brief  シネマティックカメラのクラス
+// *
+// * \author 石森虹大
+/*********************************************************************/
+
+
 bool ModeGame::DebugCinematicCameraControl()
 {
 	// 現在のカメラがないなら処理しない
@@ -13,7 +21,6 @@ bool ModeGame::DebugCinematicCameraControl()
 		return false;
 	}
 
-	// シネマティックカメラが無ければ作成（デバッグ用）
 	if(!_cinematicCamera)
 	{
 		_cinematicCamera = std::make_unique<CinematicCamera>();
@@ -24,7 +31,7 @@ bool ModeGame::DebugCinematicCameraControl()
 		}
 	}
 
-	// 元のカメラ保存が無ければ保存（演出開始時に戻すため）
+	// 元のカメラを保存
 	if(!_savedCamera && !_useCinematicCamera)
 	{
 		_savedCamera = _camera;

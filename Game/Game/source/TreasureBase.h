@@ -1,3 +1,10 @@
+/*********************************************************************/
+// * \file   TreasureBase.h
+// * \brief  ‚¨•ó‚ÌBaseƒNƒ‰ƒX
+// *
+// * \author ÎX“ø‘å
+/*********************************************************************/
+
 #pragma once
 #include "objectbase.h"
 class TreasureBase : public ObjectBase

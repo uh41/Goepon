@@ -3,6 +3,10 @@
 // * \brief  モードゲームクラス(当たり判定処理用)
 // *
 // * \author 鈴木裕稀
+//           Playerと宝箱の当たり判定処理を追加　石森虹大
+// 　　　　　Playerが宝箱を開ける判定処理の追加　石森虹大　　
+//           Playerと巻物の当たり判定処理を追加　石森虹大
+//        	 Playerとゴール判定処理を追加　　　　石森虹大
 /*********************************************************************/
 
 #include "modegame.h"
@@ -704,10 +708,9 @@ bool ModeGame::CharaToTreasureOpenCollision(PlayerBase* player, const at::vspc<T
 		}
 	}
 
-	// 長押し型宝箱の処理（currentTreasureが長押し型の場合のみ実行）
+	// 長押し型宝箱の処理
 	if (currentTreasure && !dynamic_cast<TreasureRapidFire*>(currentTreasure))
 	{
-		// 開けている宝箱が変わった場合はリセット
 		if (_currentOpeningTreasure != currentTreasure)
 		{
 			// 新しい宝箱に切り替え
@@ -716,24 +719,26 @@ bool ModeGame::CharaToTreasureOpenCollision(PlayerBase* player, const at::vspc<T
 			_treasureHoldSec = _treasureProgressMap[currentTreasure] * CHECK_OPEN_TIME;
 		}
 
-		// Aボタンを押していなかったら開けない
 		if (!holdA)
 		{
-			// Aボタンが離されたタイミングで演出カメラを終了
+			// Aボタンが離されたら演出カメラを終了
 			if (_isOpeningTreasure)
 			{
 				EndCinematicCamera();
 				_isOpeningTreasure = false;
 				player->SetInputEnabled(true);
 
+				// タヌキのステータスアニメーションを有効化
 				if(auto* tanuki = dynamic_cast<PlayerTanuki*>(player))
 				{
 					tanuki->SetStatusAnimationEnabled(true);
 				}
+
 				if(player)
 				{
 					player->PlayAnimation("idle", true);
 				}
+
 				auto sound = gGlobal._soundServer->Get("60");
 				if (sound && sound->IsPlay())
 				{
@@ -741,9 +746,8 @@ bool ModeGame::CharaToTreasureOpenCollision(PlayerBase* player, const at::vspc<T
 				}
 			}
 			_isOpeningTreasure = false;
-			//_treasureHoldSec = 0.0f;
 
-			// TreasureOpenUiを表示（プレイヤーの位置で）
+			// TreasureOpenUiを表示
 			if (_treasureOpenUi)
 			{
 				_treasureOpenUi->SetVisible(true);
@@ -789,24 +793,24 @@ bool ModeGame::CharaToTreasureOpenCollision(PlayerBase* player, const at::vspc<T
 				}
 			}
 
-			// 経過時間を計算
 			const float dt = 1.0f / 60.0f;
 			_treasureHoldSec += dt;
 
-			// この宝箱専用の進行度を計算してマップに保存
+			// 宝箱専用の進行度を計算してマップに保存
 			float currentProgress = _treasureHoldSec / CHECK_OPEN_TIME;
 			if (currentProgress > 1.0f) currentProgress = 1.0f;
 			_treasureProgressMap[currentTreasure] = currentProgress;
 
-			// 3秒間ホールドで取得
+			// ボタンが一定時間押されたら開ける
 			if (_treasureHoldSec >= CHECK_OPEN_TIME)
 			{
 				_treasureTakenCount++;
-				//_treasureHoldSec = 0.0f;
 				currentTreasure->SetOpen(true);
 				EndCinematicCamera();
+
 				_isOpeningTreasure = false;
 
+				// すべての宝箱を取得したらゴールを有効
 				if(_goal && allTreasureOpen())
 				{
 					_goal->SetCollisionEnabled(true);
@@ -871,7 +875,7 @@ bool ModeGame::CharaToTreasureOpenCollision(PlayerBase* player, const at::vspc<T
 		}
 	}
 
-	// どの宝箱範囲にも入ってない or A押してない等ならリセット
+	// 宝箱範囲外に出た場合の処理
 	if (!inAnyTreasure)
 	{
 		// 宝箱範囲外に出た場合、演出カメラを終了
@@ -947,7 +951,6 @@ bool ModeGame::PushChara(CharaBase* move, CharaBase* stop)
 	newPos.z = stop->GetPos().z + sin(rad) * lenght;
 	move->SetPos(newPos);
 
-	// コリジョン処理するか？
 	if(_d_use_collision)
 	{
 		// 移動した場合、マップコリジョンから出ていないか？

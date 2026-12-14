@@ -1,4 +1,11 @@
-﻿#include "TitleCamera.h"
+﻿/*********************************************************************/
+// * \file   TitleCamera.cpp
+// * \brief  タイトルカメラのクラス
+// *
+// * \author 石森虹大
+/*********************************************************************/
+
+#include "TitleCamera.h"
 
 bool TitleCamera::Initialize()
 {

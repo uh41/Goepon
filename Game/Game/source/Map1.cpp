@@ -1,10 +1,21 @@
-﻿#include "Map1.h"
+﻿/*********************************************************************/
+// * \file   Map1.cpp
+// * \brief  マップ1のクラス
+// *
+// * \author 石森虹大
+/*********************************************************************/
+
+#include "Map1.h"
 #include "applicationglobal.h"
 
-// ������
+namespace
+{
+	constexpr float GROUND_OFFSET_Y = -100.0f;
+}
+
 bool Map1::Initialize()
 {
-	// ���N���X������
+	
 	if(!base::Initialize()) { return false; }
 
 	const ApplicationGlobal::MapData* map = gGlobal.GetMapData("Map1");
@@ -13,7 +24,7 @@ bool Map1::Initialize()
 		_mModelHandle = map->modelHandle;
 		_vBlockPos = map->blockPos;
 
-		// �R���W�������̍X�V
+		//　ブロックの初期設定
 		for(auto& block : _vBlockPos)
 		{
 			if(block.modelHandle >= 0)
@@ -26,40 +37,43 @@ bool Map1::Initialize()
 		}
 	}
 	_ground_handle = LoadGraph(img::BG_stone);
-	// �ȍ~�̏������i�ȗ��������̏��������Ă��������j
+	
+	
 	_half_polygon_size = GROUND_POLYGON_SIZE * 0.5f;
 	_start_x = -_half_polygon_size * StCas<float>(GROUND_X);
 	_start_z = -_half_polygon_size * StCas<float>(GROUND_Z);
+										
 	_ground_normal = VGet(0.0f, 1.0f, 0.0f);
-	_diffuse = GetColorU8(255, 255, 255, 255);
+	_diffuse = GetColorU8(255, 255, 255, 255); 
 	_specular = GetColorU8(0, 0, 0, 0);
-	_ground_pos_0 = VGet(0.0f, -100.0f, 0.0f);
-	_ground_pos_1 = VGet(0.0f, -100.0f, GROUND_POLYGON_SIZE);
-	_ground_pos_2 = VGet(GROUND_POLYGON_SIZE, -100.0f, 0.0f);
-	_ground_pos_3 = VGet(GROUND_POLYGON_SIZE, -100.0f, GROUND_POLYGON_SIZE);
+
+	_ground_pos_0 = VGet(0.0f, GROUND_OFFSET_Y, 0.0f);
+	_ground_pos_1 = VGet(0.0f, GROUND_OFFSET_Y, GROUND_POLYGON_SIZE);
+	_ground_pos_2 = VGet(GROUND_POLYGON_SIZE, GROUND_OFFSET_Y, 0.0f);
+	_ground_pos_3 = VGet(GROUND_POLYGON_SIZE, GROUND_OFFSET_Y, GROUND_POLYGON_SIZE);
+
+	// 地面の4つの頂点の座標をリストに格納
 	_ground_pos_list = { _ground_pos_0, _ground_pos_1, _ground_pos_2, _ground_pos_3 };
+
+	// UV座標の設定
 	_u_list = { 0.0f, 0.0f, 1.0f, 1.0f };
 	_v_list = { 0.0f, 1.0f, 0.0f, 1.0f };
 
 	return true;
 }
 
-// �I��
 bool Map1::Terminate()
 {
-	// 基底クラスの終了処理
 	base::Terminate();
 	return true;
 }
 
-// �X�V����
 bool Map1::Process()
 {
 	base::Process();
 	return true;
 }
 
-// �`�揈��
 bool Map1::Render()
 {
 	base::Render();
