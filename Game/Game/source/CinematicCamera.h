@@ -72,40 +72,44 @@ public:
 	/// </summary>
 	void StopAll();
 
+	/// <summary>
+	/// 現在の演出状態を取得する
+	/// </summary>
+	/// <returns></returns>
 	auto GetState() const { return _state; }
 
 protected:
 
-	State _state = State::Idle; // 現在の演出状態
+	State _state = State::Idle; // 演出状態
 	float _timer = 0.0f;        // 演出開始からの経過時間
 	float _duration = 0.0f;     // 演出の継続時間
 
 	//　共通パラメータ
-	vec::Vec3 _targetPos; // 演出の対象
+	vec::Vec3 _targetPos; 
 
 	// Orbit用パラメータ
-	float _orbitStartRadius = 0.0f; // ターゲットからの距離の開始値
-	float _orbitEndRadius = 0.0f;   // ターゲットからの距離の終了値
-	float _orbitRevolutions = 0.0f; // 演出全体での回転数（例：1.0なら1周、0.5なら半周）
+	float _orbitStartRadius = 0.0f; // 距離の開始値
+	float _orbitEndRadius = 0.0f;   // 距離の終了値
+	float _orbitRevolutions = 0.0f; // 回転数（例：1.0なら1周、0.5なら半周）
 	float _orbitStartAngle = 0.0f;  // 演出開始時のカメラ位置から見たターゲットの角度（ラジアン）
 
 	// Zoom用パラメータ
-	float _zoomStartDist = 0.0f;	  // ターゲットからの距離の開始値
-	float _zoomEndDist = 0.0f;		  // ターゲットからの距離の終了値
+	float _zoomStartDist = 0.0f;	  // 距離の開始値
+	float _zoomEndDist = 0.0f;		  // 距離の終了値
 	EasingFunc _zoomEasing = nullptr; // ズームのイージング関数
 
 	// Rotate用パラメータ
-	float _rotateSpeed = 0.0f; // 回転速度（ラジアン/秒）
+	float _rotateSpeed = 0.0f;
 
 	// Shake用パラメータ
 	float _shakeIntensity = 0.0f;		// 揺れの強さ
-	float _shakeCyclesPerSecond = 8.0f; // 揺れの周期（1秒あたりの揺れの回数）
-	vec::Vec3 _shakeBasePos{};			// 揺れの基準位置（演出開始時のカメラ位置）
+	float _shakeCyclesPerSecond = 8.0f; // 周期（1秒あたりの揺れの回数）
+	vec::Vec3 _shakeBasePos{};			
 private:
-	static constexpr int kDebugTrailMax = 180; // デバック用
+	static constexpr int kDebugTrailMax = 180; // デバッグ用の軌跡の最大数
 
-	bool _debugDrawEnabled = true;	         // デバッグ描画の有効フラグ
-	int _debugTrailCount = 0;                // デバッグ用の軌跡のカウンタ
-	int _debugTrailHead = 0;		         // デバッグ用の軌跡のヘッドインデックス
-	vec::Vec3 _debugTrail[kDebugTrailMax]{}; // デバッグ用の軌跡の位置配列
+	bool _debugDrawEnabled = true;	        
+	int _debugTrailCount = 0;               
+	int _debugTrailHead = 0;		        
+	vec::Vec3 _debugTrail[kDebugTrailMax]{};
 };

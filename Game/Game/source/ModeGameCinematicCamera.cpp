@@ -240,7 +240,6 @@ bool ModeGame::TreasureOpeningCameraControl()
 			float endDist = currentDist * 0.5f;  // 距離に設定
 			if(endDist < 50.0f) endDist = 50.0f; // 最小距離の制限
 
-			// ズーム演出：現在距離から近距離へ
 			_cinematicCamera->StartZoom(target, 0.5f, currentDist, endDist);
 		}
 	}

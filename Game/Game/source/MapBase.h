@@ -33,6 +33,13 @@ public:
 
 	// 外部の影キャスター描画
 	void SetExternalShadowCasters(std::function<void()> caster) { _externalShadowCasters = caster; }
+
+
+	/// <summary>
+    /// ライトの初期化
+	/// </summary>
+	void IniializeLight();
+
 protected:
 	Camera* _cam;
 	// マップ用

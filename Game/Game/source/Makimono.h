@@ -28,5 +28,16 @@ protected:
 	int  haveMakimono;
 	bool  _isVisible;
 	float _drawSize;
+
+private:
+	/// <summary>
+	/// Šª•¨‚Ì‰Šú‰»
+	/// </summary>
+	/// <param name="position"></param>
+	/// <param name="direction"></param>
+	/// <param name="haveMakimono"></param>
+	/// <param name="drawSize"></param>
+	void InitializeMakimono(vec::Vec3 position, vec::Vec3 direction, int haveMakimono, float drawSize);
+	
 };
 

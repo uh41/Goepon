@@ -1,4 +1,9 @@
-
+/*********************************************************************/
+// * \file   Map1.cpp
+// * \brief  マップ1のクラス
+// *
+// * \author 石森虹大
+/*********************************************************************/
 
 #ifdef _DEBUG
 #include <crtdbg.h>
@@ -12,7 +17,7 @@
 #include "Map2.h" 
 #include "Map3.h"
 
-// マップタイプに応じたMapBaseのインスタンスを生成する関数
+
 MapBase* MapFactory::CreateMap(MapType mapType)
 {
     switch(mapType)
@@ -36,7 +41,7 @@ MapBase* MapFactory::DestroyMap(MapBase* map)
     return nullptr;
 }
 
-// 文字列からMapTypeを取得する関数
+
 MapType MapFactory::GetMapTypeFromString(const std::string& mapTypeName)
 {
     if(mapTypeName == "Map1") return MapType::Map1;

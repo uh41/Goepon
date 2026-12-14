@@ -122,14 +122,19 @@ bool CinematicCamera::Process()
 		// —h‚ê
 		case State::Shake:
 		{
-			const float progress = (_duration > 0.0f) ? (_timer / _duration) : 1.0f; 
-			const float amp      = _shakeIntensity * (1.0f - progress); 
+			const float progress = (_duration > 0.0f) ? (_timer / _duration) : 1.0f; // i’»
+
+			const float amp = _shakeIntensity * (1.0f - progress);	// —h‚ê‚ÌU•‚ğ™X‚ÉŒ¸Š‚³‚¹‚é
 
 			const float t = _timer; 
+
+			// ƒTƒCƒ“”g‚Å—h‚ê‚ğŒvZ
 			const float yOffSet = sinf(2.0f * DX_PI_F * _shakeCyclesPerSecond * t) * amp;
 
 			_vPos = _shakeBasePos;
-			_vPos.y += yOffSet; // Y²•ûŒü‚É—h‚ç‚·B•K—v‚È‚çX/Z‚à“¯—l‚É—h‚ç‚·
+
+			// Y²•ûŒü‚É—h‚ê‚ğ‰Á‚¦‚é
+			_vPos.y += yOffSet; 
 			break;
 		}
 		default:
