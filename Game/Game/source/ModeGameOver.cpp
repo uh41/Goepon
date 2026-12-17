@@ -32,7 +32,7 @@ bool ModeGameOver::Initialize()
 	if(!base::Initialize()) return false;
 	_gameoverLogoHandle = LoadGraph(ui::GameOver_logo);
 
-	_debugCurrentStageId = "Stage1"; // �f�t�H���g
+	_debugCurrentStageId = "Stage1"; 
 	if(_ownerGame)
 	{
 		auto* game = dynamic_cast<ModeGame*>(_ownerGame);
@@ -207,8 +207,6 @@ bool ModeGameOver::Render()
 	// ※ 文字は暗転の上に描く（読みやすさ優先）にする場合は順序を入れ替える
 	DrawSpotlightFade();
 
-	/*int x = 0, y = 0;
-	DrawGraph(x, y, _gameoverLogoHandle, TRUE);*/
 	return true;
 }
 

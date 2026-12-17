@@ -5,7 +5,7 @@
 // * \author ÎX“ø‘å
 /*********************************************************************/
 
-#include "henshinui.h"
+#include "HenshinUi.h"
 #include "appframe.h"
 #include "applicationglobal.h"
 #include "modegame.h"
