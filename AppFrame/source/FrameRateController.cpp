@@ -2,7 +2,7 @@
 // * \file   FrameRateController.cpp
 // * \brief　フレームレート制御用クラス
 // *
-// * \author 石森虹大
+// * \author 石森虹大、先輩のコードを参考に作成
 /*********************************************************************/
 
 #include "FrameRateController.h"
